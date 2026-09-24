@@ -44,33 +44,67 @@ gantt
 
 ---
 
+## Chiến lược Corpus (2 tầng)
+
+| Tầng | Data source | Khi nào | Mục đích |
+|------|-------------|---------|---------|
+| **V1** | [Kaggle — FIFA World Cup Wikipedia Dataset](https://www.kaggle.com/datasets/ds22f1001123/fifa-world-cup-wikipedia-dataset) | Ngay từ đầu | 22 file `.txt` sạch sẵn (1930–2026), tập trung build & eval pipeline |
+| **V2+** | Wikipedia crawl + World Cup-related websites | Sau khi V1 ổn định | Mở rộng coverage, test robustness với heterogeneous data |
+
+> **Thiết kế quan trọng:** `src/corpus/collector.py` dùng interface `BaseLoader` — V1 implement `TxtFileLoader`, V2+ thêm `WikipediaLoader` / `WebCrawler` mà **không cần refactor pipeline**. Output format JSONL của chunks phải nhất quán giữa các loader.
+
+---
+
 ## Week 1 (28/09 – 04/10) — Phase 0 + Phase 1: Scope & Corpus
 
 ### Mục tiêu
-Xác định phạm vi corpus và xây dựng toàn bộ pipeline thu thập → làm sạch → chunking.
+Xác định phạm vi corpus, load Kaggle dataset, và xây dựng pipeline parse → normalize → chunk.
+
+> **Corpus V1:** Kaggle dataset — 22 file `.txt`, pre-cleaned (đã strip HTML, infoboxes, citation brackets `[1][2]`), section headers giữ format `== Section Title ==`. Bảng đã bị loại sẵn → không cần quyết định xử lý bảng.
 
 ### Phân công
 
 | Task | Owner | File(s) | Done |
 |------|-------|---------|------|
-| Xác định danh sách Wikipedia pages cần crawl (tất cả tournaments, finals, hosts) | A | `configs/corpus.yaml` | ☐ |
-| Implement `WikipediaCollector` — crawl & lưu raw HTML/text | A | `src/corpus/collector.py` | ☐ |
-| Implement `TextCleaner` — strip markup, navigation, infobox noise | B | `src/corpus/cleaner.py` | ☐ |
-| Quyết định xử lý bảng (exclude hay convert sang text) → ghi document | A + B | `README.md` | ☐ |
+| Download Kaggle dataset, đặt vào `data/raw/` | A + B | `data/raw/` | ☐ |
+| Viết `configs/corpus.yaml` — khai báo `data_source: local`, đường dẫn, metadata fields | A | `configs/corpus.yaml` | ☐ |
+| Implement `BaseLoader` (ABC) + `TxtFileLoader` — đọc `.txt`, parse `== Section ==` headers, generate `doc_id` từ filename | A | `src/corpus/collector.py` | ☐ |
+| Implement `TextCleaner` — normalize whitespace, loại bỏ phần thừa còn sót | B | `src/corpus/cleaner.py` | ☐ |
 | Implement `DocumentChunker` — chunk 200–500 tokens, overlap, giữ metadata | B | `src/corpus/chunker.py` | ☐ |
-| Viết script `build_corpus.py` — chạy end-to-end collector → cleaner → chunker | A | `scripts/build_corpus.py` | ☐ |
+| Viết script `build_corpus.py` — chạy end-to-end loader → cleaner → chunker | A | `scripts/build_corpus.py` | ☐ |
 | Chạy full pipeline, lưu output vào `data/processed/` | A + B | `data/processed/` | ☐ |
 | Viết tests cho chunker (metadata giữ đúng, token count hợp lệ) | B | `tests/test_corpus/test_chunker.py` | ☐ |
 
+### Metadata mỗi chunk cần có
+
+```json
+{
+  "chunk_id": "1930_wc_001",
+  "doc_id": "1930_FIFA_World_Cup",
+  "year": 1930,
+  "page_title": "1930 FIFA World Cup",
+  "source_url": "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup",
+  "section": "Tournament summary",
+  "text": "...",
+  "token_count": 312
+}
+```
+
+> **Lưu ý:** `source_url` tự generate từ `page_title` (không crawl live), `year` parse từ filename.
+
 ### Deliverables
-- [ ] Corpus config: danh sách pages + quy tắc xử lý bảng
-- [ ] `data/raw/` — raw Wikipedia dumps
-- [ ] `data/processed/` — cleaned, chunked passages dạng JSONL
-- [ ] Mỗi chunk có: `chunk_id`, `doc_id`, `page_title`, `source_url`, `section`, `text`
+- [ ] `data/raw/` — 22 file `.txt` từ Kaggle dataset
+- [ ] `data/processed/chunks.jsonl` — toàn bộ chunks với metadata đầy đủ
+- [ ] `configs/corpus.yaml` — config V1 với `data_source: local`
 
 ### Kiểm tra chất lượng
-- [ ] Spot-check 20 chunks ngẫu nhiên: text có sạch không? Metadata đúng không?
-- [ ] Thống kê: tổng số docs, tổng số chunks, token distribution
+- [ ] Spot-check 20 chunks ngẫu nhiên: text có sạch không? Section header đúng không?
+- [ ] Thống kê: tổng số docs (= 22), tổng số chunks, token distribution
+
+### Ghi chú cho V2+ (việc làm sau)
+- `WikipediaLoader` — crawl live Wikipedia với rate limiting
+- `WebCrawler` — crawl World Cup-related websites
+- Chỉ implement sau khi V1 pipeline **ổn định và đã evaluated**
 
 ---
 
@@ -387,8 +421,10 @@ Tổng hợp tất cả kết quả, viết final analysis, hoàn thiện repo.
 
 | Rủi ro | Xác suất | Mitigation |
 |--------|----------|------------|
-| Wikipedia crawl bị block / rate limit | Trung bình | Dùng `wikipedia` Python lib hoặc download dump offline |
-| LLM API cost cao | Trung bình | Dùng model rẻ (GPT-4o-mini) hoặc open-weight (Llama, Qwen) |
-| Annotation benchmark mất nhiều thời gian | Cao | Chia đều, mỗi người 25 câu, cross-review chỉ 10 câu |
-| Dense retrieval chậm trên máy yếu | Thấp | Dùng `all-MiniLM-L6-v2` (nhẹ) + FAISS CPU |
-| Phase 7 (V2) phức tạp hơn dự kiến | Trung bình | Chọn query decomposition (đơn giản nhất), bỏ qua iterative retrieval |
+| **[V1]** Kaggle dataset thiếu thông tin cho một số câu benchmark | Thấp | Chỉ viết câu hỏi về nội dung có trong `.txt` files; bổ sung corpus ở V2+ |
+| **[V1]** LLM API cost cao | Trung bình | Dùng model rẻ (GPT-4o-mini) hoặc open-weight (Llama, Qwen) |
+| **[V1]** Annotation benchmark mất nhiều thời gian | Cao | Chia đều, mỗi người 25 câu, cross-review chỉ 10 câu |
+| **[V1]** Dense retrieval chậm trên máy yếu | Thấp | Dùng `all-MiniLM-L6-v2` (nhẹ) + FAISS CPU |
+| **[V1]** Phase 7 (V2) phức tạp hơn dự kiến | Trung bình | Chọn query decomposition (đơn giản nhất), bỏ qua iterative retrieval |
+| **[V2+]** Wikipedia crawl bị block / rate limit | Trung bình | Dùng `wikipedia` Python lib với delay, hoặc Wikipedia dump offline |
+| **[V2+]** World Cup websites có cấu trúc HTML phức tạp | Trung bình | Chỉ crawl các trang có cấu trúc rõ ràng; dùng `BaseLoader` interface để thêm dần |
