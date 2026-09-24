@@ -3,19 +3,35 @@ __pycache__/
 *.py[cod]
 *$py.class
 *.so
-*.egg
-*.egg-info/
-dist/
+.Python
 build/
+dist/
+*.egg-info/
 .eggs/
 
 # Virtual environments
 .venv/
 venv/
 env/
+ENV/
 
-# Environment variables
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Data (large files — store separately)
+data/raw/
+data/indices/
+outputs/predictions/
+outputs/logs/
+
+# Keep processed data schema but not actual data
+# data/processed/  # uncomment if processed data is also large
+
+# API keys / secrets
 .env
+*.env
+secrets.yaml
 
 # IDE
 .vscode/
@@ -23,30 +39,22 @@ env/
 *.swp
 *.swo
 
-# Jupyter
-.ipynb_checkpoints/
-*.ipynb_checkpoints
+# OS
+.DS_Store
+Thumbs.db
 
-# Data (large files — track with Git LFS or DVC if needed)
-data/raw/
-data/processed/
-data/corpus/
-
-# Experiments & logs
-experiments/*/results/
-experiments/*/logs/
-*.log
-
-# Model files & indexes
+# FAISS / vector indices
 *.index
 *.faiss
-*.pkl
+
+# Model checkpoints
 *.bin
+*.pt
+*.safetensors
+checkpoints/
 
-# macOS
-.DS_Store
-
-# Coverage
-.coverage
-htmlcov/
-.pytest_cache/
+# Experiment outputs
+outputs/results/*.json
+outputs/results/*.csv
+mlruns/
+wandb/

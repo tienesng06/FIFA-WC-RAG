@@ -1,3 +1,3 @@
 """
-src — RAG FIFA World Cup package
+RAG FIFA World Cup — top-level Python package.
 """

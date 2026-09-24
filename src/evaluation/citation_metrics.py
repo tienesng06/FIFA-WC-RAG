@@ -1,48 +1,22 @@
 """
-citation_metrics.py — Citation correctness (precision) and completeness (recall).
+citation_metrics.py — Phase 5.3.
+Evaluates citation quality:
+  - Citation Precision  (does the cited passage support the claim?)
+  - Citation Recall     (are all claims supported by citations?)
 
 Annotation scale:
     0 = citation does not support the claim
     1 = partially supports
     2 = fully supports
-
-Binary version:
-    supported     = cited passage id is in gold_chunk_ids
-    not supported = otherwise
 """
-
-from __future__ import annotations
-
-
-def citation_precision(cited_ids: list[str], gold_ids: set[str]) -> float:
-    """
-    Fraction of cited passages that are in the gold supporting set.
-
-    Citation Precision = |cited ∩ gold| / |cited|
-    """
-    # TODO (Phase 5.3): implement
-    raise NotImplementedError
+from typing import List, Dict, Any
 
 
-def citation_recall(cited_ids: list[str], gold_ids: set[str]) -> float:
-    """
-    Fraction of gold passages that were cited.
-
-    Citation Recall = |cited ∩ gold| / |gold|
-    """
-    # TODO (Phase 5.3): implement
-    raise NotImplementedError
+def citation_precision(predictions: List[Dict[str, Any]], annotations: List[Dict[str, Any]]) -> float:
+    """Fraction of cited passages that actually support their claims."""
+    pass
 
 
-def compute_citation_metrics(results: list[dict]) -> dict:
-    """
-    Aggregate citation precision and recall over a list of result dicts.
-
-    Each result dict must contain:
-        "cited_chunk_ids": list[str]
-        "gold_chunk_ids":  list[str]
-
-    Returns {"citation_precision": float, "citation_recall": float}.
-    """
-    # TODO (Phase 5.3): implement aggregation
-    raise NotImplementedError
+def citation_recall(predictions: List[Dict[str, Any]], annotations: List[Dict[str, Any]]) -> float:
+    """Fraction of claims that are covered by at least one correct citation."""
+    pass
