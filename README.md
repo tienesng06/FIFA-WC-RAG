@@ -13,29 +13,59 @@ This project designs, implements, and systematically evaluates a Retrieval-Augme
 - **RQ3**: Which retrieval strategy provides the best trade-off (BM25 vs Dense vs Hybrid)?
 - **RQ4**: How strongly is retrieval quality related to answer and citation correctness?
 
+## Corpus Strategy
+
+| Version | Data source | Purpose |
+|---------|-------------|---------|
+| **V1** | [Kaggle — FIFA World Cup Wikipedia Dataset](https://www.kaggle.com/datasets/ds22f1001123/fifa-world-cup-wikipedia-dataset) | 22 `.txt` files (1930–2026), pre-cleaned, base corpus for pipeline development & evaluation |
+| **V1.1** | Kaggle + Wikipedia crawl | Expand coverage, measure corpus-quality impact using the same V1 pipeline |
+| **V1.2** *(optional)* | + World Cup-related websites | Test robustness with heterogeneous data sources |
+
 ## Project Structure
 
 ```
 .
 ├── data/                    # Data storage (gitignored large files)
-│   ├── raw/                 # Raw Wikipedia HTML/text dumps
-│   ├── processed/           # Cleaned and chunked passages
+│   ├── raw/                 # Kaggle dataset — 22 .txt files (one per tournament)
+│   ├── processed/           # Cleaned and chunked passages (JSONL)
 │   └── indices/             # Built retrieval indices
 │       ├── bm25/
 │       └── dense/
 ├── src/                     # Core source code (Python package)
-│   ├── corpus/              # Phase 1: Corpus construction
+│   ├── corpus/              # Phase 1: Corpus loading, cleaning, chunking
+│   │   ├── collector.py     # BaseLoader + TxtFileLoader (V1); WikipediaLoader (V1.1)
+│   │   ├── cleaner.py       # Text normalisation
+│   │   └── chunker.py       # Token-level chunking with metadata
 │   ├── retrieval/           # Phase 3: Retrieval baselines
+│   │   ├── bm25_retriever.py
+│   │   ├── dense_retriever.py
+│   │   ├── hybrid_retriever.py
+│   │   └── reranker.py
 │   ├── generation/          # Phase 4 & 7: RAG V1 and V2
+│   │   ├── rag_pipeline.py     # RAG V1 — basic single-hop pipeline
+│   │   └── rag_pipeline_v2.py  # RAG V2 — query decomposition / multi-hop
 │   ├── evaluation/          # Phase 5 & 8: Evaluation metrics
+│   │   ├── retrieval_metrics.py  # Recall@k, MRR
+│   │   ├── answer_metrics.py     # Exact Match, Token F1
+│   │   ├── citation_metrics.py   # Citation precision & recall
+│   │   └── error_analysis.py     # Failure taxonomy
 │   └── utils/               # Shared utilities
 ├── benchmark/               # Phase 2: QA benchmark
-│   ├── v1/                  # Single-fact questions
-│   └── v2/                  # Multi-hop / compositional questions
-├── scripts/                 # One-off runnable scripts
+│   ├── v1/                  # ~30 single-fact questions
+│   └── v2/                  # ~20 multi-hop / compositional questions
+├── scripts/                 # Runnable entry-point scripts
+│   ├── build_corpus.py      # Phase 1: load → clean → chunk
+│   ├── build_index.py       # Phase 3: build BM25 / dense index
+│   ├── run_rag.py           # Phase 4 & 7: run pipeline on benchmark
+│   └── evaluate.py          # Phase 5 & 8: compute all metrics
 ├── configs/                 # YAML configuration files
+│   ├── corpus.yaml
+│   ├── retrieval.yaml
+│   ├── rag_v1.yaml
+│   ├── rag_v2.yaml
+│   └── eval.yaml
 ├── experiments/             # Experiment tracking and results
-├── outputs/                 # System outputs (predictions, logs)
+├── outputs/                 # System outputs
 │   ├── predictions/
 │   ├── results/
 │   └── logs/
@@ -46,26 +76,42 @@ This project designs, implements, and systematically evaluates a Retrieval-Augme
 ## Setup
 
 ```bash
+# 1. Clone repo
+git clone https://github.com/tienesng06/FIFA-WC-RAG.git
+cd FIFA-WC-RAG
+
+# 2. Install dependencies
 pip install -r requirements.txt
+
+# 3. Download the Kaggle dataset
+#    https://www.kaggle.com/datasets/ds22f1001123/fifa-world-cup-wikipedia-dataset
+#    Place the extracted .txt files into:  data/raw/
 ```
 
 ## Usage
 
 ```bash
-# 1. Collect and build corpus
-python scripts/build_corpus.py
+# 1. Parse and chunk the corpus (reads from data/raw/)
+python scripts/build_corpus.py --config configs/corpus.yaml
 
 # 2. Build retrieval indices
-python scripts/build_index.py --method bm25
-python scripts/build_index.py --method dense
+python scripts/build_index.py --method bm25  --config configs/retrieval.yaml
+python scripts/build_index.py --method dense --config configs/retrieval.yaml
 
 # 3. Run RAG V1
 python scripts/run_rag.py --config configs/rag_v1.yaml
 
-# 4. Evaluate
+# 4. Run RAG V2 (multi-hop)
+python scripts/run_rag.py --config configs/rag_v2.yaml --version v2
+
+# 5. Evaluate
 python scripts/evaluate.py --config configs/eval.yaml
 ```
 
+## Implementation Plan
+
+See [`PLAN.md`](PLAN.md) for the full 9-week sprint plan, task assignments, milestones, and corpus strategy.
+
 ## References
 
-See [`project_0.md`](project_0.md) for full project guide and references.
+See [`project_0.md`](project_0.md) for the full project guide and academic references.
