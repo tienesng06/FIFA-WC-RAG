@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Data (large files — track with Git LFS or DVC if needed)
+data/raw/
+data/processed/
+data/corpus/
+
+# Experiments & logs
+experiments/*/results/
+experiments/*/logs/
+*.log
+
+# Model files & indexes
+*.index
+*.faiss
+*.pkl
+*.bin
+
+# macOS
+.DS_Store
+
+# Coverage
+.coverage
+htmlcov/
+.pytest_cache/
