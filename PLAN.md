@@ -44,14 +44,25 @@ gantt
 
 ---
 
-## Chiến lược Corpus (2 tầng)
+## Chiến lược Corpus
+
+> **Phân biệt quan trọng:** Corpus axis và Pipeline axis là **độc lập** nhau.
+>
+> ```
+> Corpus axis:   V1 (Kaggle base) → V1.1 (+ Wikipedia crawl) → V1.2 (+ Web sources)
+> Pipeline axis: RAG V1 (basic)   ─────────────────────────→ RAG V2 (multi-hop)
+> ```
+>
+> Mở rộng corpus **không phải** nâng cấp pipeline. V1.1 dùng **đúng RAG V1 pipeline** để đo impact của corpus richer — đây là một ablation về corpus quality.
 
 | Tầng | Data source | Khi nào | Mục đích |
-|------|-------------|---------|---------|
-| **V1** | [Kaggle — FIFA World Cup Wikipedia Dataset](https://www.kaggle.com/datasets/ds22f1001123/fifa-world-cup-wikipedia-dataset) | Ngay từ đầu | 22 file `.txt` sạch sẵn (1930–2026), tập trung build & eval pipeline |
-| **V2+** | Wikipedia crawl + World Cup-related websites | Sau khi V1 ổn định | Mở rộng coverage, test robustness với heterogeneous data |
+|------|-------------|---------|---------|\
+| **V1** | [Kaggle — FIFA World Cup Wikipedia Dataset](https://www.kaggle.com/datasets/ds22f1001123/fifa-world-cup-wikipedia-dataset) | Ngay từ đầu | 22 file `.txt` sạch sẵn (1930–2026), corpus base để build & eval pipeline |
+| **V1.1** | Kaggle + Wikipedia crawl | Sau khi V1 evaluated | Mở rộng coverage, đo impact lên Recall@k & EM với **cùng V1 pipeline** |
+| **V1.2** *(optional)* | + World Cup-related websites | Nếu còn thời gian | Test robustness với heterogeneous/noisy data |
 
-> **Thiết kế quan trọng:** `src/corpus/collector.py` dùng interface `BaseLoader` — V1 implement `TxtFileLoader`, V2+ thêm `WikipediaLoader` / `WebCrawler` mà **không cần refactor pipeline**. Output format JSONL của chunks phải nhất quán giữa các loader.
+> **Thiết kế:** `src/corpus/collector.py` dùng interface `BaseLoader` — V1 implement `TxtFileLoader`, V1.1 thêm `WikipediaLoader`, V1.2 thêm `WebCrawler` — **không cần refactor pipeline**. Output format JSONL phải nhất quán giữa các loader.
+
 
 ---
 
@@ -101,10 +112,11 @@ Xác định phạm vi corpus, load Kaggle dataset, và xây dựng pipeline par
 - [ ] Spot-check 20 chunks ngẫu nhiên: text có sạch không? Section header đúng không?
 - [ ] Thống kê: tổng số docs (= 22), tổng số chunks, token distribution
 
-### Ghi chú cho V2+ (việc làm sau)
+### Ghi chú cho V1.1 (việc làm sau khi V1 evaluated)
 - `WikipediaLoader` — crawl live Wikipedia với rate limiting
 - `WebCrawler` — crawl World Cup-related websites
-- Chỉ implement sau khi V1 pipeline **ổn định và đã evaluated**
+- Chỉ implement sau khi V1 pipeline **ổn định và đã có kết quả evaluation**
+- Dùng **cùng RAG V1 pipeline** để đo impact → ablation về corpus quality
 
 ---
 
@@ -421,10 +433,10 @@ Tổng hợp tất cả kết quả, viết final analysis, hoàn thiện repo.
 
 | Rủi ro | Xác suất | Mitigation |
 |--------|----------|------------|
-| **[V1]** Kaggle dataset thiếu thông tin cho một số câu benchmark | Thấp | Chỉ viết câu hỏi về nội dung có trong `.txt` files; bổ sung corpus ở V2+ |
+| **[V1]** Kaggle dataset thiếu thông tin cho một số câu benchmark | Thấp | Chỉ viết câu hỏi về nội dung có trong `.txt` files; bổ sung corpus ở V1.1 |
 | **[V1]** LLM API cost cao | Trung bình | Dùng model rẻ (GPT-4o-mini) hoặc open-weight (Llama, Qwen) |
 | **[V1]** Annotation benchmark mất nhiều thời gian | Cao | Chia đều, mỗi người 25 câu, cross-review chỉ 10 câu |
 | **[V1]** Dense retrieval chậm trên máy yếu | Thấp | Dùng `all-MiniLM-L6-v2` (nhẹ) + FAISS CPU |
 | **[V1]** Phase 7 (V2) phức tạp hơn dự kiến | Trung bình | Chọn query decomposition (đơn giản nhất), bỏ qua iterative retrieval |
-| **[V2+]** Wikipedia crawl bị block / rate limit | Trung bình | Dùng `wikipedia` Python lib với delay, hoặc Wikipedia dump offline |
-| **[V2+]** World Cup websites có cấu trúc HTML phức tạp | Trung bình | Chỉ crawl các trang có cấu trúc rõ ràng; dùng `BaseLoader` interface để thêm dần |
+| **[V1.1]** Wikipedia crawl bị block / rate limit | Trung bình | Dùng `wikipedia` Python lib với delay, hoặc Wikipedia dump offline |
+| **[V1.1]** World Cup websites có cấu trúc HTML phức tạp | Trung bình | Chỉ crawl các trang có cấu trúc rõ ràng; dùng `BaseLoader` interface để thêm dần |
