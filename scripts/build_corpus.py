@@ -1,9 +1,16 @@
 import argparse
 import json
+import sys
 from dataclasses import asdict
 from pathlib import Path
 
 import yaml
+
+# Allow `python scripts/build_corpus.py` to import the repository's `src`
+# package when the command is run from the project root.
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.corpus.collector import TxtFileLoader
 from src.corpus.cleaner import TextCleaner

@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 from pathlib import Path
+import re
 
 class BaseLoader(ABC):
     """Define the common interface for document loaders"""
@@ -44,7 +45,7 @@ class TxtFileLoader(BaseLoader):
 
             document = {
                 "doc_id": doc_id,
-                "year": None,
+                "year": self._extract_year(page_title),
                 "page_title": page_title,
                 "source_url" : f"https://en.wikipedia.org/wiki/{doc_id}",
                 "source_file": path.name,
@@ -56,3 +57,9 @@ class TxtFileLoader(BaseLoader):
             seen_ids.add(doc_id)
 
         return documents
+
+    @staticmethod
+    def _extract_year(page_title: str) -> int | None:
+        """Extract a year from source metadata, never from the file path."""
+        match = re.search(r"\b(19|20)\d{2}\b", page_title)
+        return int(match.group(0)) if match else None
