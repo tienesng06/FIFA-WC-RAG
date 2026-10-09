@@ -1,1 +1,7 @@
-# Configuration for corpus collection and preprocessing (Phase 1)
+data_source: local
+raw_dir: data/raw
+processed_path: data/processed/chunks.jsonl
+
+chunking:
+ max_tokens: 400
+ overlap: 50

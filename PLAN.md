@@ -77,14 +77,14 @@ Xác định phạm vi corpus, load Kaggle dataset, và xây dựng pipeline par
 
 | Task | Owner | File(s) | Done |
 |------|-------|---------|------|
-| Download Kaggle dataset, đặt vào `data/raw/` | A + B | `data/raw/` | ☐ |
-| Viết `configs/corpus.yaml` — khai báo `data_source: local`, đường dẫn, metadata fields | A | `configs/corpus.yaml` | ☐ |
-| Implement `BaseLoader` (ABC) + `TxtFileLoader` — đọc `.txt`, parse `== Section ==` headers, generate `doc_id` từ filename | A | `src/corpus/collector.py` | ☐ |
-| Implement `TextCleaner` — normalize whitespace, loại bỏ phần thừa còn sót | B | `src/corpus/cleaner.py` | ☐ |
-| Implement `DocumentChunker` — chunk 200–500 tokens, overlap, giữ metadata | B | `src/corpus/chunker.py` | ☐ |
-| Viết script `build_corpus.py` — chạy end-to-end loader → cleaner → chunker | A | `scripts/build_corpus.py` | ☐ |
-| Chạy full pipeline, lưu output vào `data/processed/` | A + B | `data/processed/` | ☐ |
-| Viết tests cho chunker (metadata giữ đúng, token count hợp lệ) | B | `tests/test_corpus/test_chunker.py` | ☐ |
+| Download Kaggle dataset, đặt vào `data/raw/` | A + B | `data/raw/` | ✅ |
+| Viết `configs/corpus.yaml` — khai báo `data_source: local`, đường dẫn, metadata fields | A | `configs/corpus.yaml` | ✅ |
+| Implement `BaseLoader` (ABC) + `TxtFileLoader` — đọc `.txt`, parse `== Section ==` headers, generate `doc_id` từ filename | A | `src/corpus/collector.py` | ✅ |
+| Implement `TextCleaner` — normalize whitespace, loại bỏ phần thừa còn sót | B | `src/corpus/cleaner.py` | ✅ |
+| Implement `DocumentChunker` — chunk 200–500 tokens, overlap, giữ metadata | B | `src/corpus/chunker.py` | ✅ |
+| Viết script `build_corpus.py` — chạy end-to-end loader → cleaner → chunker | A | `scripts/build_corpus.py` | ✅ |
+| Chạy full pipeline, lưu output vào `data/processed/` | A + B | `data/processed/` | ✅ |
+| Viết tests cho chunker (metadata giữ đúng, token count hợp lệ) | B | `tests/test_corpus/test_chunker.py` | ✅ |
 
 ### Metadata mỗi chunk cần có
 
@@ -101,16 +101,16 @@ Xác định phạm vi corpus, load Kaggle dataset, và xây dựng pipeline par
 }
 ```
 
-> **Lưu ý:** `source_url` tự generate từ `page_title` (không crawl live), `year` parse từ filename.
+> **Lưu ý:** `source_url` là canonical Wikipedia URL tương ứng với `page_title` (không crawl live). Mỗi loader tự quyết định có cung cấp `year` hay không; `DocumentChunker` chỉ giữ nguyên giá trị metadata đó.
 
 ### Deliverables
-- [ ] `data/raw/` — 22 file `.txt` từ Kaggle dataset
-- [ ] `data/processed/chunks.jsonl` — toàn bộ chunks với metadata đầy đủ
-- [ ] `configs/corpus.yaml` — config V1 với `data_source: local`
+- [✅] `data/raw/` — 23 file `.txt` từ Kaggle dataset
+- [✅] `data/processed/chunks.jsonl` — toàn bộ chunks với metadata đầy đủ
+- [✅] `configs/corpus.yaml` — config V1 với `data_source: local`
 
 ### Kiểm tra chất lượng
-- [ ] Spot-check 20 chunks ngẫu nhiên: text có sạch không? Section header đúng không?
-- [ ] Thống kê: tổng số docs (= 22), tổng số chunks, token distribution
+- [✅] Spot-check 20 chunks ngẫu nhiên: text có sạch không? Section header đúng không?
+- [✅] Thống kê: tổng số docs (= 23), tổng số chunks, token distribution
 
 ### Ghi chú cho V1.1 (việc làm sau khi V1 evaluated)
 - `WikipediaLoader` — crawl live Wikipedia với rate limiting

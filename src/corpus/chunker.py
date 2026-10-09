@@ -4,32 +4,38 @@ import re
 from dataclasses import dataclass
 from typing import List
 
+import tiktoken
+
 
 @dataclass
 class Chunk:
-    """A single text chunk with full provenance metadata."""
-
     chunk_id: str
     doc_id: str
     page_title: str
     source_url: str
     section: str
     text: str
+    source_file: str = ""
+    year: int | None = None
     token_count: int = 0
 
 
 class DocumentChunker:
-    """Splits a cleaned document into overlapping chunks."""
-
     _HEADING_RE = re.compile(r"^\s*(={2,6})\s*(.*?)\s*\1\s*$")
 
-    def __init__(self, max_tokens: int = 400, overlap: int = 50) -> None:
+    def __init__(
+        self,
+        max_tokens: int = 400,
+        overlap: int = 50,
+        encoding_name: str = "cl100k_base",
+    ) -> None:
         if max_tokens <= 0:
             raise ValueError("max_tokens must be greater than zero")
         if overlap < 0 or overlap >= max_tokens:
             raise ValueError("overlap must be non-negative and smaller than max_tokens")
         self.max_tokens = max_tokens
         self.overlap = overlap
+        self.encoding = tiktoken.get_encoding(encoding_name)
 
     def chunk(self, document: dict) -> List[Chunk]:
         """Chunk one document and retain its provenance metadata.
@@ -50,28 +56,44 @@ class DocumentChunker:
         doc_id = str(document.get("doc_id") or document.get("page_title") or "document")
         page_title = str(document.get("page_title") or doc_id)
         source_url = str(document.get("source_url") or "")
+        source_file = str(document.get("source_file") or "")
         default_section = str(document.get("section") or "Introduction")
+        # Metadata belongs to the loader. The chunker only preserves it and
+        # does not infer a year from filenames, titles, or chunk text.
+        year = document.get("year")
 
         sections = self._split_sections(text, default_section)
         chunks: list[Chunk] = []
         chunk_number = 1
         for section, section_text in sections:
-            tokens = section_text.split()
+            tokens = self.encoding.encode(section_text)
             if not tokens:
                 continue
             step = self.max_tokens - self.overlap
             start = 0
             while start < len(tokens):
                 chunk_tokens = tokens[start : start + self.max_tokens]
+                chunk_text = self.encoding.decode(chunk_tokens).strip()
+                # Decoding and stripping around an arbitrary token boundary
+                # can change re-encoding by one token. Trim the window until
+                # the final emitted text satisfies the configured limit.
+                while (
+                    len(self.encoding.encode(chunk_text)) > self.max_tokens
+                    and len(chunk_tokens) > 1
+                ):
+                    chunk_tokens = chunk_tokens[:-1]
+                    chunk_text = self.encoding.decode(chunk_tokens).strip()
                 chunks.append(
                     Chunk(
                         chunk_id=f"{doc_id}_chunk_{chunk_number:03d}",
                         doc_id=doc_id,
                         page_title=page_title,
                         source_url=source_url,
+                        source_file=source_file,
                         section=section,
-                        text=" ".join(chunk_tokens),
-                        token_count=len(chunk_tokens),
+                        text=chunk_text,
+                        year=year,
+                        token_count=len(self.encoding.encode(chunk_text)),
                     )
                 )
                 chunk_number += 1
