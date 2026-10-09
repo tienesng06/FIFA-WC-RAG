@@ -136,14 +136,14 @@ Tạo bộ benchmark curated thủ công — đây là phần **quan trọng nh�
 | ↳ score/match result (5 câu) | B | | ☐ |
 | ↳ individual award (5 câu) | A | | ☐ |
 | ↳ tournament statistic (5 câu) | B | | ☐ |
-| Annotate gold_answer + gold_document + gold_passage cho mỗi V1 question | A + B | `benchmark/v1/questions.json` | ☐ |
+| Annotate `gold_answer` + `gold_documents` + `gold_passages` cho mỗi V1 question | A + B | `benchmark/v1/questions.json` | ☐ |
 | **V2**: Viết ~20 câu hỏi compositional, chia 4 categories | A + B | `benchmark/v2/questions.json` | ☐ |
 | ↳ Multi-document (5 câu) | A | | ☐ |
 | ↳ Comparison (5 câu) | B | | ☐ |
 | ↳ Multi-hop (5 câu) | A | | ☐ |
 | ↳ Aggregation (5 câu) | B | | ☐ |
-| Annotate gold_answer + **tất cả** gold_documents + gold_passages cho V2 | A + B | `benchmark/v2/questions.json` | ☐ |
-| Cross-review: mỗi người review câu hỏi của người kia | A ↔ B | | ☐ |
+| Annotate `gold_answer` + **tất cả** `gold_documents` + `gold_passages` cho V2 | A + B | `benchmark/v2/questions.json` | ☐ |
+| Cross-review: mỗi người review câu hỏi của người kia theo checklist evidence | A ↔ B | | ☐ |
 
 ### Schema mỗi benchmark item
 
@@ -153,12 +153,34 @@ Tạo bộ benchmark curated thủ công — đây là phần **quan trọng nh�
   "question": "Which team won the 2022 FIFA World Cup?",
   "question_type": "champion",
   "gold_answer": "Argentina",
+  "accepted_answers": ["Argentina"],
   "gold_documents": ["2022_FIFA_World_Cup"],
-  "gold_passages": ["chunk_0142"],
+  "gold_passages": ["2022_FIFA_World_Cup_chunk_001"],
   "num_hops": 1,
   "notes": ""
 }
 ```
+
+### Quy tắc benchmark và annotation
+
+1. **Schema thống nhất:** Dùng `gold_documents` và `gold_passages` ở cả V1 và V2. Không dùng các tên số ít `gold_document` hoặc `gold_passage`. V1 vẫn dùng array dù thường chỉ có một document/passage.
+
+2. **Chunk ID thực tế:** `gold_passages` phải dùng chính xác các `chunk_id` có trong `data/processed/chunks.jsonl`, ví dụ `2022_FIFA_World_Cup_chunk_001`. Không tự đặt ID như `chunk_0142` nếu ID đó không tồn tại trong corpus.
+
+3. **Answer normalization:** `gold_answer` lưu đáp án canonical dùng để báo cáo. `accepted_answers` lưu các cách viết tương đương được chấp nhận, ví dụ `USA` và `United States`. Với câu hỏi có nhiều đáp án hợp lệ, dùng một array trong `accepted_answers` và ghi rõ quy tắc trong `notes`. Không phụ thuộc vào output của RAG để tạo các alias này.
+
+4. **Định nghĩa V2 categories:** Các category phải được gán theo quy tắc sau:
+   - **Multi-document:** cần thông tin từ ít nhất hai document nhưng không yêu cầu một fact trung gian để tìm fact tiếp theo.
+   - **Comparison:** so sánh trực tiếp giá trị của hai hoặc nhiều đội, cầu thủ hoặc giải đấu.
+   - **Multi-hop:** cần suy luận theo chuỗi fact trung gian, trong đó kết quả của hop trước được dùng để truy vấn hoặc xác định hop sau.
+   - **Aggregation:** cần đếm, nhóm, xếp hạng hoặc tổng hợp thông tin từ nhiều record/document.
+   Nếu một câu hỏi phù hợp nhiều category, ưu tiên category thể hiện phép suy luận chính và giải thích trong `notes`.
+
+5. **Quy tắc đếm hop:** `num_hops` là số bước evidence/reasoning cần thiết để đi từ câu hỏi đến đáp án. Ví dụ: tìm host của giải đấu X → dùng host đó để tìm thành tích ở giải đấu Y → trả lời đáp án thì `num_hops: 2`.
+
+6. **V2 evidence annotation:** Với V2, phải ghi toàn bộ `gold_documents` và `gold_passages` cần thiết để suy ra đáp án, không chỉ ghi passage chứa câu trả lời cuối cùng. Với aggregation, ghi tất cả evidence records cần cho phép đếm/tổng hợp, hoặc ghi rõ trong `notes` nếu benchmark định nghĩa một evidence set tối thiểu.
+
+7. **Cross-review:** Người review phải kiểm tra độc lập từ corpus: câu hỏi có answerable không, `gold_answer`/`accepted_answers` có đúng không, tất cả document/chunk IDs có hỗ trợ đáp án không, `question_type` và `num_hops` có phù hợp không, và câu hỏi có giả định nào ngoài corpus không.
 
 ### Deliverables
 - [ ] `benchmark/v1/questions.json` — ~30 câu single-fact
