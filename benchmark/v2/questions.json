@@ -199,14 +199,14 @@
   },
   {
     "id": "v2_019",
-    "question": "How many of the 2010, 2018, and 2022 World Cups had a Golden Ball winner explicitly identified in the corpus?",
+    "question": "How many of the 2010, 2018, and 2022 World Cups had a Golden Glove winner explicitly identified in the corpus?",
     "question_type": "aggregation",
     "gold_answer": "3",
     "accepted_answers": ["3", "three", "3 tournaments"],
     "gold_documents": ["2010_FIFA_World_Cup", "2018_FIFA_World_Cup", "2022_FIFA_World_Cup"],
     "gold_passages": ["2010_FIFA_World_Cup_chunk_028", "2018_FIFA_World_Cup_chunk_002", "2022_FIFA_World_Cup_chunk_002"],
     "num_hops": 1,
-    "notes": "The corpus explicitly identifies a Golden Ball winner for all three tournaments."
+    "notes": "The corpus explicitly identifies a Golden Glove winner for all three tournaments."
   },
   {
     "id": "v2_020",
