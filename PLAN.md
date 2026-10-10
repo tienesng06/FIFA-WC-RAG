@@ -57,7 +57,7 @@ gantt
 
 | Tầng | Data source | Khi nào | Mục đích |
 |------|-------------|---------|---------|\
-| **V1** | [Kaggle — FIFA World Cup Wikipedia Dataset](https://www.kaggle.com/datasets/ds22f1001123/fifa-world-cup-wikipedia-dataset) | Ngay từ đầu | 22 file `.txt` sạch sẵn (1930–2026), corpus base để build & eval pipeline |
+| **V1** | [Kaggle — FIFA World Cup Wikipedia Dataset](https://www.kaggle.com/datasets/ds22f1001123/fifa-world-cup-wikipedia-dataset) | Ngay từ đầu | 23 file `.txt` sạch sẵn (1930–2026), corpus base để build & eval pipeline |
 | **V1.1** | Kaggle + Wikipedia crawl | Sau khi V1 evaluated | Mở rộng coverage, đo impact lên Recall@k & EM với **cùng V1 pipeline** |
 | **V1.2** *(optional)* | + World Cup-related websites | Nếu còn thời gian | Test robustness với heterogeneous/noisy data |
 
@@ -71,7 +71,7 @@ gantt
 ### Mục tiêu
 Xác định phạm vi corpus, load Kaggle dataset, và xây dựng pipeline parse → normalize → chunk.
 
-> **Corpus V1:** Kaggle dataset — 22 file `.txt`, pre-cleaned (đã strip HTML, infoboxes, citation brackets `[1][2]`), section headers giữ format `== Section Title ==`. Bảng đã bị loại sẵn → không cần quyết định xử lý bảng.
+> **Corpus V1:** Kaggle dataset — 23 file `.txt`, pre-cleaned (đã strip HTML, infoboxes, citation brackets `[1][2]`), section headers giữ format `== Section Title ==`. Bảng đã bị loại sẵn → không cần quyết định xử lý bảng.
 
 ### Phân công
 
@@ -129,21 +129,21 @@ Tạo bộ benchmark curated thủ công — đây là phần **quan trọng nh�
 
 | Task | Owner | File(s) | Done |
 |------|-------|---------|------|
-| **V1**: Viết ~30 câu hỏi single-fact, chia đều 6 categories | A + B | `benchmark/v1/questions.json` | ☐ |
-| ↳ champion/runner-up (5 câu) | A | | ☐ |
-| ↳ host country (5 câu) | B | | ☐ |
-| ↳ final venue (5 câu) | A | | ☐ |
-| ↳ score/match result (5 câu) | B | | ☐ |
-| ↳ individual award (5 câu) | A | | ☐ |
-| ↳ tournament statistic (5 câu) | B | | ☐ |
-| Annotate `gold_answer` + `gold_documents` + `gold_passages` cho mỗi V1 question | A + B | `benchmark/v1/questions.json` | ☐ |
-| **V2**: Viết ~20 câu hỏi compositional, chia 4 categories | A + B | `benchmark/v2/questions.json` | ☐ |
-| ↳ Multi-document (5 câu) | A | | ☐ |
-| ↳ Comparison (5 câu) | B | | ☐ |
-| ↳ Multi-hop (5 câu) | A | | ☐ |
-| ↳ Aggregation (5 câu) | B | | ☐ |
-| Annotate `gold_answer` + **tất cả** `gold_documents` + `gold_passages` cho V2 | A + B | `benchmark/v2/questions.json` | ☐ |
-| Cross-review: mỗi người review câu hỏi của người kia theo checklist evidence | A ↔ B | | ☐ |
+| **V1**: Viết ~30 câu hỏi single-fact, chia đều 6 categories | A + B | `benchmark/v1/questions.json` | ✅ |
+| ↳ champion/runner-up (5 câu) | A | | ✅ |
+| ↳ host country (5 câu) | B | | ✅ |
+| ↳ final venue (5 câu) | A | | ✅ |
+| ↳ score/match result (5 câu) | B | | ✅ |
+| ↳ individual award (5 câu) | A | | ✅ |
+| ↳ tournament statistic (5 câu) | B | | ✅ |
+| Annotate `gold_answer` + `gold_documents` + `gold_passages` cho mỗi V1 question | A + B | `benchmark/v1/questions.json` | ✅ |
+| **V2**: Viết ~20 câu hỏi compositional, chia 4 categories | A + B | `benchmark/v2/questions.json` | ✅ |
+| ↳ Multi-document (5 câu) | A | | ✅ |
+| ↳ Comparison (5 câu) | B | | ✅ |
+| ↳ Multi-hop (5 câu) | A | | ✅ |
+| ↳ Aggregation (5 câu) | B | | ✅ |
+| Annotate `gold_answer` + **tất cả** `gold_documents` + `gold_passages` cho V2 | A + B | `benchmark/v2/questions.json` | ✅ |
+| Cross-review: mỗi người review câu hỏi của người kia theo checklist evidence | A ↔ B | | ✅ |
 
 ### Schema mỗi benchmark item
 
@@ -183,9 +183,9 @@ Tạo bộ benchmark curated thủ công — đây là phần **quan trọng nh�
 7. **Cross-review:** Người review phải kiểm tra độc lập từ corpus: câu hỏi có answerable không, `gold_answer`/`accepted_answers` có đúng không, tất cả document/chunk IDs có hỗ trợ đáp án không, `question_type` và `num_hops` có phù hợp không, và câu hỏi có giả định nào ngoài corpus không.
 
 ### Deliverables
-- [ ] `benchmark/v1/questions.json` — ~30 câu single-fact
-- [ ] `benchmark/v2/questions.json` — ~20 câu multi-hop/compositional
-- [ ] Mỗi câu có gold_answer, gold_documents, gold_passages
+- [✅] `benchmark/v1/questions.json` — 30 câu single-fact
+- [✅] `benchmark/v2/questions.json` — 20 câu multi-hop/compositional
+- [✅] Mỗi câu có gold_answer, accepted_answers, gold_documents, gold_passages
 
 > **IMPORTANT:** Annotation phải **độc lập** với output của hệ thống RAG. Tra cứu trực tiếp từ corpus, không dùng RAG để tìm passage rồi annotate.
 
@@ -202,12 +202,38 @@ Implement 2 retrieval methods bắt buộc (BM25, Dense) + optional hybrid/reran
 |------|-------|---------|------|
 | Implement `BM25Retriever` (rank-bm25) | A | `src/retrieval/bm25_retriever.py` | ☐ |
 | Implement `DenseRetriever` (sentence-transformers + FAISS) | B | `src/retrieval/dense_retriever.py` | ☐ |
-| Viết `build_index.py` — build & persist cả BM25 lẫn dense index | A + B | `scripts/build_index.py` | ☐ |
+| Chốt shared retriever interface và output contract | A + B | `src/retrieval/base_retriever.py` | ☐ |
+| Viết `build_index.py` — build & persist cả BM25 lẫn dense index | A | `scripts/build_index.py` | ☐ |
 | Chạy build index, lưu vào `data/indices/` | A + B | `data/indices/` | ☐ |
 | Test BM25: retrieve 5 queries, verify kết quả hợp lý | A | `tests/test_retrieval/test_bm25.py` | ☐ |
 | Test Dense: retrieve 5 queries, verify kết quả hợp lý | B | `tests/test_retrieval/test_dense.py` | ☐ |
-| Chọn embedding model (e.g. `all-MiniLM-L6-v2`) → ghi vào config | B | `configs/retrieval.yaml` | ☐ |
+| Chọn embedding model `all-MiniLM-L6-v2`, FAISS index type, và ghi vào config | B | `configs/retrieval.yaml` | ☐ |
 | *(Optional)* Implement `HybridRetriever` (RRF fusion) | A | `src/retrieval/hybrid_retriever.py` | ☐ |
+
+### Shared retrieval contract
+
+Both retrievers must implement:
+
+```python
+build_index(chunks) -> None
+retrieve(query, top_k=5) -> list[dict]
+```
+
+Every retrieved item must have the same shape:
+
+```json
+{
+  "chunk_id": "...",
+  "doc_id": "...",
+  "text": "...",
+  "score": 0.0
+}
+```
+
+BM25 uses the project tokenizer/normalization rules. Dense retrieval uses
+`all-MiniLM-L6-v2` with a persisted FAISS CPU index. Retriever scores are used
+for ranking within a method and must not be interpreted as directly comparable
+between BM25 and Dense.
 
 ### Deliverables
 - [ ] BM25 index hoạt động
@@ -228,11 +254,47 @@ Build end-to-end pipeline: Question → Retrieve → Prompt → LLM → Answer +
 | Implement `PromptBuilder` — template yêu cầu answer + cite | A | `src/generation/prompt_builder.py` | ☐ |
 | Implement `Generator` — wrap OpenAI API (hoặc local model) | B | `src/generation/generator.py` | ☐ |
 | Implement `RAGPipelineV1` — ghép retriever + prompt + generator | A | `src/generation/rag_pipeline.py` | ☐ |
-| Config API key, model name, temperature | B | `configs/rag_v1.yaml`, `.env` | ☐ |
+| Chốt generator/pipeline interface và output contract | A + B | `src/generation/` | ☐ |
+| Config API key, exact model name/version, temperature, retries | B | `configs/rag_v1.yaml`, `.env` | ☐ |
 | Implement `run_rag.py` — chạy pipeline trên toàn bộ benchmark V1 | A | `scripts/run_rag.py` | ☐ |
 | Pipeline logging: lưu retrieved IDs, scores, prompt, answer, citations | B | `outputs/predictions/` | ☐ |
 | Chạy V1 pipeline trên benchmark V1, lưu predictions | A + B | `outputs/predictions/` | ☐ |
 | Smoke test: chạy 5 câu, kiểm tra answer có citation không | A + B | | ☐ |
+
+### RAG V1 interface contract
+
+The pipeline must follow:
+
+```text
+Retriever → PromptBuilder → Generator → RAGPipelineV1
+```
+
+The generator returns:
+
+```json
+{
+  "answer": "...",
+  "citations": ["chunk_id"],
+  "raw_response": "..."
+}
+```
+
+The pipeline output must be:
+
+```json
+{
+  "question": "...",
+  "retrieved_passages": [],
+  "prompt": "...",
+  "answer": "...",
+  "citations": []
+}
+```
+
+The implementation must validate that cited IDs are present in the retrieved
+passages. Record the model version, temperature, prompt version, and random
+seed (when supported) for reproducibility. Handle API failures with bounded
+retries and an explicit failure record.
 
 ### Prompt template cần enforce
 
@@ -258,9 +320,9 @@ Build end-to-end pipeline: Question → Retrieve → Prompt → LLM → Answer +
 
 | Task | Owner | File(s) | Done |
 |------|-------|---------|------|
-| Implement `recall_at_k`, `mrr` | A | `src/evaluation/retrieval_metrics.py` | ☐ |
-| Implement `exact_match`, `token_f1` | A | `src/evaluation/answer_metrics.py` | ☐ |
-| Implement `citation_precision`, `citation_recall` | B | `src/evaluation/citation_metrics.py` | ☐ |
+| Implement `recall_at_k`, `mrr`, and `all_support_recall` | A | `src/evaluation/retrieval_metrics.py` | ☐ |
+| Implement `exact_match`, `token_f1` with `accepted_answers` support | A | `src/evaluation/answer_metrics.py` | ☐ |
+| Define claim-level citation annotations and implement citation metrics | B | `src/evaluation/citation_metrics.py` | ☐ |
 | Implement `evaluate.py` — chạy tất cả metrics, xuất bảng kết quả | A | `scripts/evaluate.py` | ☐ |
 | Chạy evaluation trên BM25 + Dense predictions | A + B | `outputs/results/` | ☐ |
 | **Error analysis**: phân loại ~20 lỗi thủ công (retrieval/gen/citation) | B | `src/evaluation/error_analysis.py` | ☐ |
@@ -283,6 +345,36 @@ Build end-to-end pipeline: Question → Retrieve → Prompt → LLM → Answer +
 | Dense     |      |          |            |            |
 ```
 
+### Metric definitions
+
+- `recall_at_k`: proportion of questions for which at least one gold passage
+  appears in the top-k retrieved passages.
+- `all_support_recall`: proportion of questions for which every gold passage
+  (or every required gold document, when document-level evaluation is chosen)
+  is retrieved.
+- `exact_match`: compare the prediction against the canonical answer and
+  `accepted_answers` after the shared normalization rules are applied.
+- `token_f1`: token-level F1 against the canonical/accepted answer that gives
+  the best score.
+
+Citation evaluation requires claim-level annotations because `gold_passages`
+alone does not identify which passage supports each generated claim:
+
+```json
+"claims": [
+  {
+    "claim": "Argentina won the tournament",
+    "supporting_passages": ["2022_FIFA_World_Cup_chunk_037"]
+  }
+]
+```
+
+For citation annotations, use the scale `0 = unsupported`, `1 = partially
+supported`, and `2 = fully supported`. Define citation precision as the
+fraction of cited passages that support the associated claims, and citation
+recall as the fraction of annotated claims covered by at least one correct
+citation.
+
 ### Deliverables
 - [ ] Metrics cho BM25 và Dense trên V1 benchmark
 - [ ] Error analysis table (≥20 examples phân loại thủ công)
@@ -302,7 +394,7 @@ Chọn **1 cải tiến** và implement cho câu hỏi compositional/multi-hop.
 | Task | Owner | File(s) | Done |
 |------|-------|---------|------|
 | Chạy V1 pipeline trên benchmark V2 trước (baseline) | A | `outputs/predictions/` | ☐ |
-| Implement `decompose_query()` — LLM tách câu hỏi phức tạp thành sub-questions | A | `src/generation/rag_pipeline_v2.py` | ☐ |
+| Implement `decompose_query()` — LLM tách câu hỏi phức tạp thành sub-questions | A | `src/generation/query_decomposer.py` | ☐ |
 | Implement V2 pipeline: decompose → retrieve per sub-Q → aggregate → generate | B | `src/generation/rag_pipeline_v2.py` | ☐ |
 | Config V2 | A | `configs/rag_v2.yaml` | ☐ |
 | Update `run_rag.py` hỗ trợ `--version v2` | B | `scripts/run_rag.py` | ☐ |
@@ -313,14 +405,20 @@ Chọn **1 cải tiến** và implement cho câu hỏi compositional/multi-hop.
 
 ```
 Complex question
-    ↓ decompose_query()
+    ↓ query_decomposer.decompose_query()
 Sub-Q1 → Retriever → passages_1
 Sub-Q2 → Retriever → passages_2
-    ↓ aggregate evidence
+    ↓ deduplicate and aggregate evidence
 PromptBuilder (merged passages)
     ↓
 LLM → Answer + Citations
 ```
+
+V2 will implement **query decomposition only** as the primary improvement.
+Iterative retrieval and reranking remain optional and must not be mixed into
+the main comparison unless separately documented. The V2 output must record
+the generated sub-questions, retrieved passages per sub-question, the merged
+deduplicated evidence, answer, and citations.
 
 ### Deliverables
 - [ ] V1 baseline results trên V2 benchmark
@@ -340,10 +438,20 @@ LLM → Answer + Citations
 |------|-------|---------|------|
 | Chạy metrics cho V1-on-V2 baseline | A | `outputs/results/` | ☐ |
 | Chạy metrics cho V2-on-V2 | A | `outputs/results/` | ☐ |
-| Tính **all-support recall** (tất cả gold docs được retrieve?) | B | `src/evaluation/retrieval_metrics.py` | ☐ |
+| Tính **all-support recall** (tất cả gold passages/docs được retrieve?) | B | `src/evaluation/retrieval_metrics.py` | ☐ |
 | Phân tích kết quả theo question_type (multi-doc, comparison, multi-hop, aggregation) | B | `outputs/results/` | ☐ |
 | Phân tích kết quả theo số hops | A | `outputs/results/` | ☐ |
 | Error analysis V2: phân loại ~15 lỗi thủ công | A + B | | ☐ |
+
+### V2 evaluation requirements
+
+- Report results by `question_type` and by `num_hops`.
+- Compare V1-on-V2 and V2-on-V2 using the same benchmark, generator, and
+  evaluation settings.
+- Report both passage-level and document-level all-support recall when the
+  gold annotation contains multiple passages/documents.
+- When multiple sub-questions retrieve the same passage, deduplicate it before
+  computing final evidence coverage and citation metrics.
 
 ### Bảng so sánh cần có
 
@@ -371,11 +479,20 @@ Chọn **1–2 biến** để thí nghiệm có kiểm soát. Chỉ thay đổi 
 
 | Task | Owner | File(s) | Done |
 |------|-------|---------|------|
-| **Exp 1**: So sánh k = 1, 3, 5, 10 (cố định retriever + generator) | A | `experiments/` | ☐ |
-| **Exp 2**: So sánh BM25 vs Dense vs (Hybrid) (cố định k + generator) | B | `experiments/` | ☐ |
+| **Exp 1**: So sánh k = 1, 3, 5, 10 passages trong final prompt (cố định retriever + generator) | A | `experiments/` | ☐ |
+| **Exp 2**: So sánh BM25 vs Dense (Hybrid optional) (cố định k + generator) | B | `experiments/` | ☐ |
 | Chạy tất cả experiments, lưu results | A + B | `outputs/results/` | ☐ |
 | Vẽ charts / bảng so sánh | B | `notebooks/` | ☐ |
 | Viết nhận xét: more context giúp hay gây noise? | A | | ☐ |
+
+### Experimental controls
+
+For every ablation, keep the following fixed unless it is the experimental
+variable: benchmark version, corpus snapshot, prompt template, generator/model
+version, temperature, random seed, answer normalization, and evaluation
+metrics. In Exp 1, `k` means the total number of retrieved passages included
+in the final prompt. In Exp 2, compare BM25 and Dense with the same `k` and
+generator; run Hybrid only if the baseline experiments are complete.
 
 ### Deliverables
 - [ ] Bảng kết quả Exp 1 (varying k)
@@ -395,10 +512,23 @@ Tổng hợp tất cả kết quả, viết final analysis, hoàn thiện repo.
 |------|-------|---------|------|
 | Viết final analysis trả lời 7 research questions | A + B | Report | ☐ |
 | Tạo notebook tổng hợp visualisations (charts, tables) | B | `notebooks/` | ☐ |
-| Clean up code, docstrings, README | A | toàn repo | ☐ |
+| Clean up code and docstrings | A | toàn repo, trừ `README.md` | ☐ |
 | Hoàn thiện `requirements.txt` (chỉ giữ dependencies thật sự dùng) | A | `requirements.txt` | ☐ |
-| Đảm bảo reproducibility: viết hướng dẫn chạy lại từ đầu | B | `README.md` | ☐ |
+| Hoàn thiện `README.md` và hướng dẫn reproducibility chạy lại từ đầu | B | `README.md` | ☐ |
 | Review chéo toàn bộ | A ↔ B | | ☐ |
+
+### Reproducibility checklist
+
+The final README must document:
+
+- corpus version and source snapshot;
+- benchmark version and question counts;
+- Python/dependency versions;
+- retrieval models and index settings;
+- generator model/version, temperature, and prompt version;
+- random seeds and hardware/runtime assumptions;
+- commands to rebuild the corpus, indexes, predictions, and evaluation tables;
+- known limitations and any optional components that were not run.
 
 ### 7 câu hỏi cần trả lời trong Final Analysis
 
