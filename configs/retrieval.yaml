@@ -9,5 +9,7 @@ bm25:
 
 dense:
   index_dir: data/indices/dense
-  params: {}
-  
+  params:
+    model_name: all-MiniLM-L6-v2
+    normalize_embeddings: true
+    device: cpu
