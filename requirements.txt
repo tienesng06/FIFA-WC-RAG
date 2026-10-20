@@ -8,7 +8,7 @@ nltk
 tiktoken
 
 # ── Sparse retrieval ───────────────────────────────────────
-rank-bm25
+rank-bm25==0.2.2
 
 # ── Dense retrieval ────────────────────────────────────────
 sentence-transformers
@@ -38,3 +38,4 @@ python-dotenv
 tqdm
 pandas
 numpy
+pytest
