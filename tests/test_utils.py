@@ -1,6 +1,8 @@
 import pytest
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
-from src.utils.io_utils import corpus_paths, verify_corpus_manifest, write_corpus_manifest
+from src.utils.io_utils import corpus_paths, create_run_manifest, verify_corpus_manifest, write_corpus_manifest
 
 
 def test_corpus_paths_returns_versioned_layout(tmp_path):
@@ -31,3 +33,26 @@ def test_corpus_manifest_verifies_and_detects_mismatch(tmp_path):
     chunks.write_text('{"chunk_id":"changed"}\n', encoding="utf-8")
     with pytest.raises(ValueError, match="SHA-256 mismatch"):
         verify_corpus_manifest("v1", chunks, manifest_dir)
+
+
+def test_run_manifest_creation_writes_prediction_and_result_manifests(tmp_path):
+    now = datetime(2026, 10, 26, 10, 30, tzinfo=ZoneInfo("Asia/Ho_Chi_Minh"))
+    run = create_run_manifest(
+        corpus_version="v1",
+        benchmark_version="v1",
+        benchmark_file="benchmark/v1/questions.json",
+        retriever="bm25",
+        top_k=5,
+        pipeline="v1",
+        model_name="test-model",
+        temperature=0.0,
+        seed=17,
+        prompt_version="v1",
+        outputs_root=tmp_path / "outputs",
+        now=now,
+    )
+    assert run["run_id"] == "20261026-103000_v1_bm25_k5"
+    assert run["corpus_sha256"] == "809ca7299ef02ca5ec30abcf3cf958d7648408d8aa1ec73fd017e6bd25e0d217"
+    for kind in ("predictions", "results"):
+        manifest = tmp_path / "outputs" / kind / run["run_id"] / "run_manifest.json"
+        assert manifest.is_file()

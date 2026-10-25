@@ -12,7 +12,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.corpus.collector import TxtFileLoader
+from src.corpus.collector import TxtFileLoader, WikipediaLoader
 from src.corpus.cleaner import TextCleaner
 from src.corpus.chunker import DocumentChunker
 from src.utils.io_utils import corpus_paths, save_jsonl, write_corpus_manifest
@@ -31,10 +31,16 @@ def main():
     version = args.corpus_version or config.get("corpus_version", "v1")
     paths = corpus_paths(version)
 
-    if config["data_source"] != "local":
-        raise ValueError("Only 'local' data source is supported in this script.")
-
-    loader = TxtFileLoader(paths["raw"])
+    if config["data_source"] == "local":
+        loader = TxtFileLoader(paths["raw"])
+    elif config["data_source"] == "wikipedia":
+        loader = WikipediaLoader(
+            config=config.get("wikipedia", config),
+            raw_root=paths["raw"],
+            snapshot_dir=config.get("snapshot_dir"),
+        )
+    else:
+        raise ValueError("data_source must be 'local' or 'wikipedia'.")
     cleaner = TextCleaner()
     chunker = DocumentChunker(
         max_tokens=config["chunking"]["max_tokens"],
@@ -91,7 +97,7 @@ def main():
             "overlap": config["chunking"]["overlap"],
             "tokenizer": config["chunking"].get("tokenizer", "cl100k_base"),
         },
-        source=config.get("source", "kaggle" if version == "v1" else "wikipedia"),
+        source=config.get("source", "kaggle" if config["data_source"] == "local" else "wikipedia"),
     )
 
     print()

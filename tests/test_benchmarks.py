@@ -1,6 +1,8 @@
 import json
 
 from scripts import resolve_gold, validate_benchmark
+from scripts.evaluate import validate_compatible_runs
+import pytest
 
 
 def _fake_paths(monkeypatch, tmp_path):
@@ -50,3 +52,19 @@ def test_resolve_gold_finds_quote_in_tiny_fixture(monkeypatch, tmp_path):
     resolved = json.loads(output.read_text(encoding="utf-8"))
     assert resolved[0]["gold_passages"] == ["c1"]
     assert json.loads(benchmark.read_text(encoding="utf-8"))[0]["gold_passages"] == ["old_chunk"]
+
+
+def test_evaluate_refuses_mismatched_run_manifests(tmp_path):
+    first = tmp_path / "first"
+    second = tmp_path / "second"
+    first.mkdir()
+    second.mkdir()
+    (first / "run_manifest.json").write_text(json.dumps({
+        "corpus_version": "v1", "benchmark_version": "v1",
+    }), encoding="utf-8")
+    (second / "run_manifest.json").write_text(json.dumps({
+        "corpus_version": "v1.1", "benchmark_version": "v2",
+    }), encoding="utf-8")
+    with pytest.raises(ValueError, match="Cannot compare runs"):
+        validate_compatible_runs([first, second])
+    assert len(validate_compatible_runs([first, second], allow_mismatch=True)) == 2

@@ -3,9 +3,11 @@ io_utils.py — JSON/JSONL read-write helpers and path utilities.
 """
 import hashlib
 import json
+import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, List
+from zoneinfo import ZoneInfo
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 MANIFEST_DIR = PROJECT_ROOT / "manifests"
@@ -109,4 +111,57 @@ def verify_corpus_manifest(
             f"Corpus {version} SHA-256 mismatch for {chunks_path}: "
             f"manifest={expected}, actual={actual}"
         )
+    return manifest
+
+
+def create_run_manifest(
+    *,
+    corpus_version: str,
+    benchmark_version: str,
+    benchmark_file: str | Path,
+    retriever: str,
+    top_k: int,
+    pipeline: str,
+    model_name: str | None = None,
+    temperature: float | None = None,
+    seed: int | None = None,
+    prompt_version: str | None = None,
+    outputs_root: str | Path = PROJECT_ROOT / "outputs",
+    now: datetime | None = None,
+) -> dict:
+    """Create a reproducibility manifest in per-run prediction/result folders."""
+    if top_k < 1:
+        raise ValueError("top_k must be >= 1")
+    local_now = now or datetime.now(ZoneInfo("Asia/Ho_Chi_Minh"))
+    run_id = f"{local_now:%Y%m%d-%H%M%S}_{pipeline}_{retriever}_k{top_k}"
+    corpus_manifest = verify_corpus_manifest(corpus_version)
+    benchmark_file = Path(benchmark_file)
+    try:
+        git_commit = subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=PROJECT_ROOT,
+            check=True, capture_output=True, text=True,
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        git_commit = None
+    manifest = {
+        "run_id": run_id,
+        "corpus_version": corpus_version,
+        "corpus_sha256": corpus_manifest["sha256"],
+        "benchmark_version": benchmark_version,
+        "benchmark_file_sha256": sha256_file(benchmark_file),
+        "retriever": retriever,
+        "top_k": top_k,
+        "pipeline": pipeline,
+        "model_name": model_name,
+        "temperature": temperature,
+        "seed": seed,
+        "prompt_version": prompt_version,
+        "git_commit": git_commit,
+        "created_at": local_now.isoformat(),
+    }
+    root = Path(outputs_root)
+    for kind in ("predictions", "results"):
+        run_dir = root / kind / run_id
+        run_dir.mkdir(parents=True, exist_ok=True)
+        save_json(manifest, run_dir / "run_manifest.json")
     return manifest
