@@ -11,6 +11,27 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 MANIFEST_DIR = PROJECT_ROOT / "manifests"
 
 
+def corpus_paths(version: str, root: str | Path = PROJECT_ROOT) -> dict[str, Path]:
+    """Return the canonical data locations for a corpus release."""
+    if not version or Path(version).name != version or version in {".", ".."}:
+        raise ValueError(f"Invalid corpus version: {version!r}")
+    root = Path(root)
+    raw = root / "data" / "raw" / ("kaggle" if version == "v1" else "wikipedia")
+    corpus = root / "data" / "corpus" / version
+    processed = root / "data" / "processed" / version
+    indices = root / "data" / "indices" / version
+    return {
+        "raw": raw,
+        "corpus": corpus,
+        "documents": corpus / "documents.jsonl",
+        "processed": processed,
+        "chunks": processed / "chunks.jsonl",
+        "indices": indices,
+        "bm25_index": indices / "bm25",
+        "dense_index": indices / "dense",
+    }
+
+
 def load_json(path: str) -> Any:
     with Path(path).open(encoding="utf-8") as file:
         return json.load(file)
@@ -80,7 +101,7 @@ def verify_corpus_manifest(
         raise FileNotFoundError(f"Corpus manifest not found: {manifest_path}")
     manifest = load_json(str(manifest_path))
     if chunks_path is None:
-        chunks_path = PROJECT_ROOT / "data" / "processed" / version / "chunks.jsonl"
+        chunks_path = corpus_paths(version)["chunks"]
     actual = sha256_file(chunks_path)
     expected = manifest.get("sha256")
     if actual != expected:

@@ -1,7 +1,9 @@
 data_source: local
+corpus_version: v1
 raw_dir: data/raw/kaggle
 processed_path: data/processed/v1/chunks.jsonl
 
 chunking:
  max_tokens: 400
  overlap: 50
+ tokenizer: cl100k_base

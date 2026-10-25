@@ -1,6 +1,14 @@
 import pytest
 
-from src.utils.io_utils import verify_corpus_manifest, write_corpus_manifest
+from src.utils.io_utils import corpus_paths, verify_corpus_manifest, write_corpus_manifest
+
+
+def test_corpus_paths_returns_versioned_layout(tmp_path):
+    paths = corpus_paths("v1.1", root=tmp_path)
+    assert paths["raw"] == tmp_path / "data/raw/wikipedia"
+    assert paths["documents"] == tmp_path / "data/corpus/v1.1/documents.jsonl"
+    assert paths["chunks"] == tmp_path / "data/processed/v1.1/chunks.jsonl"
+    assert paths["bm25_index"] == tmp_path / "data/indices/v1.1/bm25"
 
 
 def test_corpus_manifest_verifies_and_detects_mismatch(tmp_path):
