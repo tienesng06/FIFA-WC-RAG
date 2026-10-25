@@ -2,6 +2,13 @@
 
 from __future__ import annotations
 
+import os
+
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
+os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
+
+
 import pickle
 from pathlib import Path
 from typing import Any
@@ -44,6 +51,11 @@ class DenseRetriever(BaseRetriever):
 
     @staticmethod
     def _load_faiss() -> Any:
+        # Import torch before faiss to avoid OpenMP (segfault on macOS ARM).
+        try:
+            import torch
+        except ImportError:
+            pass
         try:
             import faiss
         except ImportError as exc:
