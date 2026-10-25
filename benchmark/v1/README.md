@@ -58,3 +58,33 @@ For each item, verify that:
 ```text
 benchmark/v1/questions.json
 ```
+# Benchmark V1
+
+`questions.json` is the frozen V1 benchmark. Do not edit its questions or gold
+annotations as part of corpus migrations.
+
+An optional evidence field may be added in future benchmark revisions:
+
+```json
+"gold_evidence": [
+  {"doc_id": "...", "section": "...", "quote": "...", "corpus_version": "v1"}
+]
+```
+
+Each quote should be copied verbatim from the stated document and corpus
+version. Existing questions without `gold_evidence` remain valid.
+# Benchmark V1
+
+`questions.json` is the frozen V1 benchmark. Do not edit its questions or gold
+annotations as part of corpus migrations.
+
+An optional evidence field may be added in future benchmark revisions:
+
+```json
+"gold_evidence": [
+  {"doc_id": "...", "section": "...", "quote": "...", "corpus_version": "v1"}
+]
+```
+
+Each quote should be copied verbatim from the stated document and corpus
+version. Existing questions without `gold_evidence` remain valid.
