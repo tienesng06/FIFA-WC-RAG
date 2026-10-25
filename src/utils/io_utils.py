@@ -1,22 +1,91 @@
 """
 io_utils.py — JSON/JSONL read-write helpers and path utilities.
 """
+import hashlib
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, List
 
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+MANIFEST_DIR = PROJECT_ROOT / "manifests"
+
 
 def load_json(path: str) -> Any:
-    pass
+    with Path(path).open(encoding="utf-8") as file:
+        return json.load(file)
 
 
 def save_json(data: Any, path: str, indent: int = 2) -> None:
-    pass
+    destination = Path(path)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with destination.open("w", encoding="utf-8", newline="\n") as file:
+        json.dump(data, file, ensure_ascii=False, indent=indent)
+        file.write("\n")
 
 
 def load_jsonl(path: str) -> List[dict]:
-    pass
+    with Path(path).open(encoding="utf-8") as file:
+        return [json.loads(line) for line in file if line.strip()]
 
 
 def save_jsonl(data: List[dict], path: str) -> None:
-    pass
+    destination = Path(path)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with destination.open("w", encoding="utf-8", newline="\n") as file:
+        for record in data:
+            file.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+
+def sha256_file(path: str | Path) -> str:
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as file:
+        for block in iter(lambda: file.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def write_corpus_manifest(
+    version: str,
+    chunks_path: str | Path,
+    num_docs: int,
+    num_chunks: int,
+    chunker_config: dict,
+    source: str,
+    manifest_dir: str | Path = MANIFEST_DIR,
+) -> dict:
+    """Write a tracked manifest describing one processed corpus version."""
+    chunks = Path(chunks_path)
+    manifest = {
+        "corpus_version": version,
+        "sha256": sha256_file(chunks),
+        "num_docs": num_docs,
+        "num_chunks": num_chunks,
+        "chunker_config": chunker_config,
+        "source": source,
+        "created_at": datetime.now(timezone.utc).isoformat(),
+    }
+    save_json(manifest, Path(manifest_dir) / f"corpus_{version}.json")
+    return manifest
+
+
+def verify_corpus_manifest(
+    version: str,
+    chunks_path: str | Path | None = None,
+    manifest_dir: str | Path = MANIFEST_DIR,
+) -> dict:
+    """Verify the current chunks file against its recorded SHA-256."""
+    manifest_path = Path(manifest_dir) / f"corpus_{version}.json"
+    if not manifest_path.is_file():
+        raise FileNotFoundError(f"Corpus manifest not found: {manifest_path}")
+    manifest = load_json(str(manifest_path))
+    if chunks_path is None:
+        chunks_path = PROJECT_ROOT / "data" / "processed" / version / "chunks.jsonl"
+    actual = sha256_file(chunks_path)
+    expected = manifest.get("sha256")
+    if actual != expected:
+        raise ValueError(
+            f"Corpus {version} SHA-256 mismatch for {chunks_path}: "
+            f"manifest={expected}, actual={actual}"
+        )
+    return manifest

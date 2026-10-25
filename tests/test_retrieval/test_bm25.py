@@ -93,7 +93,7 @@ def test_save_load(retriever, tmp_path):
 def test_real_corpus_five_queries():
     root = Path(__file__).resolve().parents[2]
 
-    with(root/"data/processed/chunks.jsonl").open(encoding="utf-8") as file:
+    with(root/"data/processed/v1/chunks.jsonl").open(encoding="utf-8") as file:
         chunks = [json.loads(line) for line in file if line.strip()]
 
     model = BM25Retriever()

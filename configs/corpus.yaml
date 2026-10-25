@@ -1,6 +1,6 @@
 data_source: local
-raw_dir: data/raw
-processed_path: data/processed/chunks.jsonl
+raw_dir: data/raw/kaggle
+processed_path: data/processed/v1/chunks.jsonl
 
 chunking:
  max_tokens: 400
