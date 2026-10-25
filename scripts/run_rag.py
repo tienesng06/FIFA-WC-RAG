@@ -1,15 +1,177 @@
-"""
-run_rag.py — Phase 4 & 7 entry point.
-Runs the RAG pipeline (V1 or V2) on the benchmark and writes predictions.
-Usage:
-    python scripts/run_rag.py --config configs/rag_v1.yaml
-    python scripts/run_rag.py --config configs/rag_v2.yaml
+"""Run the Week 4 RAG V1 baseline.
+
+Examples, from the project root:
+    python -m scripts.run_rag --retriever bm25 --limit 5 --dry-run
+    python -m scripts.run_rag --retriever bm25 --limit 5
+    python -m scripts.run_rag --retriever dense
+
+An empty configs/rag_v1.yaml uses defaults. Optional YAML keys:
+retrieval_config, benchmark_path, retriever, top_k, output_path, generator.
+The generator mapping supplies constructor keyword arguments to Member B's
+Generator. Its generate(prompt, passages) returns answer/citations/raw_response.
+--dry-run performs retrieval and prompt construction without calling an LLM.
 """
 
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import sys
 
-def main():
-    pass
+import yaml
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.generation.prompt_builder import PromptBuilder
+from src.generation.rag_pipeline import RAGPipelineV1
+
+
+def project_path(value: str | Path) -> Path:
+    path = Path(value)
+    return path if path.is_absolute() else PROJECT_ROOT / path
+
+
+def load_yaml(path: Path) -> dict:
+    with path.open(encoding="utf-8") as file:
+        data = yaml.safe_load(file)
+    if data is None:
+        return {}
+    if not isinstance(data, dict):
+        raise ValueError(f"Configuration must be a YAML mapping: {path}")
+    return data
+
+
+def load_retriever(method: str, retrieval_config: dict):
+    index_dir = project_path(retrieval_config[method]["index_dir"])
+    if method == "bm25":
+        from src.retrieval.bm25_retriever import BM25Retriever
+        return BM25Retriever.load(index_dir)
+    from src.retrieval.dense_retriever import DenseRetriever
+    return DenseRetriever.load(index_dir)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Run the RAG V1 benchmark.")
+    parser.add_argument("--config", default="configs/rag_v1.yaml")
+    parser.add_argument("--retriever", choices=["bm25", "dense"])
+    parser.add_argument("--top-k", type=int)
+    parser.add_argument("--limit", type=int)
+    parser.add_argument("--output")
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args(argv)
+
+    config = load_yaml(project_path(args.config))
+    method = args.retriever or config.get("retriever", "bm25")
+    if method not in ("bm25", "dense"):
+        raise ValueError("retriever must be bm25 or dense.")
+    top_k = args.top_k if args.top_k is not None else config.get("top_k", 5)
+    if type(top_k) is not int or top_k <= 0:
+        raise ValueError("top_k must be a positive integer.")
+    if args.limit is not None and args.limit <= 0:
+        raise ValueError("limit must be a positive integer.")
+
+    benchmark_path = project_path(
+        config.get("benchmark_path", "benchmark/v1/questions.json")
+    )
+    with benchmark_path.open(encoding="utf-8") as file:
+        questions = json.load(file)
+    if not isinstance(questions, list) or not questions:
+        raise ValueError("Benchmark must contain a non-empty list of questions.")
+    seen_ids = set()
+    for item in questions:
+        if not isinstance(item, dict):
+            raise ValueError("Every benchmark item must be a dictionary.")
+        for field in ("id", "question"):
+            if not isinstance(item.get(field), str) or not item[field].strip():
+                raise ValueError(f"Missing or invalid benchmark field: {field}")
+        if item["id"] in seen_ids:
+            raise ValueError(f"Duplicate benchmark question ID: {item['id']}")
+        seen_ids.add(item["id"])
+    selected = questions[:args.limit] if args.limit is not None else questions
+
+    retrieval_config = load_yaml(project_path( config.get("retrieval_config", "configs/retrieval.yaml")
+    ))
+    retriever = load_retriever(method, retrieval_config)
+    prompt_builder = PromptBuilder()
+    generator_params = config.get("generator", {})
+    if not isinstance(generator_params, dict):
+        raise ValueError("generator configuration must be a mapping.")
+
+    generator = None
+    if not args.dry_run:
+        from src.generation.generator import Generator
+        generator = Generator(**generator_params)
+    pipeline = RAGPipelineV1(retriever, generator, prompt_builder)
+
+    started_at = datetime.now(timezone.utc).isoformat()
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    folder = "outputs/logs" if args.dry_run else "outputs/predictions"
+    mode = "dry_run" if args.dry_run else "predictions"
+    default_output = f"{folder}/v1_{method}_{mode}_{stamp}.jsonl"
+    output = project_path(args.output or config.get("output_path") or default_output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+
+    public_keys = (
+        "provider", "model", "model_name", "temperature", "seed",
+        "timeout", "timeout_seconds", "max_retries",
+    )
+    public_settings = {
+        key: generator_params[key] for key in public_keys if key in generator_params
+    }
+    metadata = {
+        "started_at": started_at,
+        "retriever": method,
+        "top_k": top_k,
+        "index_dir": str(project_path(retrieval_config[method]["index_dir"])),
+        "benchmark_sha256": hashlib.sha256(benchmark_path.read_bytes()).hexdigest(),
+        "model_name": getattr(generator, "model_name", None)
+        or public_settings.get("model_name") or public_settings.get("model"),
+        "temperature": getattr(generator, "temperature", public_settings.get("temperature")),
+        "seed": getattr(generator, "seed", public_settings.get("seed")),
+        "prompt_version": prompt_builder.VERSION,
+        "generator_settings": public_settings,
+    }
+
+    failures = 0
+    with output.open("x", encoding="utf-8", newline="\n") as file:
+        for number, item in enumerate(selected, start=1):
+            if args.dry_run:
+                record = {
+                    "question": item["question"], "retrieved_passages": [],
+                    "prompt": "", "answer": "", "citations": [],
+                    "raw_response": "", "status": "dry_run", "error": None,
+                }
+                try:
+                    passages = retriever.retrieve(item["question"], top_k=top_k)
+                    record["retrieved_passages"] = passages
+                    record["prompt"] = prompt_builder.build(item["question"], passages)
+                except Exception as exc:
+                    record["status"] = "error"
+                    record["error"] = f"{type(exc).__name__}: {exc}"
+            else:
+                record = pipeline.run(item["question"], top_k=top_k)
+
+            record["question_id"] = item["id"]
+            record["question_type"] = item.get("question_type")
+            record["run_metadata"] = metadata
+            file.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n")
+            file.flush()
+            failures += int(record["status"] == "error")
+            print(f"[{number}/{len(selected)}] {item['id']}: {record['status']}")
+            if record["error"]:
+                print("  ", record["error"])
+
+    print("Output:", output)
+    print("Records:", len(selected))
+    print("Failures:", failures)
+    if args.dry_run:
+        print("Dry run only: no LLM was called and no answers were generated.")
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
