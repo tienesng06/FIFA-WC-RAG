@@ -212,14 +212,14 @@ Implement 2 retrieval methods bắt buộc (BM25, Dense) + optional hybrid/reran
 
 ### Shared retrieval contract
 
-Both retrievers must implement:
+Cả hai retriever phải implement:
 
 ```python
 build_index(chunks) -> None
 retrieve(query, top_k=5) -> list[dict]
 ```
 
-Every retrieved item must have the same shape:
+Mỗi retrieved item phải có cùng shape:
 
 ```json
 {
@@ -230,10 +230,10 @@ Every retrieved item must have the same shape:
 }
 ```
 
-BM25 uses the project tokenizer/normalization rules. Dense retrieval uses
-`all-MiniLM-L6-v2` with a persisted FAISS CPU index. Retriever scores are used
-for ranking within a method and must not be interpreted as directly comparable
-between BM25 and Dense.
+BM25 dùng tokenizer/normalization rules của project. Dense retrieval dùng
+`all-MiniLM-L6-v2` với một FAISS CPU index đã được persist. Retriever scores
+chỉ dùng để ranking bên trong cùng một method và **không** được diễn giải là
+so sánh trực tiếp được giữa BM25 và Dense.
 
 ### Deliverables
 - [ ] BM25 index hoạt động
@@ -245,31 +245,72 @@ between BM25 and Dense.
 ## Week 4 (19/10 – 25/10) — Phase 4: RAG V1 Pipeline
 
 ### Mục tiêu
-Build end-to-end pipeline: Question → Retrieve → Prompt → LLM → Answer + Citations.
+Xây dựng pipeline RAG single-hop có thể reproduce cho benchmark V1. Mục tiêu
+nghiên cứu là đo answer quality và citation quality với corpus, retriever,
+prompt và generator config được cố định; đây là baseline để Week 5 evaluate.
+
+### Thứ tự thực hiện và các điểm cần thống nhất trước khi code
+
+1. **A + B thống nhất interfaces và prediction schema.** Dùng contract bên dưới;
+   prompt/parser không được tự tạo chunk ID hoặc thay đổi retrieval results.
+2. **B chốt generator config và API-key setup.** API secret chỉ lấy từ environment
+   hoặc `.env`; `.env` phải được Git ignore. Chọn chính xác provider/model ID,
+   temperature, timeout, retry limit và xác định provider có hỗ trợ seed không.
+   Setting nào không được hỗ trợ thì ghi `null`.
+3. **A implement PromptBuilder; B implement Generator** theo contract đã chốt.
+   Hai task có thể chạy song song sau bước 1.
+4. **A tích hợp `RAGPipelineV1`; B implement prediction logging/serialization.**
+   Thống nhất error handling và logging fields trước khi tích hợp.
+5. **A build CLI; A + B chạy tests và smoke test 5 câu.** Chỉ chạy toàn bộ V1
+   benchmark sau khi smoke test, cost và runtime đã được kiểm tra.
+
+### Interfaces và prediction records cần thống nhất
+
+- Retriever nhận question và trả về list chunk dictionaries có ít nhất
+  `chunk_id`, `doc_id`, `text`, numeric `score` (kèm source metadata).
+- `PromptBuilder.build(question, passages) -> str`.
+- `Generator.generate(prompt, passages) -> {"answer": str, "citations": list[str],
+  "raw_response": str}`. Model nên trả về structured answer/citation object;
+  parser phải xử lý malformed output một cách rõ ràng, không được coi là success
+  một cách im lặng.
+- `RAGPipelineV1.run(question, top_k=5) -> prediction record`, giữ nguyên các
+  retrieved passage dictionaries gốc và validate từng citation dựa trên các
+  `chunk_id` đã được retrieve.
+- Nếu model output malformed, API retries đã hết, hoặc citation ID không hợp lệ,
+  hãy lưu prediction record kèm error/status rõ ràng. Không âm thầm bỏ citation
+  hoặc đánh dấu run là thành công. Có thể retry transient API errors với giới hạn;
+  retry malformed output cũng phải có giới hạn và được log.
+- Mỗi prediction record gồm `question_id`, `question`, `question_type`,
+  `retrieved_passages`, `prompt`, `answer`, `citations`, `raw_response`,
+  `model_name`, `temperature`, `seed`, `prompt_version`, `status`, và `error`.
+  Lưu một JSONL record cho mỗi benchmark question để không mất failed examples.
+- Lưu prompt version và toàn bộ generation settings cùng với predictions. Các field
+  `gold_*` trong benchmark chỉ là labels, không được đưa vào retrieval/generation.
 
 ### Phân công
 
 | Task | Owner | File(s) | Done |
 |------|-------|---------|------|
-| Implement `PromptBuilder` — template yêu cầu answer + cite | A | `src/generation/prompt_builder.py` | ☐ |
-| Implement `Generator` — wrap OpenAI API (hoặc local model) | B | `src/generation/generator.py` | ☐ |
-| Implement `RAGPipelineV1` — ghép retriever + prompt + generator | A | `src/generation/rag_pipeline.py` | ☐ |
-| Chốt generator/pipeline interface và output contract | A + B | `src/generation/` | ☐ |
-| Config API key, exact model name/version, temperature, retries | B | `configs/rag_v1.yaml`, `.env` | ☐ |
-| Implement `run_rag.py` — chạy pipeline trên toàn bộ benchmark V1 | A | `scripts/run_rag.py` | ☐ |
-| Pipeline logging: lưu retrieved IDs, scores, prompt, answer, citations | B | `outputs/predictions/` | ☐ |
-| Chạy V1 pipeline trên benchmark V1, lưu predictions | A + B | `outputs/predictions/` | ☐ |
-| Smoke test: chạy 5 câu, kiểm tra answer có citation không | A + B | | ☐ |
+| Thống nhất interfaces, failure policy, prediction schema, và chọn retriever (BM25 hoặc Dense) | A + B | `src/generation/`, `configs/rag_v1.yaml` | ☐ |
+| Implement prompt với evidence-only, citation-per-claim, và abstention instructions; version hóa template | A | `src/generation/prompt_builder.py` | ☐ |
+| Implement generator adapter, structured-output parsing, timeout, bounded retries, và explicit failures | B | `src/generation/generator.py` | ☐ |
+| Cấu hình provider, exact model identifier, temperature, timeout/retries, optional seed, và API key chỉ lấy từ environment | B | `configs/rag_v1.yaml`, `.env.example`, `.gitignore` | ☐ |
+| Tích hợp retriever, prompt builder, generator; validate cited IDs với retrieved chunks và giữ nguyên retrieval scores | A | `src/generation/rag_pipeline.py` | ☐ |
+| Implement prediction writer: một JSONL record cho mỗi question, bao gồm cả failed cases và run metadata | B | `src/utils/io_utils.py`, `outputs/predictions/` | ☐ |
+| Implement CLI để chọn retriever/config, đọc V1 questions, chạy toàn bộ questions, và ghi versioned JSONL output | A | `scripts/run_rag.py` | ☐ |
+| Viết unit/integration tests cho prompt, parsing, citations, empty retrieval, retries/failures, và output schema | A + B | `tests/test_generation/` | ☐ |
+| Smoke test 5 câu V1; kiểm tra answerability, citation IDs, và failure records trước khi chạy full | A + B | `outputs/predictions/` | ☐ |
+| Chạy full V1 benchmark với fixed settings và lưu lại reproducibility metadata | A + B | `outputs/predictions/` | ☐ |
 
 ### RAG V1 interface contract
 
-The pipeline must follow:
+Pipeline phải theo flow sau:
 
 ```text
 Retriever → PromptBuilder → Generator → RAGPipelineV1
 ```
 
-The generator returns:
+Generator trả về:
 
 ```json
 {
@@ -279,22 +320,30 @@ The generator returns:
 }
 ```
 
-The pipeline output must be:
+Prediction record của pipeline phải có ít nhất:
 
 ```json
 {
+  "question_id": "v1_001",
   "question": "...",
   "retrieved_passages": [],
   "prompt": "...",
   "answer": "...",
-  "citations": []
+  "citations": [],
+  "raw_response": "...",
+  "model_name": "...",
+  "temperature": 0.0,
+  "seed": null,
+  "prompt_version": "v1",
+  "status": "success",
+  "error": null
 }
 ```
 
-The implementation must validate that cited IDs are present in the retrieved
-passages. Record the model version, temperature, prompt version, and random
-seed (when supported) for reproducibility. Handle API failures with bounded
-retries and an explicit failure record.
+Implementation phải validate rằng các cited IDs có mặt trong retrieved
+passages. Ghi lại model version, temperature, prompt version, và random
+seed (khi được hỗ trợ) để đảm bảo reproducibility. Xử lý API failures bằng
+bounded retries và một explicit failure record.
 
 ### Prompt template cần enforce
 
@@ -304,30 +353,79 @@ retries and an explicit failure record.
 3. If the evidence is insufficient, say "Cannot be determined from the given evidence."
 ```
 
+### Expected outputs và acceptance checks
+
+**Member A:** `PromptBuilder`, `RAGPipelineV1` đã tích hợp, và CLI có thể chạy
+V1 benchmark với bất kỳ retrieval index nào đã được cấu hình; pipeline tests
+verify contract shape và đảm bảo unsupported citation IDs không thể được báo
+cáo là success.
+
+**Member B:** `Generator` đã cấu hình với bounded failure handling, secure
+environment-based secret setup, prediction logging/writer, và tests cho cả
+valid và malformed model responses cũng như API failures.
+
+**Shared:** các record smoke-test 5 câu có answers và valid citations;
+sau đó là một file JSONL có version với đúng một prediction record cho mỗi V1
+question, bao gồm cả explicit failure records, kèm một run manifest/config
+snapshot. Mọi successful citations phải trỏ tới các retrieved chunk IDs.
+Không commit secrets.
+
 ### Deliverables
 - [ ] RAG V1 chạy end-to-end
-- [ ] Output format: `{question, retrieved_passages, prompt, answer, citations}`
-- [ ] Predictions cho toàn bộ benchmark V1
+- [ ] Output format và citation validation khớp với contract
+- [ ] Predictions cho mọi V1 benchmark question, với failures được biểu diễn rõ ràng
+- [ ] Automated generation/pipeline tests và run metadata
 
 ---
 
 ## Week 5 (26/10 – 01/11) — Phase 5 + 6: Evaluate V1 & Error Analysis
 
 ### Mục tiêu
-Đánh giá 3 tầng (retrieval → answer → citation) và phân loại lỗi.
+Evaluate retrieval, answer correctness, và citation quality một cách riêng biệt,
+sau đó dùng một error taxonomy có thể reproduce để giải thích retrieval quality
+ảnh hưởng thế nào tới grounded answers. Freeze các prediction artifacts của
+Week 4 trước khi scoring.
+
+### Thứ tự thực hiện và các quyết định cần lock trước khi code
+
+1. **A + B freeze evaluation inputs và annotation rules:** benchmark revision,
+   prediction run IDs, retrieval cutoffs, answer normalization, citation unit
+   (claim hay passage), cách xử lý abstentions/errors, và aggregation rules.
+2. **A implement retrieval/answer metrics và tests; B chốt claim-level
+   citation annotation format và citation metrics.** Giữ các metric modules
+   có thể gọi độc lập và deterministic.
+3. **A tích hợp evaluation CLI/report; B chuẩn bị manually annotated
+   citation subset và error-analysis form.** Cross-check một shared sample nhỏ
+   trước khi chia nhau công việc annotation.
+4. **A + B score predictions của BM25 và Dense được tạo với cùng generator,
+   prompt, và benchmark.** Nếu chỉ một retriever có generation predictions,
+   hãy gắn nhãn việc so sánh là incomplete; không quy sự khác biệt của generator
+   cho retrieval.
+5. **Review các disagreements và publish tables cùng annotated error set.**
 
 ### Phân công
 
 | Task | Owner | File(s) | Done |
 |------|-------|---------|------|
-| Implement `recall_at_k`, `mrr`, and `all_support_recall` | A | `src/evaluation/retrieval_metrics.py` | ☐ |
-| Implement `exact_match`, `token_f1` with `accepted_answers` support | A | `src/evaluation/answer_metrics.py` | ☐ |
-| Define claim-level citation annotations and implement citation metrics | B | `src/evaluation/citation_metrics.py` | ☐ |
-| Implement `evaluate.py` — chạy tất cả metrics, xuất bảng kết quả | A | `scripts/evaluate.py` | ☐ |
-| Chạy evaluation trên BM25 + Dense predictions | A + B | `outputs/results/` | ☐ |
-| **Error analysis**: phân loại ~20 lỗi thủ công (retrieval/gen/citation) | B | `src/evaluation/error_analysis.py` | ☐ |
-| Tạo bảng Retrieval × Answer × Citation cross-table | B | `outputs/results/` | ☐ |
-| Viết test cho metrics (edge cases: empty, perfect, partial) | A | `tests/test_evaluation/test_metrics.py` | ☐ |
+| Freeze benchmark/prediction revisions và định nghĩa cách xử lý empty/error/abstention cho từng metric | A + B | `configs/eval.yaml`, `outputs/results/` | ☐ |
+| Implement Recall@k, MRR, passage/document all-support recall với relevance granularity rõ ràng | A | `src/evaluation/retrieval_metrics.py` | ☐ |
+| Implement normalized Exact Match và token F1 trên canonical và accepted answers | A | `src/evaluation/answer_metrics.py` | ☐ |
+| Định nghĩa claim-level citation labels, annotation guide, và citation precision/recall aggregation | B | `src/evaluation/citation_metrics.py`, `benchmark/` | ☐ |
+| Thêm metric tests bao phủ các case empty, perfect, partial, duplicate, và missing evidence | A | `tests/test_evaluation/` | ☐ |
+| Implement evaluation CLI đọc benchmark cùng prediction JSONL và ghi machine-readable lẫn human-readable reports | A | `scripts/evaluate.py`, `outputs/results/` | ☐ |
+| Double-annotate một pilot citation sample, resolve disagreements, rồi annotate phần subset đã thống nhất | A + B | `benchmark/annotations/` | ☐ |
+| Classify ít nhất 20 representative failures theo retrieval/generation/citation taxonomy, link tới prediction IDs | B | `src/evaluation/error_analysis.py`, `outputs/results/` | ☐ |
+| Tạo cross-table retrieval × answer × citation và kết quả per-category | B | `outputs/results/` | ☐ |
+| Evaluate BM25 và Dense dưới cùng generation settings; ghi lại missing/failed cases và run IDs | A + B | `outputs/results/` | ☐ |
+
+### Expected outputs theo từng member
+
+- **A:** các retrieval/answer metric modules đã được test, evaluation CLI, và
+  tables cho Recall@k, MRR, all-support recall, EM, và token F1.
+- **B:** citation annotation guide và labeled subset, citation metrics đã được test,
+  error-analysis records cho ít nhất 20 examples, và three-way cross-table.
+- **Shared:** một results directory có thể reproduce với configs/input identifiers,
+  metric definitions, reports cho BM25/Dense, và các annotation disagreements chưa giải quyết.
 
 ### Bảng kết quả cần có
 
@@ -347,18 +445,16 @@ retries and an explicit failure record.
 
 ### Metric definitions
 
-- `recall_at_k`: proportion of questions for which at least one gold passage
-  appears in the top-k retrieved passages.
-- `all_support_recall`: proportion of questions for which every gold passage
-  (or every required gold document, when document-level evaluation is chosen)
-  is retrieved.
-- `exact_match`: compare the prediction against the canonical answer and
-  `accepted_answers` after the shared normalization rules are applied.
-- `token_f1`: token-level F1 against the canonical/accepted answer that gives
-  the best score.
+- `recall_at_k`: tỉ lệ questions có ít nhất một gold passage xuất hiện trong
+  top-k retrieved passages.
+- `all_support_recall`: tỉ lệ questions mà mọi gold passage (hoặc mọi required
+  gold document, khi chọn document-level evaluation) đều được retrieve.
+- `exact_match`: so sánh prediction với canonical answer và `accepted_answers`
+  sau khi áp dụng các shared normalization rules.
+- `token_f1`: token-level F1 so với canonical/accepted answer cho điểm tốt nhất.
 
-Citation evaluation requires claim-level annotations because `gold_passages`
-alone does not identify which passage supports each generated claim:
+Citation evaluation yêu cầu claim-level annotations vì `gold_passages` một mình
+không cho biết passage nào support claim nào trong generated answer:
 
 ```json
 "claims": [
@@ -369,11 +465,10 @@ alone does not identify which passage supports each generated claim:
 ]
 ```
 
-For citation annotations, use the scale `0 = unsupported`, `1 = partially
-supported`, and `2 = fully supported`. Define citation precision as the
-fraction of cited passages that support the associated claims, and citation
-recall as the fraction of annotated claims covered by at least one correct
-citation.
+Với citation annotations, dùng thang `0 = unsupported`, `1 = partially
+supported`, và `2 = fully supported`. Định nghĩa citation precision là tỉ lệ
+cited passages thực sự support các claims tương ứng, và citation recall là tỉ lệ
+annotated claims được cover bởi ít nhất một correct citation.
 
 ### Deliverables
 - [ ] Metrics cho BM25 và Dense trên V1 benchmark
@@ -389,17 +484,46 @@ Chọn **1 cải tiến** và implement cho câu hỏi compositional/multi-hop.
 
 > **TIP:** Khuyến nghị: **Query Decomposition** — dễ implement, dễ đánh giá, có thể so sánh rõ ràng với V1.
 
+### Thứ tự thực hiện và các quyết định cần lock trước khi code
+
+1. **A + B xác nhận V2 question categories và required evidence cho từng question.**
+   Giữ nguyên frozen V2 benchmark trong suốt experiment; sửa các annotation
+   defects trong một benchmark revision có version riêng.
+2. **A implement decomposition dựa trên một strict structured-output contract.**
+   Thống nhất maximum sub-question count, hành vi khi decomposition bị empty/malformed,
+   và có giữ lại original question làm một retrieval query hay không.
+3. **B tích hợp decomposition với shared retriever và V1 generator.**
+   Deduplicate passages theo `chunk_id`, lưu lại sub-question nào đã retrieve
+   từng passage, và dùng cùng generator/prompt settings như V1.
+4. **A cấu hình V2 run; B mở rộng runner.** Cả hai phiên bản phải chọn được
+   bằng cùng một CLI và ghi ra các prediction records tương thích.
+5. **Chạy V1-on-V2 baseline trước bằng hệ thống Week 4, sau đó V2-on-V2.** Freeze
+   model, prompt, retriever, top-k policy, và benchmark revision để so sánh.
+6. **Chạy tests và smoke cases cho mọi V2 question type trước khi full inference.**
+
 ### Phân công
 
 | Task | Owner | File(s) | Done |
 |------|-------|---------|------|
-| Chạy V1 pipeline trên benchmark V2 trước (baseline) | A | `outputs/predictions/` | ☐ |
-| Implement `decompose_query()` — LLM tách câu hỏi phức tạp thành sub-questions | A | `src/generation/query_decomposer.py` | ☐ |
-| Implement V2 pipeline: decompose → retrieve per sub-Q → aggregate → generate | B | `src/generation/rag_pipeline_v2.py` | ☐ |
-| Config V2 | A | `configs/rag_v2.yaml` | ☐ |
-| Update `run_rag.py` hỗ trợ `--version v2` | B | `scripts/run_rag.py` | ☐ |
-| Chạy V2 pipeline trên benchmark V2 | A + B | `outputs/predictions/` | ☐ |
-| *(Optional)* Implement `Reranker` nếu còn thời gian | B | `src/retrieval/reranker.py` | ☐ |
+| Freeze V2 benchmark revision và map required supporting passages/documents cho từng item | A + B | `benchmark/v2/` | ☐ |
+| Chạy và lưu lại V1-on-V2 baseline trước khi thay đổi pipeline | A | `outputs/predictions/` | ☐ |
+| Thống nhất decomposition schema, maximum sub-question count, và malformed/empty-output policy | A + B | `src/generation/` | ☐ |
+| Implement query decomposition với structured parsing và bounded failure handling | A | `src/generation/query_decomposer.py` | ☐ |
+| Implement V2 orchestration: decompose, retrieve theo từng sub-question, deduplicate/trace evidence, aggregate, generate | B | `src/generation/rag_pipeline_v2.py` | ☐ |
+| Cấu hình V2 retriever, decomposition, và generation settings, đồng thời kế thừa/fix các V1 model settings | A | `configs/rag_v2.yaml` | ☐ |
+| Mở rộng runner cho V1/V2, benchmark selection, retriever selection, output path, và run metadata | B | `scripts/run_rag.py` | ☐ |
+| Test decomposition, deduplication, evidence traceability, citation validation, và failure paths | A + B | `tests/test_generation/` | ☐ |
+| Smoke-test từng V2 category, sau đó chạy V2 predictions với fixed settings | A + B | `outputs/predictions/` | ☐ |
+| *(Optional)* Thêm reranker chỉ sau khi so sánh V2 chính đã chạy được; giữ nó là một run/config riêng | B | `src/retrieval/reranker.py` | ☐ |
+
+### Expected outputs theo từng member
+
+- **A:** decomposition component có version cho V2, config, V1-on-V2 baseline, và
+  tests/fixtures chứng minh hành vi của decomposition.
+- **B:** V2 orchestration và CLI integration với per-sub-question retrieval
+  trace, deduplicated evidence, final answer/citations, và explicit failures.
+- **Shared:** file V2 prediction JSONL hoàn chỉnh cùng V1-on-V2 baseline JSONL, mỗi file
+  có benchmark/config/model identifiers và một record cho mỗi question.
 
 ### V2 Pipeline
 
@@ -414,11 +538,11 @@ PromptBuilder (merged passages)
 LLM → Answer + Citations
 ```
 
-V2 will implement **query decomposition only** as the primary improvement.
-Iterative retrieval and reranking remain optional and must not be mixed into
-the main comparison unless separately documented. The V2 output must record
-the generated sub-questions, retrieved passages per sub-question, the merged
-deduplicated evidence, answer, and citations.
+V2 sẽ chỉ implement **query decomposition** làm cải tiến chính. Iterative
+retrieval và reranking vẫn là optional và không được trộn vào so sánh chính
+trừ khi được document riêng. V2 output phải ghi lại các generated sub-questions,
+retrieved passages cho từng sub-question, merged deduplicated evidence, answer,
+và citations.
 
 ### Deliverables
 - [ ] V1 baseline results trên V2 benchmark
@@ -430,28 +554,52 @@ deduplicated evidence, answer, and citations.
 ## Week 7 (09/11 – 15/11) — Phase 8: Evaluate V2
 
 ### Mục tiêu
-Đánh giá V2 và so sánh trực tiếp V1 vs V2.
+Evaluate V2 và so sánh trực tiếp V1 vs V2.
+
+### Thứ tự thực hiện và các quyết định cần lock trước khi analysis
+
+1. **Freeze các run V1-on-V2 và V2-on-V2 cùng metric/annotation versions.**
+   Yêu cầu cùng questions và cùng generation settings; document mọi khác biệt
+   về configuration không thể tránh khỏi.
+2. **A tính các common metrics; B kiểm tra semantics của passage/document
+   all-support với các multi-support questions.** Không coi việc retrieve một
+   gold passage là full success khi câu hỏi cần nhiều passages.
+3. **Generate các bảng aggregate, question-type, và hop-count bằng scripts.**
+   Giữ denominators và các questions bị excluded/failed luôn hiển thị.
+4. **A + B độc lập kiểm tra một shared sample của V2 errors, sau đó chia nhau
+   phần manual analysis còn lại và reconcile các disagreements.**
 
 ### Phân công
 
 | Task | Owner | File(s) | Done |
 |------|-------|---------|------|
-| Chạy metrics cho V1-on-V2 baseline | A | `outputs/results/` | ☐ |
-| Chạy metrics cho V2-on-V2 | A | `outputs/results/` | ☐ |
-| Tính **all-support recall** (tất cả gold passages/docs được retrieve?) | B | `src/evaluation/retrieval_metrics.py` | ☐ |
-| Phân tích kết quả theo question_type (multi-doc, comparison, multi-hop, aggregation) | B | `outputs/results/` | ☐ |
-| Phân tích kết quả theo số hops | A | `outputs/results/` | ☐ |
-| Error analysis V2: phân loại ~15 lỗi thủ công | A + B | | ☐ |
+| Freeze input runs và so sánh benchmark, generator, prompt, và retriever metadata của chúng | A + B | `outputs/predictions/` | ☐ |
+| Chạy common retrieval/answer/citation metrics cho V1-on-V2 và V2-on-V2 | A | `scripts/evaluate.py`, `outputs/results/` | ☐ |
+| Verify và report passage-level và document-level all-support recall | B | `src/evaluation/retrieval_metrics.py` | ☐ |
+| Tạo per-category breakdown cho multi-doc, comparison, multi-hop, và aggregation questions | B | `outputs/results/` | ☐ |
+| Tạo per-hop-count analysis kèm sample sizes và số failed-run | A | `outputs/results/` | ☐ |
+| Độc lập review một shared error sample, sau đó classify ít nhất 15 V2 errors và reconcile labels | A + B | `outputs/results/` | ☐ |
+| Giải thích liệu V2 gains có tương ứng với evidence coverage, answers, và citations tốt hơn hay không | A + B | `outputs/results/` | ☐ |
 
-### V2 evaluation requirements
+### Expected outputs theo từng member
 
-- Report results by `question_type` and by `num_hops`.
-- Compare V1-on-V2 and V2-on-V2 using the same benchmark, generator, and
+- **A:** metric outputs cho cả hai V2 benchmark runs, per-hop analysis, và
+  comparison notes về configuration parity.
+- **B:** all-support metrics đã được validate, per-question-type tables, và
+  evidence coverage/deduplication results đã được kiểm tra.
+- **Shared:** bảng so sánh V1-vs-V2, error labels cho ít nhất 15 examples,
+  và một phần interpretation ngắn gọn dựa trên evidence về việc decomposition
+  giúp ở đâu/thất bại ở đâu.
+
+### Yêu cầu cho V2 evaluation
+
+- Report kết quả theo `question_type` và theo `num_hops`.
+- So sánh V1-on-V2 và V2-on-V2 dùng cùng benchmark, generator, và
   evaluation settings.
-- Report both passage-level and document-level all-support recall when the
-  gold annotation contains multiple passages/documents.
-- When multiple sub-questions retrieve the same passage, deduplicate it before
-  computing final evidence coverage and citation metrics.
+- Report cả passage-level và document-level all-support recall khi gold
+  annotation chứa nhiều passages/documents.
+- Khi nhiều sub-questions retrieve cùng một passage, deduplicate nó trước khi
+  tính final evidence coverage và citation metrics.
 
 ### Bảng so sánh cần có
 
@@ -473,26 +621,50 @@ deduplicated evidence, answer, and citations.
 ## Week 8 (16/11 – 20/11) — Phase 9: Ablation Experiments
 
 ### Mục tiêu
-Chọn **1–2 biến** để thí nghiệm có kiểm soát. Chỉ thay đổi 1 biến, giữ nguyên tất cả khác.
+Chọn **1–2 biến** để thí nghiệm có kiểm soát. Chỉ thay đổi 1 biến, giữ nguyên tất cả các yếu tố khác.
+
+### Thứ tự thực hiện và các quyết định cần lock trước khi chạy
+
+1. **A + B chọn experiments dựa trên findings của Week 5–7** và nêu rõ hypothesis,
+   primary metric, và cách analysis trước khi chạy. Không thêm các experiment
+   hybrid/reranking nếu chúng đe dọa việc hoàn thành các core runs.
+2. **Freeze comparison inputs:** benchmark revision, corpus/index revision,
+   generator/model, prompt version, temperature/seed, evaluation version, và
+   failure handling.
+3. **Pilot từng configuration trên một subset nhỏ cố định** để bắt các vấn đề về
+   runtime hoặc output; sau đó chạy mọi configuration trên cùng một subset đầy đủ.
+4. **Lưu raw predictions và run manifests, không chỉ aggregate tables.**
+   Tính lại các bảng từ saved artifacts và document mọi failed runs.
+5. **Diễn giải effect sizes và examples, bao gồm cả regressions.** Tránh các
+   causal claims khi có nhiều hơn biến đã khai báo bị thay đổi.
 
 ### Phân công
 
 | Task | Owner | File(s) | Done |
 |------|-------|---------|------|
-| **Exp 1**: So sánh k = 1, 3, 5, 10 passages trong final prompt (cố định retriever + generator) | A | `experiments/` | ☐ |
-| **Exp 2**: So sánh BM25 vs Dense (Hybrid optional) (cố định k + generator) | B | `experiments/` | ☐ |
-| Chạy tất cả experiments, lưu results | A + B | `outputs/results/` | ☐ |
-| Vẽ charts / bảng so sánh | B | `notebooks/` | ☐ |
-| Viết nhận xét: more context giúp hay gây noise? | A | | ☐ |
+| Chọn 1–2 experiments từ các failure patterns đã quan sát; preregister hypothesis, primary metrics, và controls | A + B | `experiments/` | ☐ |
+| Định nghĩa reproducible run configs/IDs cho việc thay đổi k; giữ retriever và generator cố định | A | `experiments/` | ☐ |
+| Định nghĩa reproducible run configs/IDs cho BM25 vs Dense ở k cố định; chỉ chạy Hybrid nếu core comparison đã hoàn thành | B | `experiments/` | ☐ |
+| Pilot, thực thi mọi selected conditions trên cùng một benchmark subset, và lưu raw predictions/manifests | A + B | `outputs/predictions/`, `outputs/results/` | ☐ |
+| Generate comparison tables/charts từ saved results, bao gồm sample counts và failures | B | `notebooks/`, `outputs/results/` | ☐ |
+| Phân tích liệu context bổ sung có cải thiện evidence recall hay chỉ thêm distracting passages; kèm examples | A | `outputs/results/` | ☐ |
+| Cross-check rằng chỉ biến đã khai báo bị thay đổi và chạy lại các aggregate calculations | A + B | `experiments/` | ☐ |
+
+### Expected outputs theo từng member
+
+- **A:** k-ablation configs/results và analysis về ảnh hưởng của context size.
+- **B:** retriever comparison configs/results và các visualizations có thể reproduce.
+- **Shared:** raw prediction artifacts, manifests, metric tables, và một phần
+  interpretation ngắn gọn kèm limitations cho mỗi experiment đã hoàn thành.
 
 ### Experimental controls
 
-For every ablation, keep the following fixed unless it is the experimental
+Với mọi ablation, giữ cố định các yếu tố sau trừ khi nó là experimental
 variable: benchmark version, corpus snapshot, prompt template, generator/model
-version, temperature, random seed, answer normalization, and evaluation
-metrics. In Exp 1, `k` means the total number of retrieved passages included
-in the final prompt. In Exp 2, compare BM25 and Dense with the same `k` and
-generator; run Hybrid only if the baseline experiments are complete.
+version, temperature, random seed, answer normalization, và evaluation
+metrics. Ở Exp 1, `k` nghĩa là tổng số retrieved passages được đưa vào
+final prompt. Ở Exp 2, so sánh BM25 và Dense với cùng `k` và generator; chỉ
+chạy Hybrid nếu các baseline experiments đã hoàn thành.
 
 ### Deliverables
 - [ ] Bảng kết quả Exp 1 (varying k)
@@ -506,29 +678,57 @@ generator; run Hybrid only if the baseline experiments are complete.
 ### Mục tiêu
 Tổng hợp tất cả kết quả, viết final analysis, hoàn thiện repo.
 
+### Thứ tự thực hiện
+
+1. **A + B inventory và freeze final artifacts.** Xác nhận corpus và benchmark
+   revisions, predictions, evaluation outputs, và experiment manifests; chạy lại
+   các reproducibility checks còn thiếu trước khi viết claims.
+2. **Draft phần evidence/results narrative trước phần conclusions.** Mọi claim
+   về retrieval, answer, citation, hoặc complexity phải trỏ tới một saved
+   table/example và nêu rõ evaluation scope của nó.
+3. **A và B viết các sections/artifacts được giao một cách song song.** Dùng một
+   tài liệu terminology và metric-definition chung; reconcile các khác biệt về số liệu.
+4. **Cross-review claims với raw predictions và scripts.** Reproduce ít nhất
+   một primary result từ clean checkout/environment.
+5. **Clean và package chỉ sau khi results đã được freeze.** Giữ lại configs và
+   scripts cần thiết để tái tạo outputs; document limitations và các optional
+   experiments không thực hiện được.
+
 ### Phân công
 
 | Task | Owner | File(s) | Done |
 |------|-------|---------|------|
-| Viết final analysis trả lời 7 research questions | A + B | Report | ☐ |
-| Tạo notebook tổng hợp visualisations (charts, tables) | B | `notebooks/` | ☐ |
-| Clean up code and docstrings | A | toàn repo, trừ `README.md` | ☐ |
-| Hoàn thiện `requirements.txt` (chỉ giữ dependencies thật sự dùng) | A | `requirements.txt` | ☐ |
-| Hoàn thiện `README.md` và hướng dẫn reproducibility chạy lại từ đầu | B | `README.md` | ☐ |
-| Review chéo toàn bộ | A ↔ B | | ☐ |
+| Inventory và freeze các phiên bản data, benchmark, prediction, evaluation, và experiment được dùng trong report | A + B | `outputs/`, `configs/` | ☐ |
+| Draft các research-method/results sections trả lời bảy câu hỏi với evidence-linked claims | A + B | Report | ☐ |
+| Tạo final charts/tables và verify giá trị của chúng với machine-readable results | B | `notebooks/`, `outputs/results/` | ☐ |
+| Clean code/docstrings mà không làm thay đổi frozen experiment behavior; giữ các entry points đã được test | A | toàn repo | ☐ |
+| Audit/pin chỉ các dependencies cần thiết và document các giả định về Python/platform | A | `requirements.txt` | ☐ |
+| Viết README reproduction guide gồm corpus/benchmark revisions, commands, model/config, outputs, và limitations | B | `README.md` | ☐ |
+| Reproduce trong clean environment ít nhất một retrieval build, một prediction/evaluation path, và một key result | A + B | `README.md`, `outputs/` | ☐ |
+| Cross-review các report statements, tables, citations, code, và reproducibility instructions | A ↔ B | Report, repo | ☐ |
+| Verify không có secrets, local caches, hoặc generated files ngoài ý muốn bị tracked | A + B | Git repository | ☐ |
+
+### Expected outputs theo từng member
+
+- **A:** implementation đã được review, dependencies đã được clean, evidence của
+  reproducibility run, và phần methods/results interpretation đồng tác giả.
+- **B:** final visualizations/tables, README runbook, reproducibility evidence,
+  và phần results/limitations interpretation đồng tác giả.
+- **Shared:** final report trả lời đủ bảy research questions, repo clean và
+  reproducible, và một final artifact manifest liên kết claims với data.
 
 ### Reproducibility checklist
 
-The final README must document:
+README cuối cùng phải document:
 
-- corpus version and source snapshot;
-- benchmark version and question counts;
-- Python/dependency versions;
-- retrieval models and index settings;
-- generator model/version, temperature, and prompt version;
-- random seeds and hardware/runtime assumptions;
-- commands to rebuild the corpus, indexes, predictions, and evaluation tables;
-- known limitations and any optional components that were not run.
+- corpus version và source snapshot;
+- benchmark version và question counts;
+- phiên bản Python/dependency;
+- retrieval models và index settings;
+- generator model/version, temperature, và prompt version;
+- random seeds và các giả định về hardware/runtime;
+- commands để rebuild corpus, indexes, predictions, và evaluation tables;
+- known limitations và mọi optional components không được chạy.
 
 ### 7 câu hỏi cần trả lời trong Final Analysis
 
@@ -561,6 +761,14 @@ The final README must document:
 | 8 | 16/11 – 20/11 | P9 | Exp 1 (varying k) | Exp 2 (varying retriever), charts |
 | 9 | 21/11 – 27/11 | P10 | Final analysis, code cleanup | Visualisations, README, reproducibility |
 
+### Weekly handoff rule (Weeks 4–9)
+
+Ở mỗi ranh giới giữa các tuần, các owners publish runnable artifact, config của
+nó, tests hoặc validation evidence, và một handoff note ngắn nêu rõ revision
+đã dùng cùng các known limitations. Các shared evaluation runs chỉ bắt đầu sau
+khi cả hai members xác nhận inputs và settings. Điều này giúp research comparison
+gắn với các recorded artifacts thay vì dựa vào trí nhớ hoặc local-only configuration.
+
 ---
 
 ## Milestones & Checkpoints
@@ -577,6 +785,17 @@ The final README must document:
 | **20/11** | ✅ Ablations done | 1–2 controlled experiments |
 | **27/11** | 🏁 **Hoàn thành** | Clean repo + final analysis |
 
+### Acceptance evidence cho các milestones còn lại
+
+| Milestone | Evidence tối thiểu để chấp nhận |
+|-----------|----------------------------|
+| **25/10 — RAG V1** | Versioned predictions cover mọi V1 question; smoke check 5 cases có valid citations hoặc explicit failure records; run config đã được lưu. |
+| **01/11 — V1 evaluated** | Metrics BM25/Dense có thể reproduce, citation annotations/metric definitions, và ít nhất 20 linked error-analysis examples. |
+| **08/11 — RAG V2** | V1-on-V2 baseline và V2 predictions cover cùng một V2 revision; decomposition và evidence trace được giữ lại. |
+| **15/11 — V2 evaluated** | So sánh V1/V2 cùng settings, per-category/per-hop results, all-support recall, và ít nhất 15 reviewed errors. |
+| **20/11 — Ablations** | Selected experiment(s) có saved configs, raw outputs, result tables, controls check, và interpretation. |
+| **27/11 — Final** | Clean reproduction của primary result, report claims có thể truy vết tới artifacts, README commands đã được verify, không có secrets/local caches bị tracked. |
+
 > **WARNING:** **Buffer:** Tuần 8 chỉ có 5 ngày (16–20/11) để dành buffer cho tuần 9. Nếu Phase 7–8 chậm, có thể giảm ablation xuống 1 experiment.
 
 ---
@@ -592,3 +811,9 @@ The final README must document:
 | **[V1]** Phase 7 (V2) phức tạp hơn dự kiến | Trung bình | Chọn query decomposition (đơn giản nhất), bỏ qua iterative retrieval |
 | **[V1.1]** Wikipedia crawl bị block / rate limit | Trung bình | Dùng `wikipedia` Python lib với delay, hoặc Wikipedia dump offline |
 | **[V1.1]** World Cup websites có cấu trúc HTML phức tạp | Trung bình | Chỉ crawl các trang có cấu trúc rõ ràng; dùng `BaseLoader` interface để thêm dần |
+| **[V1]** Provider/model thay đổi hoặc API outage khiến predictions không thể reproduce | Trung bình | Pin exact model identifier/settings, lưu run manifest và raw response, giữ lại explicit failures; chỉ rerun dưới một run ID mới. |
+| **[V1]** Citation-format drift hoặc malformed model output làm nhiễm evaluation | Trung bình | Yêu cầu structured output, validate citations với retrieved IDs, giữ lại malformed raw output và failure status, test các parser edge cases. |
+| **[V1/V2]** Benchmark gold passage IDs không khớp với frozen corpus/index revision | Trung bình | Validate mọi gold IDs trước khi inference/evaluation; ghi lại corpus và benchmark revisions cùng nhau; xử lý mismatches bằng một version mới. |
+| **[P5/P8]** Citation metrics trông có vẻ chính xác dù annotation sample nhỏ/thủ công | Trung bình | Report annotation coverage và denominators, double-annotate một pilot, reconcile disagreement, và mô tả claims là exploratory khi phù hợp. |
+| **[P9]** Ablations bị confounded bởi thay đổi về model, prompt, hoặc index | Trung bình | Lưu per-run manifests và so sánh configs một cách tự động; mỗi experiment chỉ thay đổi một declared variable. |
+| **[P10]** Generated outputs, secrets, hoặc local caches vô tình bị commit | Thấp | Review staged files, ignore `.env`, caches, và machine-specific artifacts; kiểm tra tường minh tracked files trước final push. |
