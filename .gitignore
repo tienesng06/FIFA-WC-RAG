@@ -54,3 +54,4 @@ outputs/results/*.json
 outputs/results/*.csv
 mlruns/
 wandb/
+.cache/
