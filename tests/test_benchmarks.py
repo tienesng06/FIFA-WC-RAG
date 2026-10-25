@@ -1,7 +1,7 @@
 import json
 
 from scripts import resolve_gold, validate_benchmark
-from scripts.evaluate import validate_compatible_runs
+from scripts.evaluate import create_result_run, run_manifest_for, validate_compatible_runs
 import pytest
 
 
@@ -68,3 +68,16 @@ def test_evaluate_refuses_mismatched_run_manifests(tmp_path):
     with pytest.raises(ValueError, match="Cannot compare runs"):
         validate_compatible_runs([first, second])
     assert len(validate_compatible_runs([first, second], allow_mismatch=True)) == 2
+
+
+def test_evaluate_reads_manifest_beside_predictions_and_creates_results(tmp_path):
+    prediction_run = tmp_path / "predictions" / "run-1"
+    prediction_run.mkdir(parents=True)
+    manifest = {"run_id": "run-1", "corpus_version": "v1", "benchmark_version": "v1"}
+    (prediction_run / "run_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    prediction_file = prediction_run / "predictions.jsonl"
+    prediction_file.write_text('{"question_id":"q1"}\n', encoding="utf-8")
+
+    assert run_manifest_for(prediction_file) == manifest
+    results = create_result_run(manifest, tmp_path / "results")
+    assert json.loads((results / "run_manifest.json").read_text(encoding="utf-8")) == manifest

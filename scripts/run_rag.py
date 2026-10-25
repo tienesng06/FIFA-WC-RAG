@@ -129,7 +129,7 @@ def main(argv: list[str] | None = None) -> int:
     prompt_version = prompt_builder.VERSION
     run_time = datetime.now(ZoneInfo("Asia/Ho_Chi_Minh"))
     run_id = f"{run_time:%Y%m%d-%H%M%S}_v1_{method}_k{top_k}"
-    prediction_root = project_path("outputs/predictions")
+    prediction_root = project_path("outputs/logs" if args.dry_run else "outputs/predictions")
     while (prediction_root / run_id).exists():
         time.sleep(0.2)
         run_time = datetime.now(ZoneInfo("Asia/Ho_Chi_Minh"))
@@ -145,11 +145,14 @@ def main(argv: list[str] | None = None) -> int:
         temperature=temperature,
         seed=seed,
         prompt_version=prompt_version,
-        outputs_root=project_path("outputs"),
         now=run_time,
     )
     output_dir = prediction_root / run_manifest["run_id"]
     output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "run_manifest.json").write_text(
+        json.dumps(run_manifest, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
     requested_output = args.output or config.get("output_path")
     output_name = Path(requested_output).name if requested_output else "predictions.jsonl"
     output = output_dir / output_name

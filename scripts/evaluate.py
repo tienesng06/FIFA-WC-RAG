@@ -17,9 +17,23 @@ def run_manifest_for(path: str | Path) -> dict | None:
     candidate = Path(path)
     if candidate.is_dir():
         candidate = candidate / "run_manifest.json"
+    elif candidate.name != "run_manifest.json":
+        sibling_manifest = candidate.parent / "run_manifest.json"
+        if sibling_manifest.is_file():
+            candidate = sibling_manifest
     if candidate.name == "run_manifest.json" and candidate.is_file():
         return load_json(str(candidate))
     return None
+
+
+def create_result_run(manifest: dict, results_root: str | Path = PROJECT_ROOT / "outputs/results") -> Path:
+    """Create this run's evaluation directory and preserve its manifest."""
+    result_dir = Path(results_root) / manifest["run_id"]
+    result_dir.mkdir(parents=True, exist_ok=True)
+    with (result_dir / "run_manifest.json").open("w", encoding="utf-8", newline="\n") as file:
+        json.dump(manifest, file, ensure_ascii=False, indent=2)
+        file.write("\n")
+    return result_dir
 
 
 def validate_compatible_runs(paths: list[str | Path], allow_mismatch: bool = False) -> list[dict | None]:
@@ -82,6 +96,8 @@ def main() -> int:
         count = _count_records(prediction) if prediction else 0
         mode = "versioned" if manifest else "legacy"
         print(f"{path}: {mode}, prediction_records={count}")
+        if manifest is not None:
+            print(f"Results: {create_result_run(manifest)}")
     version = args.corpus_version or config.get("corpus_version", "v1")
     print(f"Corpus path: {corpus_paths(version)['chunks']}")
     return 0

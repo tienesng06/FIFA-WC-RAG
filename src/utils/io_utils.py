@@ -126,10 +126,9 @@ def create_run_manifest(
     temperature: float | None = None,
     seed: int | None = None,
     prompt_version: str | None = None,
-    outputs_root: str | Path = PROJECT_ROOT / "outputs",
     now: datetime | None = None,
 ) -> dict:
-    """Create a reproducibility manifest in per-run prediction/result folders."""
+    """Build and return a reproducibility manifest without writing files."""
     if top_k < 1:
         raise ValueError("top_k must be >= 1")
     local_now = now or datetime.now(ZoneInfo("Asia/Ho_Chi_Minh"))
@@ -159,9 +158,4 @@ def create_run_manifest(
         "git_commit": git_commit,
         "created_at": local_now.isoformat(),
     }
-    root = Path(outputs_root)
-    for kind in ("predictions", "results"):
-        run_dir = root / kind / run_id
-        run_dir.mkdir(parents=True, exist_ok=True)
-        save_json(manifest, run_dir / "run_manifest.json")
     return manifest
