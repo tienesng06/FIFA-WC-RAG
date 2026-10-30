@@ -26,6 +26,7 @@ class RAGPipelineV1:
             "answer": "",
             "citations": [],
             "raw_response": "",
+            "generation_metadata": None,
             "status": "success",
             "error": None,
         }
@@ -47,6 +48,7 @@ class RAGPipelineV1:
                     "Generator.generate() must return a dictionary with "
                     "answer, citations, and raw_response; check its implementation."
                 )
+            record["generation_metadata"] = generated.get("metadata")
 
             raw_response = generated.get("raw_response")
             if not isinstance(raw_response, str):
@@ -80,6 +82,11 @@ class RAGPipelineV1:
                 raise ValueError("A factual answer must include supporting citations.")
 
         except Exception as exc:
+            # GenerationError keeps the malformed output and attempt log.
+            if getattr(exc, "raw_response", None):
+                record["raw_response"] = exc.raw_response
+            if getattr(exc, "metadata", None) is not None:
+                record["generation_metadata"] = exc.metadata
             record["status"] = "error"
             record["error"] = f"{type(exc).__name__}: {exc}"
 

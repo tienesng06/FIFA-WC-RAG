@@ -81,3 +81,39 @@ def test_evaluate_reads_manifest_beside_predictions_and_creates_results(tmp_path
     assert run_manifest_for(prediction_file) == manifest
     results = create_result_run(manifest, tmp_path / "results")
     assert json.loads((results / "run_manifest.json").read_text(encoding="utf-8")) == manifest
+
+
+def test_validate_benchmark_checks_acceptable_passages(monkeypatch, tmp_path):
+    _fake_paths(monkeypatch, tmp_path)
+    benchmark = tmp_path / "benchmark/questions.json"
+    benchmark.parent.mkdir()
+    benchmark.write_text(json.dumps([
+        {"id": "q1", "gold_passages": ["c1"], "gold_documents": ["d1"], "num_hops": 1,
+         "acceptable_passages": ["c1", "c2"]},
+        {"id": "q2", "gold_passages": ["c1"], "gold_documents": ["d1"], "num_hops": 1,
+         "acceptable_passages": ["c2", "missing"]},
+    ]), encoding="utf-8")
+    errors = [error for error in validate_benchmark.validate_benchmark(benchmark, "v1")]
+    assert all(error["id"] == "q2" for error in errors)
+    assert any("unknown acceptable chunk_id: missing" in error["error"] for error in errors)
+    assert any("include every gold passage" in error["error"] for error in errors)
+
+
+def test_v1_acceptable_passages_match_reviewed_annotations():
+    from src.utils.io_utils import corpus_paths
+
+    annotations = json.loads(open(
+        "benchmark/annotations/v1_acceptable_passages.json", encoding="utf-8",
+    ).read())
+    questions = json.loads(open("benchmark/v1/questions.json", encoding="utf-8").read())
+    chunks = {}
+    for line in corpus_paths(annotations["corpus_version"])["chunks"].read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            chunk = json.loads(line)
+            chunks[chunk["chunk_id"]] = " ".join(chunk["text"].split())
+    assert set(annotations["items"]) == {question["id"] for question in questions}
+    for question in questions:
+        accepted = annotations["items"][question["id"]]["accepted"]
+        assert question["acceptable_passages"] == [item["chunk_id"] for item in accepted]
+        for item in accepted:
+            assert " ".join(item["quote"].split()) in chunks[item["chunk_id"]], item

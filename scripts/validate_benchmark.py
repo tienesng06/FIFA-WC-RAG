@@ -48,6 +48,18 @@ def validate_benchmark(benchmark: str | Path, corpus_version: str) -> list[dict]
             for value in values:
                 if value not in existing:
                     errors.append({"benchmark": str(benchmark), "id": label, "error": f"unknown {kind}: {value}"})
+        acceptable = question.get("acceptable_passages")
+        if acceptable is not None:
+            if not isinstance(acceptable, list):
+                errors.append({"benchmark": str(benchmark), "id": label, "error": "acceptable_passages must be an array"})
+            else:
+                if len(acceptable) != len(set(acceptable)):
+                    errors.append({"benchmark": str(benchmark), "id": label, "error": "duplicate chunk_id in acceptable_passages"})
+                for value in acceptable:
+                    if value not in chunk_ids:
+                        errors.append({"benchmark": str(benchmark), "id": label, "error": f"unknown acceptable chunk_id: {value}"})
+                if isinstance(passages, list) and not set(passages) <= set(acceptable):
+                    errors.append({"benchmark": str(benchmark), "id": label, "error": "acceptable_passages must include every gold passage"})
         hops = question.get("num_hops")
         if type(hops) is not int or hops < 1:
             errors.append({"benchmark": str(benchmark), "id": label, "error": "num_hops must be an int >= 1"})

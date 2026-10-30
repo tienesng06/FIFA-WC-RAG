@@ -2,13 +2,16 @@
 
 Examples, from the project root:
     python -m scripts.run_rag --retriever bm25 --limit 5 --dry-run
-    python -m scripts.run_rag --retriever bm25 --limit 5
-    python -m scripts.run_rag --retriever dense
+    python -m scripts.run_rag --retriever bm25 --model dsv4flash --limit 5
+    python -m scripts.run_rag --retriever dense --model gpt54mini
 
 An empty configs/rag_v1.yaml uses defaults. Optional YAML keys:
-retrieval_config, benchmark_path, retriever, top_k, output_path, generator.
-The generator mapping supplies constructor keyword arguments to Member B's
-Generator. Its generate(prompt, passages) returns answer/citations/raw_response.
+retrieval_config, benchmark_path, retriever, top_k, output_path, models,
+model, timeout_s, max_retries, output_mode. Each models: entry, merged with the
+shared timeout_s/max_retries/output_mode, supplies Generator keyword
+arguments; --model (or model:) picks one. A legacy generator: mapping is still
+accepted. Generator.generate(prompt, passages) returns
+answer/citations/raw_response/metadata.
 --dry-run performs retrieval and prompt construction without calling an LLM.
 """
 
@@ -58,10 +61,43 @@ def load_retriever(method: str, retrieval_config: dict, corpus_version: str):
     return DenseRetriever.load(index_dir, corpus_version=corpus_version)
 
 
+GENERATOR_RUN_KEYS = ("timeout_s", "max_retries", "output_mode")
+
+
+def select_generator_params(
+    config: dict, model_key: str | None, required: bool,
+) -> tuple[dict, str | None]:
+    """Return Generator kwargs from a models: entry plus shared run settings.
+
+    A legacy generator: mapping is used as-is when models: is absent.
+    """
+    models = config.get("models")
+    if models is None:
+        generator_params = config.get("generator", {})
+        if not isinstance(generator_params, dict):
+            raise ValueError("generator configuration must be a mapping.")
+        return generator_params, None
+    if not isinstance(models, dict) or not models:
+        raise ValueError("models must be a non-empty mapping.")
+    if model_key is None:
+        model_key = config.get("model")
+    if model_key is None and len(models) == 1:
+        model_key = next(iter(models))
+    if model_key is None:
+        if required:
+            raise ValueError(f"Choose a generator with --model: {sorted(models)}")
+        return {}, None
+    if model_key not in models or not isinstance(models[model_key], dict):
+        raise ValueError(f"Unknown model {model_key!r}; choose from {sorted(models)}")
+    shared = {key: config[key] for key in GENERATOR_RUN_KEYS if key in config}
+    return {**shared, **models[model_key]}, model_key
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Run the RAG V1 benchmark.")
     parser.add_argument("--config", default="configs/rag_v1.yaml")
     parser.add_argument("--retriever", choices=["bm25", "dense"])
+    parser.add_argument("--model", help="Key under models: in the config.")
     parser.add_argument("--corpus-version")
     parser.add_argument("--top-k", type=int)
     parser.add_argument("--limit", type=int)
@@ -104,9 +140,9 @@ def main(argv: list[str] | None = None) -> int:
     ))
     retriever = load_retriever(method, retrieval_config, corpus_version)
     prompt_builder = PromptBuilder()
-    generator_params = config.get("generator", {})
-    if not isinstance(generator_params, dict):
-        raise ValueError("generator configuration must be a mapping.")
+    generator_params, model_key = select_generator_params(
+        config, args.model, required=not args.dry_run,
+    )
 
     generator = None
     if not args.dry_run:
@@ -117,8 +153,9 @@ def main(argv: list[str] | None = None) -> int:
     started_at = datetime.now(timezone.utc).isoformat()
 
     public_keys = (
-        "provider", "model", "model_name", "temperature", "seed",
-        "timeout", "timeout_seconds", "max_retries",
+        "provider", "model", "model_name", "base_url", "temperature", "seed",
+        "timeout", "timeout_seconds", "timeout_s", "max_retries", "output_mode",
+        "price_in_per_m", "price_out_per_m",
     )
     public_settings = {
         key: generator_params[key] for key in public_keys if key in generator_params
@@ -168,11 +205,13 @@ def main(argv: list[str] | None = None) -> int:
         "temperature": temperature,
         "seed": seed,
         "prompt_version": prompt_version,
+        "model_key": model_key,
         "generator_settings": public_settings,
         "run_manifest": run_manifest,
     }
 
     failures = 0
+    total_cost = 0.0
     with output.open("x", encoding="utf-8", newline="\n") as file:
         for number, item in enumerate(selected, start=1):
             if args.dry_run:
@@ -201,6 +240,7 @@ def main(argv: list[str] | None = None) -> int:
             file.write(json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n")
             file.flush()
             failures += int(record["status"] == "error")
+            total_cost += (record.get("generation_metadata") or {}).get("cost_usd") or 0.0
             print(f"[{number}/{len(selected)}] {item['id']}: {record['status']}")
             if record["error"]:
                 print("  ", record["error"])
@@ -208,6 +248,8 @@ def main(argv: list[str] | None = None) -> int:
     print("Output:", output)
     print("Records:", len(selected))
     print("Failures:", failures)
+    if not args.dry_run:
+        print(f"Estimated cost (USD): {total_cost:.6f}")
     if args.dry_run:
         print("Dry run only: no LLM was called and no answers were generated.")
     return 1 if failures else 0
