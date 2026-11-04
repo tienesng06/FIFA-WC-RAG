@@ -11,12 +11,13 @@ from src.retrieval.base_retriever import BaseRetriever
 from src.utils.text_utils import tokenise
 
 class BM25Retriever(BaseRetriever):
-    def __init__(self, k1: float = 1.5, b: float = 0.75):
+    def __init__(self, k1: float = 1.5, b: float = 0.75, corpus_version: str = "v1"):
         if k1<=0 or not 0<=b<=1:
             raise ValueError("Require k1>0 and 0<=b<=1.")
 
         self.k1 = k1
         self.b = b
+        self.corpus_version = corpus_version
         self.chunks = []
         self.model = None
 
@@ -88,6 +89,7 @@ class BM25Retriever(BaseRetriever):
 
         payload = {
             "version": 1,
+            "corpus_version": self.corpus_version,
             "k1": self.k1,
             "b": self.b,
             "chunks": self.chunks,
@@ -102,7 +104,7 @@ class BM25Retriever(BaseRetriever):
         temp_path.replace(directory/"bm25.pkl")
 
     @classmethod
-    def load(cls, index_dir: str | Path) -> "BM25Retriever":
+    def load(cls, index_dir: str | Path, corpus_version: str = "v1") -> "BM25Retriever":
         """Load only a trusted index created by this project. """
         path = Path(index_dir) / "bm25.pkl"
         with path.open("rb") as file:
@@ -111,7 +113,14 @@ class BM25Retriever(BaseRetriever):
         if payload["version"] != 1:
             raise ValueError("Unsupported BM25 index version")
 
-        retriever = cls(k1=payload["k1"], b=payload["b"])
+        stored_version = payload.get("corpus_version", "v1")
+        if stored_version != corpus_version:
+            raise ValueError(
+                f"BM25 index corpus_version mismatch: requested {corpus_version}, "
+                f"index contains {stored_version}"
+            )
+
+        retriever = cls(k1=payload["k1"], b=payload["b"], corpus_version=stored_version)
         retriever.chunks = payload["chunks"]
         retriever.model = payload["model"]
 

@@ -105,3 +105,12 @@ def test_save_and_load(retriever: DenseRetriever, chunks: list[dict], tmp_path) 
     restored = DenseRetriever.load(tmp_path, model=FakeEncoder())
 
     assert restored.retrieve("Brazil", top_k=2) == before
+
+
+def test_load_rejects_different_corpus_version(
+    retriever: DenseRetriever, chunks: list[dict], tmp_path
+) -> None:
+    retriever.build_index(chunks)
+    retriever.save(tmp_path)
+    with pytest.raises(ValueError, match="corpus_version mismatch"):
+        DenseRetriever.load(tmp_path, model=FakeEncoder(), corpus_version="v1.1")
