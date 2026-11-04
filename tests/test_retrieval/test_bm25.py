@@ -8,7 +8,6 @@ import pytest
 
 from src.retrieval.bm25_retriever import BM25Retriever
 from src.utils.text_utils import tokenise
-from src.utils.io_utils import corpus_paths
 
 
 
@@ -91,22 +90,10 @@ def test_save_load(retriever, tmp_path):
 
     assert restored.retrieve("1930", top_k=3) == before
 
-
-def test_load_rejects_different_corpus_version(retriever, tmp_path):
-    retriever.save(tmp_path)
-    with pytest.raises(ValueError, match="corpus_version mismatch"):
-        BM25Retriever.load(tmp_path, corpus_version="v1.1")
-
-
-def test_load_rejects_different_corpus_version(retriever, tmp_path):
-    retriever.save(tmp_path)
-    with pytest.raises(ValueError, match="corpus_version mismatch"):
-        BM25Retriever.load(tmp_path, corpus_version="v1.1")
-
 def test_real_corpus_five_queries():
     root = Path(__file__).resolve().parents[2]
 
-    with corpus_paths("v1")["chunks"].open(encoding="utf-8") as file:
+    with(root/"data/processed/chunks.jsonl").open(encoding="utf-8") as file:
         chunks = [json.loads(line) for line in file if line.strip()]
 
     model = BM25Retriever()

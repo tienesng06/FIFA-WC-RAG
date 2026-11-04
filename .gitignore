@@ -20,9 +20,13 @@ ENV/
 *.ipynb_checkpoints
 
 # Data (large files — store separately)
-data/
+data/raw/
+data/indices/
 outputs/predictions/
 outputs/logs/
+
+# Keep processed data schema but not actual data
+# data/processed/  # uncomment if processed data is also large
 
 # API keys / secrets
 .env
@@ -54,4 +58,3 @@ outputs/results/*.json
 outputs/results/*.csv
 mlruns/
 wandb/
-.cache/
