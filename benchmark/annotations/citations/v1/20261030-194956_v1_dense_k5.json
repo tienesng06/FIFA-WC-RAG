@@ -5,8 +5,8 @@
   "predictions_sha256": "1792bd0c74e903ef785ced9bb1e61fa645fecf13fc58bdf9f56fe0f0702ff6a7",
   "benchmark_file_sha256": "42ab5cec303f709ec0a5ef39642455861d43244dfacbf18e3fd8bed0648d3244",
   "corpus_version": "v1",
-  "annotator": "claude-draft",
-  "review_status": "draft: pending human review by Member B",
+  "annotator": "claude-draft, reviewed by B",
+  "review_status": "reviewed",
   "annotated_on": "2026-11-01",
   "items": [
     {
@@ -538,7 +538,7 @@
           }
         },
         {
-          "claim": "The 2002 summary states Turkey scored the fastest goal in World Cup history, 10.8 seconds after kick-off.",
+          "claim": "Turkey scored the fastest goal in World Cup history, 10.8 seconds after kick-off.",
           "citations": [
             "2002_FIFA_World_Cup_chunk_002"
           ],
@@ -547,7 +547,7 @@
           }
         }
       ],
-      "notes": ""
+      "notes": "Rephrased the repeated second claim as the factual claim; removed evidence-meta framing per the guide."
     },
     {
       "question_id": "v1_030",
@@ -556,5 +556,6 @@
       "claims": [],
       "notes": ""
     }
-  ]
+  ],
+  "reviewed_on": "2026-11-04"
 }

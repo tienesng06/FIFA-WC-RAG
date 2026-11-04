@@ -5,8 +5,8 @@
   "predictions_sha256": "921c82d1072b4aba64fad4a5148ad643c91b86e0716a2a021a4e9dde4e0c8174",
   "benchmark_file_sha256": "42ab5cec303f709ec0a5ef39642455861d43244dfacbf18e3fd8bed0648d3244",
   "corpus_version": "v1",
-  "annotator": "claude-draft",
-  "review_status": "draft: pending human review by Member B",
+  "annotator": "claude-draft, reviewed by B",
+  "review_status": "reviewed",
   "annotated_on": "2026-11-01",
   "items": [
     {
@@ -532,5 +532,6 @@
       ],
       "notes": "Missing inline citation; the pipeline accepted it because citations were listed only in the JSON field."
     }
-  ]
+  ],
+  "reviewed_on": "2026-11-04"
 }

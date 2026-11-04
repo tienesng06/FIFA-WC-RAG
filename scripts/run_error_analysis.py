@@ -96,10 +96,13 @@ def render_report(config: dict, run_rows: list[dict], examples: list[dict],
                   cross: list[dict], categories: list[dict], missing_labels: list[str],
                   error_labels: dict) -> str:
     retrievers = sorted({row["retriever"] for row in run_rows})
+    statuses = ", ".join(f"{row['retriever']} = `{row['review_status']}`" for row in run_rows)
+    reviewed = all(row["review_status"] == "reviewed" for row in run_rows)
     lines = ["# V1 citation metrics and error analysis", ""]
     lines += [f"Benchmark: `{config.get('benchmark')}` ({config.get('benchmark_revision')}), "
               f"relevance = `{config.get('relevance', 'acceptable_passages')}`.",
-              "Annotations are **drafts pending human review** unless the annotation files say otherwise.", ""]
+              f"Citation annotation review status: {statuses}."
+              + ("" if reviewed else " Metrics are **provisional** until every run is reviewed."), ""]
     lines += ["## Citation quality", "",
               "Strict counts a (claim, citation) pair only when labelled 2 (fully supports); "
               "lenient also counts 1. Abstentions have no claims and are excluded.", ""]
