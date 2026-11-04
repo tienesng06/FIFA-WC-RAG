@@ -12,15 +12,13 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.corpus.collector import TxtFileLoader, WikipediaLoader
+from src.corpus.collector import TxtFileLoader
 from src.corpus.cleaner import TextCleaner
 from src.corpus.chunker import DocumentChunker
-from src.utils.io_utils import corpus_paths, save_jsonl, write_corpus_manifest
 
 def main():
     parser = argparse.ArgumentParser(description="Build the World Cup corpus.")
     parser.add_argument("--config", default="configs/corpus.yaml")
-    parser.add_argument("--corpus-version")
     args = parser.parse_args()
 
     config_path = Path(args.config)
@@ -28,36 +26,29 @@ def main():
     with config_path.open(encoding="utf-8") as file:
         config = yaml.safe_load(file)
 
-    version = args.corpus_version or config.get("corpus_version", "v1")
-    paths = corpus_paths(version)
+    if config["data_source"] != "local":
+        raise ValueError("Only 'local' data source is supported in this script.")
 
-    if config["data_source"] == "local":
-        loader = TxtFileLoader(paths["raw"])
-    elif config["data_source"] == "wikipedia":
-        loader = WikipediaLoader(
-            config=config.get("wikipedia", config),
-            raw_root=paths["raw"],
-            snapshot_dir=config.get("snapshot_dir"),
-        )
-    else:
-        raise ValueError("data_source must be 'local' or 'wikipedia'.")
+    loader = TxtFileLoader(config["raw_dir"])
     cleaner = TextCleaner()
     chunker = DocumentChunker(
         max_tokens=config["chunking"]["max_tokens"],
         overlap=config["chunking"]["overlap"],
-        encoding_name=config["chunking"].get("tokenizer", "cl100k_base"),
     )
 
-    source_documents = loader.load()
-    documents = []
-    for document in source_documents:
-        documents.append({**document, "text": cleaner.clean(document["text"])})
-    save_jsonl(documents, paths["documents"])
+    documents = loader.load()
     records = []
     seen_chunk_ids = set()
 
     for document in documents:
-        chunks = chunker.chunk(document)
+        cleaned_text = cleaner.clean(document["text"])
+
+        clean_document = {
+            **document,
+            "text": cleaned_text,
+        }
+
+        chunks = chunker.chunk(clean_document)
 
         if not chunks:
             raise ValueError(f"No chunks produced for document:{document['doc_id']}")
@@ -75,7 +66,7 @@ def main():
 
         print(f"{document['doc_id']}: {len(chunks)} chunks")
 
-    output_path = paths["chunks"]
+    output_path = Path(config["processed_path"])
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     temp_path = output_path.with_suffix(output_path.suffix + ".tmp")
@@ -86,19 +77,6 @@ def main():
             file.write(line + "\n")
 
     temp_path.replace(output_path)
-
-    write_corpus_manifest(
-        version,
-        output_path,
-        num_docs=len(documents),
-        num_chunks=len(records),
-        chunker_config={
-            "max_tokens": config["chunking"]["max_tokens"],
-            "overlap": config["chunking"]["overlap"],
-            "tokenizer": config["chunking"].get("tokenizer", "cl100k_base"),
-        },
-        source=config.get("source", "kaggle" if config["data_source"] == "local" else "wikipedia"),
-    )
 
     print()
     print("Documents processed:", len(documents))

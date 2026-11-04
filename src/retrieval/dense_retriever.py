@@ -2,13 +2,6 @@
 
 from __future__ import annotations
 
-import os
-
-os.environ.setdefault("OMP_NUM_THREADS", "1")
-os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
-os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
-
-
 import pickle
 from pathlib import Path
 from typing import Any
@@ -26,14 +19,12 @@ class DenseRetriever(BaseRetriever):
         normalize_embeddings: bool = True,
         device: str | None = None,
         model: Any | None = None,
-        corpus_version: str = "v1",
     ) -> None:
         if not model_name:
             raise ValueError("model_name must not be empty")
         self.model_name = model_name
         self.normalize_embeddings = normalize_embeddings
         self.device = device
-        self.corpus_version = corpus_version
         self.model = model or self._load_model()
         self.chunks: list[dict[str, Any]] = []
         self.index: Any | None = None
@@ -51,11 +42,6 @@ class DenseRetriever(BaseRetriever):
 
     @staticmethod
     def _load_faiss() -> Any:
-        # Import torch before faiss to avoid OpenMP (segfault on macOS ARM).
-        try:
-            import torch
-        except ImportError:
-            pass
         try:
             import faiss
         except ImportError as exc:
@@ -137,7 +123,6 @@ class DenseRetriever(BaseRetriever):
 
         payload = {
             "version": 1,
-            "corpus_version": self.corpus_version,
             "model_name": self.model_name,
             "normalize_embeddings": self.normalize_embeddings,
             "device": self.device,
@@ -149,31 +134,19 @@ class DenseRetriever(BaseRetriever):
         temp_metadata.replace(directory / "dense.pkl")
 
     @classmethod
-    def load(
-        cls,
-        index_dir: str | Path,
-        model: Any | None = None,
-        corpus_version: str = "v1",
-    ) -> "DenseRetriever":
+    def load(cls, index_dir: str | Path, model: Any | None = None) -> "DenseRetriever":
         directory = Path(index_dir)
         faiss = cls._load_faiss()
         with (directory / "dense.pkl").open("rb") as file:
             payload = pickle.load(file)
         if payload.get("version") != 1:
             raise ValueError("Unsupported Dense index version")
-        stored_version = payload.get("corpus_version", "v1")
-        if stored_version != corpus_version:
-            raise ValueError(
-                f"Dense index corpus_version mismatch: requested {corpus_version}, "
-                f"index contains {stored_version}"
-            )
 
         retriever = cls(
             model_name=payload["model_name"],
             normalize_embeddings=payload["normalize_embeddings"],
             device=payload.get("device"),
             model=model,
-            corpus_version=stored_version,
         )
         retriever.chunks = payload["chunks"]
         retriever.index = faiss.read_index(str(directory / "dense.faiss"))
