@@ -1,14 +1,15 @@
 # Configuration for retrieval baselines (Phase 3)
-corpus_path: data/processed/chunks.jsonl
+corpus_version: v1
+corpus_path: data/processed/v1/chunks.jsonl
 
 bm25:
-  index_dir: data/indices/bm25
+  index_dir: data/indices/v1/bm25
   params:
     k1: 1.5
     b: 0.75
 
 dense:
-  index_dir: data/indices/dense
+  index_dir: data/indices/v1/dense
   params:
     model_name: all-MiniLM-L6-v2
     normalize_embeddings: true
