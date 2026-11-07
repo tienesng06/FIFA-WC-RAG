@@ -14,3 +14,10 @@ dense:
     model_name: all-MiniLM-L6-v2
     normalize_embeddings: true
     device: cpu
+
+# Optional Baseline C: RRF over the two indices above (no index of its own).
+# score = sum 1/(rrf_k + rank) over each retriever's top candidate_k.
+hybrid:
+  params:
+    rrf_k: 60
+    candidate_k: 50

@@ -4,6 +4,7 @@ Examples, from the project root:
     python -m scripts.run_rag --retriever bm25 --limit 5 --dry-run
     python -m scripts.run_rag --retriever bm25 --model dsv4flash --limit 5
     python -m scripts.run_rag --retriever dense --model gpt54mini
+    python -m scripts.run_rag --retriever hybrid --model dsv4flash
 
 An empty configs/rag_v1.yaml uses defaults. Optional YAML keys:
 retrieval_config, benchmark_path, retriever, top_k, output_path, models,
@@ -53,6 +54,15 @@ def load_yaml(path: Path) -> dict:
 
 def load_retriever(method: str, retrieval_config: dict, corpus_version: str):
     paths = corpus_paths(corpus_version)
+    if method == "hybrid":
+        from src.retrieval.hybrid_retriever import HybridRetriever
+        params = (retrieval_config.get("hybrid") or {}).get("params") or {}
+        return HybridRetriever.load(
+            paths["bm25_index"], paths["dense_index"],
+            rrf_k=params.get("rrf_k", 60),
+            candidate_k=params.get("candidate_k", 50),
+            corpus_version=corpus_version,
+        )
     index_dir = paths[f"{method}_index"]
     if method == "bm25":
         from src.retrieval.bm25_retriever import BM25Retriever
@@ -96,7 +106,7 @@ def select_generator_params(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Run the RAG V1 benchmark.")
     parser.add_argument("--config", default="configs/rag_v1.yaml")
-    parser.add_argument("--retriever", choices=["bm25", "dense"])
+    parser.add_argument("--retriever", choices=["bm25", "dense", "hybrid"])
     parser.add_argument("--model", help="Key under models: in the config.")
     parser.add_argument("--corpus-version")
     parser.add_argument("--top-k", type=int)
@@ -109,8 +119,8 @@ def main(argv: list[str] | None = None) -> int:
     corpus_version = args.corpus_version or config.get("corpus_version", "v1")
     paths = corpus_paths(corpus_version)
     method = args.retriever or config.get("retriever", "bm25")
-    if method not in ("bm25", "dense"):
-        raise ValueError("retriever must be bm25 or dense.")
+    if method not in ("bm25", "dense", "hybrid"):
+        raise ValueError("retriever must be bm25, dense or hybrid.")
     top_k = args.top_k if args.top_k is not None else config.get("top_k", 5)
     if type(top_k) is not int or top_k <= 0:
         raise ValueError("top_k must be a positive integer.")
@@ -199,7 +209,11 @@ def main(argv: list[str] | None = None) -> int:
         "retriever": method,
         "top_k": top_k,
         "corpus_version": corpus_version,
-        "index_dir": str(paths[f"{method}_index"]),
+        "index_dir": (
+            {"bm25": str(paths["bm25_index"]), "dense": str(paths["dense_index"])}
+            if method == "hybrid" else str(paths[f"{method}_index"])
+        ),
+        "retriever_params": (retrieval_config.get(method) or {}).get("params"),
         "benchmark_sha256": hashlib.sha256(benchmark_path.read_bytes()).hexdigest(),
         "model_name": model_name,
         "temperature": temperature,
