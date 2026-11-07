@@ -1,0 +1,392 @@
+[
+  {
+    "question_id": "v1_001",
+    "gold_answer": "Uruguay",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "1930_FIFA_World_Cup",
+        "section": "Final",
+        "quote": "Uruguay made one change from their semifinal line-up.",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": null
+  },
+  {
+    "question_id": "v1_002",
+    "gold_answer": "Brazil",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "1970_FIFA_World_Cup",
+        "section": "Final",
+        "quote": "The match remained level until the 65th minute when a powerful shot from Gérson restored the Brazilians' lead.",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": null
+  },
+  {
+    "question_id": "v1_003",
+    "gold_answer": "France",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "1998_FIFA_World_Cup",
+        "section": "Final",
+        "quote": "The final was held on 12 July 1998 at the Stade de France, Saint-Denis.",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": null
+  },
+  {
+    "question_id": "v1_004",
+    "gold_answer": "Spain",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "2010_FIFA_World_Cup",
+        "section": "Final",
+        "quote": "Spain defeated the Netherlands 1–0, with an extra time goal from Andrés Iniesta.",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": null
+  },
+  {
+    "question_id": "v1_005",
+    "gold_answer": "Argentina",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "2022_FIFA_World_Cup",
+        "section": "Final",
+        "quote": "The final was played on 18 December between Argentina and France.",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": null
+  },
+  {
+    "question_id": "v1_006",
+    "gold_answer": "Uruguay",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "1930_FIFA_World_Cup",
+        "section": "Introduction",
+        "quote": "It took place in Uruguay from 13 to 30 July 1930.",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": null
+  },
+  {
+    "question_id": "v1_007",
+    "gold_answer": "Mexico",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "1970_FIFA_World_Cup",
+        "section": "Introduction",
+        "quote": "Fourteen teams qualified from this process to join host nation Mexico and defending champions England in the 16-team final tournament.",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": null
+  },
+  {
+    "question_id": "v1_008",
+    "gold_answer": "United States",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "1994_FIFA_World_Cup",
+        "section": "Introduction",
+        "quote": "The United States was chosen as the host by FIFA on July 4, 1988.",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": null
+  },
+  {
+    "question_id": "v1_009",
+    "gold_answer": "South Africa",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "2010_FIFA_World_Cup",
+        "section": "Introduction",
+        "quote": "It took place in South Africa from 11 June to 11 July 2010.",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": null
+  },
+  {
+    "question_id": "v1_010",
+    "gold_answer": "Qatar",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "2022_FIFA_World_Cup",
+        "section": "Introduction",
+        "quote": "It took place in Qatar from 20 November to 18 December 2022, after the country was awarded the hosting rights in 2010.",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": null
+  },
+  {
+    "question_id": "v1_011",
+    "gold_answer": "Estadio Centenario",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "1930_FIFA_World_Cup",
+        "section": "Final",
+        "quote": "The final was played at the Estadio Centenario on 30 July.",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": null
+  },
+  {
+    "question_id": "v1_012",
+    "gold_answer": "Olympiastadion, Munich",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "1974_FIFA_World_Cup",
+        "section": "Final",
+        "quote": "The final was held on 7 July 1974 at Olympiastadion, Munich.",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": null
+  },
+  {
+    "question_id": "v1_013",
+    "gold_answer": "Stade de France, Saint-Denis",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "1998_FIFA_World_Cup",
+        "section": "Final",
+        "quote": "The final was held on 12 July 1998 at the Stade de France, Saint-Denis.",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": null
+  },
+  {
+    "question_id": "v1_014",
+    "gold_answer": "International Stadium in Yokohama",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "2002_FIFA_World_Cup",
+        "section": "Introduction",
+        "quote": "It was held from 31 May to 30 June 2002 at sites in South Korea and Japan, with its final match hosted by Japan at International Stadium in Yokohama.",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": null
+  },
+  {
+    "question_id": "v1_015",
+    "gold_answer": "Soccer City, Johannesburg",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "2010_FIFA_World_Cup",
+        "section": "Final",
+        "quote": "The final was held on 11 July 2010 at Soccer City, Johannesburg.",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": null
+  },
+  {
+    "question_id": "v1_016",
+    "gold_answer": "England 4–2 West Germany",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "1966_FIFA_World_Cup",
+        "section": "Introduction",
+        "quote": "The 1966 FIFA World Cup was the eighth FIFA World Cup, the quadrennial football tournament for senior national teams.",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": "No sentence containing gold_answer was found; verify or replace proposal."
+  },
+  {
+    "question_id": "v1_017",
+    "gold_answer": "Brazil 4–1 Italy",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "1970_FIFA_World_Cup",
+        "section": "Final",
+        "quote": "In the final, Brazil opened the scoring when Pelé headed in a cross from Rivellino in the 18th minute, but Roberto Boninsegna equalised for Italy after a series of blunders in the Brazilian defence.",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": "No sentence containing gold_answer was found; verify or replace proposal."
+  },
+  {
+    "question_id": "v1_018",
+    "gold_answer": "France 3–0 Brazil",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "1998_FIFA_World_Cup",
+        "section": "Final",
+        "quote": "The final was held on 12 July 1998 at the Stade de France, Saint-Denis.",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": "No sentence containing gold_answer was found; verify or replace proposal."
+  },
+  {
+    "question_id": "v1_019",
+    "gold_answer": "Spain 1–0 Netherlands",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "2010_FIFA_World_Cup",
+        "section": "Final",
+        "quote": "The final was held on 11 July 2010 at Soccer City, Johannesburg.",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": "No sentence containing gold_answer was found; verify or replace proposal."
+  },
+  {
+    "question_id": "v1_020",
+    "gold_answer": "Argentina drew 3–3 with France and won 4–2 on penalties",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "2022_FIFA_World_Cup",
+        "section": "Final",
+        "quote": "The final was played on 18 December between Argentina and France.",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": "No sentence containing gold_answer was found; verify or replace proposal."
+  },
+  {
+    "question_id": "v1_021",
+    "gold_answer": "Eusébio",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "1966_FIFA_World_Cup",
+        "section": "Introduction",
+        "quote": "Portuguese striker Eusébio was the tournament's top scorer, with nine goals earning him the golden boot award with three goals more than second placed Helmut Haller.",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": null
+  },
+  {
+    "question_id": "v1_022",
+    "gold_answer": "Gerd Müller",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "1970_FIFA_World_Cup",
+        "section": "Awards",
+        "quote": "Golden Boot: Gerd Müller (West Germany)\n\nBest Young Player (awarded retrospectively): Teófilo Cubillas (Peru)\n\nFIFA Fair Play Trophy: Peru",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": null
+  },
+  {
+    "question_id": "v1_023",
+    "gold_answer": "Iker Casillas",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "2010_FIFA_World_Cup",
+        "section": "Main awards",
+        "quote": "Golden Boot: Thomas Müller\n\nGolden Glove: Iker Casillas\n\nBest Young Player: Thomas Müller\n\nFIFA Fair Play Trophy: Spain",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": null
+  },
+  {
+    "question_id": "v1_024",
+    "gold_answer": "Luka Modrić",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "2018_FIFA_World_Cup",
+        "section": "Introduction",
+        "quote": "ian player Luka Modrić was voted the tournament's best player and awarded the Golden Ball.",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": null
+  },
+  {
+    "question_id": "v1_025",
+    "gold_answer": "Lionel Messi",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "2022_FIFA_World_Cup",
+        "section": "Introduction",
+        "quote": "Argentine captain Lionel Messi was voted the tournament's best player, winning his second Golden Ball.",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": null
+  },
+  {
+    "question_id": "v1_026",
+    "gold_answer": "3,587,538",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "1994_FIFA_World_Cup",
+        "section": "Introduction",
+        "quote": "It broke tournament records with a total attendance of 3,587,538 and an average of 68,991 per game, figures that were unsurpassed until the 48-team 2026 World Cup which was hosted in the United States, Canada, and Mexico, despite the expansion of the competition from 24 to 32 teams from the 1998 World Cup.",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": null
+  },
+  {
+    "question_id": "v1_027",
+    "gold_answer": "New Zealand",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "2010_FIFA_World_Cup",
+        "section": "Introduction",
+        "quote": "New Zealand, with their three draws, were the only undefeated team in the tournament, but they were also eliminated in the group stage.",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": null
+  },
+  {
+    "question_id": "v1_028",
+    "gold_answer": "172",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "2022_FIFA_World_Cup",
+        "section": "Goalscorers",
+        "quote": "There were 172 goals scored in 64 matches, for an average of 2.69 goals per match.",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": null
+  },
+  {
+    "question_id": "v1_029",
+    "gold_answer": "10.8 seconds after kick-off",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "2002_FIFA_World_Cup",
+        "section": "Introduction",
+        "quote": "In the match for third place against South Korea, Turkey won 3–2, taking third place in only their second ever FIFA World Cup, and scored the fastest goal in the FIFA World Cup history (10.8 seconds after kick-off).",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": null
+  },
+  {
+    "question_id": "v1_030",
+    "gold_answer": "2,459",
+    "proposed_gold_evidence": [
+      {
+        "doc_id": "1930_FIFA_World_Cup",
+        "section": "Group 3",
+        "quote": "The official attendance was 2,459, but the actual figure is generally accepted to be around 300.",
+        "corpus_version": "v1"
+      }
+    ],
+    "review_reason": null
+  }
+]
