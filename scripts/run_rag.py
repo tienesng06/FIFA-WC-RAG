@@ -1,10 +1,25 @@
-"""Run the Week 4 RAG V1 baseline.
+"""Run RAG V1 or RAG V2 on a benchmark.
 
 Examples, from the project root:
     python -m scripts.run_rag --retriever bm25 --limit 5 --dry-run
     python -m scripts.run_rag --retriever bm25 --model dsv4flash --limit 5
     python -m scripts.run_rag --retriever dense --model gpt54mini
     python -m scripts.run_rag --retriever hybrid --model dsv4flash
+    # V1-on-V2 baseline, then V2-on-V2 (Week 6):
+    python -m scripts.run_rag --pipeline v1 --benchmark benchmark/v2/questions.json --model dsv4flash
+    python -m scripts.run_rag --pipeline v2 --model dsv4flash
+
+--pipeline v2 reads configs/rag_v2.yaml layered over configs/rag_v1.yaml (or
+over the file named by its base_config: key), so V2 inherits the V1 model,
+retriever, top_k and prompt settings unless it overrides them. V2-only keys:
+  decomposition: {class: "module:Class", params: {...}}  # default
+                 # src.generation.query_decomposer:QueryDecomposer
+  v2: {max_sub_questions, include_original_question, max_evidence,
+       on_decomposition_failure}                         # RAGPipelineV2 kwargs
+The default benchmark is benchmark/<pipeline>/questions.json. Run IDs keep the
+V1 form (<time>_v1_<retriever>_k<k>) for V1 on V1 and otherwise read
+<time>_<pipeline>-on-<benchmark>_<retriever>_k<k>. With --pipeline v2,
+--dry-run skips the decomposer (original question only) and the generator.
 
 An empty configs/rag_v1.yaml uses defaults. Optional YAML keys:
 retrieval_config, benchmark_path, retriever, top_k, output_path, models,
@@ -19,6 +34,7 @@ answer/citations/raw_response/metadata.
 import argparse
 from datetime import datetime, timezone
 import hashlib
+import importlib
 import json
 from pathlib import Path
 import sys
@@ -34,6 +50,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from src.generation.prompt_builder import PromptBuilder
 from src.generation.rag_pipeline import RAGPipelineV1
+from src.generation.rag_pipeline_v2 import RAGPipelineV2
 from src.utils.io_utils import corpus_paths, create_run_manifest
 
 
@@ -72,6 +89,61 @@ def load_retriever(method: str, retrieval_config: dict, corpus_version: str):
 
 
 GENERATOR_RUN_KEYS = ("timeout_s", "max_retries", "output_mode")
+DEFAULT_CONFIG = {"v1": "configs/rag_v1.yaml", "v2": "configs/rag_v2.yaml"}
+DEFAULT_DECOMPOSER = "src.generation.query_decomposer:QueryDecomposer"
+V2_PIPELINE_KEYS = ("max_sub_questions", "include_original_question",
+                    "max_evidence", "on_decomposition_failure")
+
+
+def load_run_config(pipeline: str, config_arg: str | None) -> tuple[dict, list[str]]:
+    """Return the run configuration and the files it was read from.
+
+    V2 layers its config over a V1 base (base_config:, default rag_v1.yaml);
+    models: entries are merged key by key so V2 can add or override one model.
+    """
+    path = config_arg or DEFAULT_CONFIG[pipeline]
+    config = load_yaml(project_path(path))
+    if pipeline == "v1":
+        return config, [path]
+    base_path = config.get("base_config", DEFAULT_CONFIG["v1"])
+    base = load_yaml(project_path(base_path))
+    merged = {**base, **config}
+    if isinstance(base.get("models"), dict) and isinstance(config.get("models"), dict):
+        merged["models"] = {**base["models"], **config["models"]}
+    merged.pop("base_config", None)
+    return merged, [base_path, path]
+
+
+class _DryRunDecomposer:
+    """Stand-in for --dry-run: no LLM call, original question only."""
+
+    def decompose(self, question: str) -> dict:
+        return {"sub_questions": [question], "status": "dry_run",
+                "error": "dry run: decomposer not called"}
+
+
+def load_decomposer(config: dict, dry_run: bool):
+    """Instantiate the decomposer named by decomposition.class (module:Class)."""
+    section = config.get("decomposition") or {}
+    target = section.get("class", DEFAULT_DECOMPOSER)
+    if dry_run:
+        return _DryRunDecomposer(), target
+    module_name, _, class_name = target.partition(":")
+    try:
+        module = importlib.import_module(module_name)
+    except ModuleNotFoundError as exc:
+        raise SystemExit(
+            f"Decomposer module {module_name!r} is not available ({exc}). "
+            "Query decomposition is Member A's component (src/generation/query_decomposer.py); "
+            "use --dry-run to test retrieval only."
+        ) from exc
+    return getattr(module, class_name)(**(section.get("params") or {})), target
+
+
+def make_run_id(run_time: datetime, pipeline: str, benchmark_version: str,
+                method: str, top_k: int) -> str:
+    label = pipeline if pipeline == benchmark_version == "v1" else f"{pipeline}-on-{benchmark_version}"
+    return f"{run_time:%Y%m%d-%H%M%S}_{label}_{method}_k{top_k}"
 
 
 def select_generator_params(
@@ -104,8 +176,10 @@ def select_generator_params(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Run the RAG V1 benchmark.")
-    parser.add_argument("--config", default="configs/rag_v1.yaml")
+    parser = argparse.ArgumentParser(description="Run RAG V1 or V2 on a benchmark.")
+    parser.add_argument("--pipeline", choices=["v1", "v2"], default="v1")
+    parser.add_argument("--config", help="Default: configs/rag_<pipeline>.yaml")
+    parser.add_argument("--benchmark", help="Benchmark questions.json (default: benchmark/<pipeline>/)")
     parser.add_argument("--retriever", choices=["bm25", "dense", "hybrid"])
     parser.add_argument("--model", help="Key under models: in the config.")
     parser.add_argument("--corpus-version")
@@ -115,7 +189,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
 
-    config = load_yaml(project_path(args.config))
+    pipeline_name = args.pipeline
+    config, config_files = load_run_config(pipeline_name, args.config)
     corpus_version = args.corpus_version or config.get("corpus_version", "v1")
     paths = corpus_paths(corpus_version)
     method = args.retriever or config.get("retriever", "bm25")
@@ -128,8 +203,10 @@ def main(argv: list[str] | None = None) -> int:
         raise ValueError("limit must be a positive integer.")
 
     benchmark_path = project_path(
-        config.get("benchmark_path", "benchmark/v1/questions.json")
+        args.benchmark
+        or config.get("benchmark_path", f"benchmark/{pipeline_name}/questions.json")
     )
+    benchmark_version = benchmark_path.parent.name
     with benchmark_path.open(encoding="utf-8") as file:
         questions = json.load(file)
     if not isinstance(questions, list) or not questions:
@@ -158,7 +235,13 @@ def main(argv: list[str] | None = None) -> int:
     if not args.dry_run:
         from src.generation.generator import Generator
         generator = Generator(**generator_params)
-    pipeline = RAGPipelineV1(retriever, generator, prompt_builder)
+    decomposer_class = None
+    if pipeline_name == "v2":
+        decomposer, decomposer_class = load_decomposer(config, args.dry_run)
+        v2_params = {k: v for k, v in (config.get("v2") or {}).items() if k in V2_PIPELINE_KEYS}
+        pipeline = RAGPipelineV2(retriever, generator, prompt_builder, decomposer, **v2_params)
+    else:
+        pipeline = RAGPipelineV1(retriever, generator, prompt_builder)
 
     started_at = datetime.now(timezone.utc).isoformat()
 
@@ -175,25 +258,26 @@ def main(argv: list[str] | None = None) -> int:
     seed = getattr(generator, "seed", public_settings.get("seed"))
     prompt_version = prompt_builder.VERSION
     run_time = datetime.now(ZoneInfo("Asia/Ho_Chi_Minh"))
-    run_id = f"{run_time:%Y%m%d-%H%M%S}_v1_{method}_k{top_k}"
+    run_id = make_run_id(run_time, pipeline_name, benchmark_version, method, top_k)
     prediction_root = project_path("outputs/logs" if args.dry_run else "outputs/predictions")
     while (prediction_root / run_id).exists():
         time.sleep(0.2)
         run_time = datetime.now(ZoneInfo("Asia/Ho_Chi_Minh"))
-        run_id = f"{run_time:%Y%m%d-%H%M%S}_v1_{method}_k{top_k}"
+        run_id = make_run_id(run_time, pipeline_name, benchmark_version, method, top_k)
     run_manifest = create_run_manifest(
         corpus_version=corpus_version,
-        benchmark_version=benchmark_path.parent.name,
+        benchmark_version=benchmark_version,
         benchmark_file=benchmark_path,
         retriever=method,
         top_k=top_k,
-        pipeline="v1",
+        pipeline=pipeline_name,
         model_name=model_name,
         temperature=temperature,
         seed=seed,
         prompt_version=prompt_version,
         now=run_time,
     )
+    run_manifest["run_id"] = run_id
     output_dir = prediction_root / run_manifest["run_id"]
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "run_manifest.json").write_text(
@@ -221,6 +305,17 @@ def main(argv: list[str] | None = None) -> int:
         "prompt_version": prompt_version,
         "model_key": model_key,
         "generator_settings": public_settings,
+        "pipeline": pipeline_name,
+        "benchmark_path": str(benchmark_path.relative_to(PROJECT_ROOT))
+        if benchmark_path.is_relative_to(PROJECT_ROOT) else str(benchmark_path),
+        "config_files": config_files,
+        "pipeline_settings": pipeline.settings() if pipeline_name == "v2" else None,
+        "decomposer": (
+            {"class": decomposer_class,
+             "params": (config.get("decomposition") or {}).get("params"),
+             "dry_run": args.dry_run}
+            if pipeline_name == "v2" else None
+        ),
         "run_manifest": run_manifest,
     }
 
@@ -235,7 +330,13 @@ def main(argv: list[str] | None = None) -> int:
                     "raw_response": "", "status": "dry_run", "error": None,
                 }
                 try:
-                    passages = retriever.retrieve(item["question"], top_k=top_k)
+                    if pipeline_name == "v2":
+                        trace, passages, error = pipeline.gather_evidence(item["question"], top_k)
+                        record.update(trace)
+                        if error:
+                            raise RuntimeError(error)
+                    else:
+                        passages = retriever.retrieve(item["question"], top_k=top_k)
                     record["retrieved_passages"] = passages
                     record["prompt"] = prompt_builder.build(item["question"], passages)
                 except Exception as exc:
@@ -255,6 +356,8 @@ def main(argv: list[str] | None = None) -> int:
             file.flush()
             failures += int(record["status"] == "error")
             total_cost += (record.get("generation_metadata") or {}).get("cost_usd") or 0.0
+            decomposition = record.get("decomposition") or {}
+            total_cost += (decomposition.get("metadata") or {}).get("cost_usd") or 0.0
             print(f"[{number}/{len(selected)}] {item['id']}: {record['status']}")
             if record["error"]:
                 print("  ", record["error"])
