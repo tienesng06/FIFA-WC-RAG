@@ -1,1 +1,29 @@
-# Configuration for RAG V2 pipeline (Phase 7)
+# V2 runner overlays this file on configs/rag_v1.yaml.
+base_config: configs/rag_v1.yaml
+corpus_version: v1
+benchmark_path: benchmark/v2/questions.json
+retriever: hybrid
+top_k: 5
+model: dsv4flash
+
+v2:
+  max_sub_questions: 4
+  include_original_question: true
+  on_decomposition_failure: fallback
+  max_evidence: null
+
+decomposition:
+  class: src.generation.query_decomposer:QueryDecomposer
+  params:
+    provider: deepseek
+    model: deepseek-v4-flash
+    base_url: https://api.deepseek.com
+    api_key_env: DEEPSEEK_API_KEY
+    temperature: 0.0
+    seed: null
+    timeout_s: 60
+    max_retries: 2
+    output_mode: json_object
+    max_sub_questions: 4
+    price_in_per_m: 0.14
+    price_out_per_m: 0.28
