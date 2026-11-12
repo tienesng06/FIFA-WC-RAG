@@ -22,8 +22,8 @@ prediction_runs:
     predictions: outputs/predictions/20261030-194956_v1_dense_k5
     citations: benchmark/annotations/citations/v1/20261030-194956_v1_dense_k5.json
   - retriever: hybrid
-    predictions: outputs/predictions/HYBRID_RUN_ID
-    citations: benchmark/annotations/citations/v1/HYBRID_RUN_ID.json
+    predictions: outputs/predictions/20261107-155839_v1_hybrid_k5
+    citations: benchmark/annotations/citations/v1/20261107-155839_v1_hybrid_k5.json
 
 # Non-answer handling and aggregation: identical to configs/eval.yaml.
 answer_normalization: lowercase, strip punctuation and articles, collapse whitespace

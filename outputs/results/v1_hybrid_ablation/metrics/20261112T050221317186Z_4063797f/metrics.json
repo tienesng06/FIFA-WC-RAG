@@ -1,0 +1,3311 @@
+{
+  "metric_version": "week5-a-002",
+  "config": {
+    "corpus_version": "v1",
+    "benchmark": "benchmark/v1/questions.json",
+    "benchmark_revision": "v1-r2",
+    "benchmark_file_sha256": "42ab5cec303f709ec0a5ef39642455861d43244dfacbf18e3fd8bed0648d3244",
+    "relevance": "acceptable_passages",
+    "retrieval_cutoffs": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "prediction_runs": [
+      {
+        "retriever": "bm25",
+        "predictions": "outputs/predictions/20261030-194900_v1_bm25_k5",
+        "citations": "benchmark/annotations/citations/v1/20261030-194900_v1_bm25_k5.json"
+      },
+      {
+        "retriever": "dense",
+        "predictions": "outputs/predictions/20261030-194956_v1_dense_k5",
+        "citations": "benchmark/annotations/citations/v1/20261030-194956_v1_dense_k5.json"
+      },
+      {
+        "retriever": "hybrid",
+        "predictions": "outputs/predictions/20261107-155839_v1_hybrid_k5",
+        "citations": "benchmark/annotations/citations/v1/20261107-155839_v1_hybrid_k5.json"
+      }
+    ],
+    "answer_normalization": "lowercase, strip punctuation and articles, collapse whitespace",
+    "error_analysis": {
+      "error_labels": [
+        "benchmark/annotations/v1_error_analysis.json",
+        "benchmark/annotations/v1_error_analysis_hybrid.json"
+      ],
+      "pilot_dir": "benchmark/annotations/citations/v1/pilot",
+      "pilot_seed": 2026,
+      "output_dir": "outputs/results/v1_hybrid_ablation"
+    }
+  },
+  "benchmark_sha256": "42ab5cec303f709ec0a5ef39642455861d43244dfacbf18e3fd8bed0648d3244",
+  "evaluator_sha256": "467bf9e29a6ca115d4e16d85b67cd60b4db2d51a95ddee73c0a7caf2e6c3422f",
+  "metric_sources_sha256": {
+    "src/evaluation/retrieval_metrics.py": "f7cfcb7fd58cbc8daeffa905ed546ffc9aa70e465b2076ee6242bc75567fc38d",
+    "src/evaluation/answer_metrics.py": "b46beede36d2e9fe605c2f578bbbe7c35f74ce9c149a80b4bca6214eae096475",
+    "src/utils/text_utils.py": "a718bee2a5f826d67f4dff6780c856bac812ea1c9d3ed3fa1ba5c856c0d80d0c"
+  },
+  "notes": [
+    "Handoff reports a source git_commit mismatch; manifests are preserved verbatim.",
+    "Citation labels require pilot agreement and human review before final reporting."
+  ],
+  "reports": [
+    {
+      "overall": {
+        "n_questions": 30,
+        "all_gold_documents@1": {
+          "value": 0.26666666666666666,
+          "n": 30
+        },
+        "all_gold_documents@10": {
+          "value": null,
+          "n": 0
+        },
+        "all_gold_documents@3": {
+          "value": 0.6,
+          "n": 30
+        },
+        "all_gold_documents@5": {
+          "value": 0.7333333333333333,
+          "n": 30
+        },
+        "all_gold_passages@1": {
+          "value": 0.13333333333333333,
+          "n": 30
+        },
+        "all_gold_passages@10": {
+          "value": null,
+          "n": 0
+        },
+        "all_gold_passages@3": {
+          "value": 0.23333333333333334,
+          "n": 30
+        },
+        "all_gold_passages@5": {
+          "value": 0.23333333333333334,
+          "n": 30
+        },
+        "em": {
+          "value": 0.0,
+          "n": 30
+        },
+        "mrr@5": {
+          "value": 0.5144444444444444,
+          "n": 30
+        },
+        "recall@1": {
+          "value": 0.43333333333333335,
+          "n": 30
+        },
+        "recall@10": {
+          "value": null,
+          "n": 0
+        },
+        "recall@3": {
+          "value": 0.5333333333333333,
+          "n": 30
+        },
+        "recall@5": {
+          "value": 0.7,
+          "n": 30
+        },
+        "token_f1": {
+          "value": 0.21310291634749842,
+          "n": 30
+        }
+      },
+      "per_category": {
+        "award": {
+          "n_questions": 5,
+          "all_gold_documents@1": {
+            "value": 0.2,
+            "n": 5
+          },
+          "all_gold_documents@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_documents@3": {
+            "value": 0.4,
+            "n": 5
+          },
+          "all_gold_documents@5": {
+            "value": 0.4,
+            "n": 5
+          },
+          "all_gold_passages@1": {
+            "value": 0.0,
+            "n": 5
+          },
+          "all_gold_passages@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_passages@3": {
+            "value": 0.2,
+            "n": 5
+          },
+          "all_gold_passages@5": {
+            "value": 0.2,
+            "n": 5
+          },
+          "em": {
+            "value": 0.0,
+            "n": 5
+          },
+          "mrr@5": {
+            "value": 0.2,
+            "n": 5
+          },
+          "recall@1": {
+            "value": 0.2,
+            "n": 5
+          },
+          "recall@10": {
+            "value": null,
+            "n": 0
+          },
+          "recall@3": {
+            "value": 0.2,
+            "n": 5
+          },
+          "recall@5": {
+            "value": 0.2,
+            "n": 5
+          },
+          "token_f1": {
+            "value": 0.06666666666666667,
+            "n": 5
+          }
+        },
+        "champion": {
+          "n_questions": 5,
+          "all_gold_documents@1": {
+            "value": 0.2,
+            "n": 5
+          },
+          "all_gold_documents@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_documents@3": {
+            "value": 1.0,
+            "n": 5
+          },
+          "all_gold_documents@5": {
+            "value": 1.0,
+            "n": 5
+          },
+          "all_gold_passages@1": {
+            "value": 0.0,
+            "n": 5
+          },
+          "all_gold_passages@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_passages@3": {
+            "value": 0.0,
+            "n": 5
+          },
+          "all_gold_passages@5": {
+            "value": 0.0,
+            "n": 5
+          },
+          "em": {
+            "value": 0.0,
+            "n": 5
+          },
+          "mrr@5": {
+            "value": 0.74,
+            "n": 5
+          },
+          "recall@1": {
+            "value": 0.6,
+            "n": 5
+          },
+          "recall@10": {
+            "value": null,
+            "n": 0
+          },
+          "recall@3": {
+            "value": 0.8,
+            "n": 5
+          },
+          "recall@5": {
+            "value": 1.0,
+            "n": 5
+          },
+          "token_f1": {
+            "value": 0.17152882205513784,
+            "n": 5
+          }
+        },
+        "host": {
+          "n_questions": 5,
+          "all_gold_documents@1": {
+            "value": 0.0,
+            "n": 5
+          },
+          "all_gold_documents@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_documents@3": {
+            "value": 0.4,
+            "n": 5
+          },
+          "all_gold_documents@5": {
+            "value": 0.6,
+            "n": 5
+          },
+          "all_gold_passages@1": {
+            "value": 0.0,
+            "n": 5
+          },
+          "all_gold_passages@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_passages@3": {
+            "value": 0.2,
+            "n": 5
+          },
+          "all_gold_passages@5": {
+            "value": 0.2,
+            "n": 5
+          },
+          "em": {
+            "value": 0.0,
+            "n": 5
+          },
+          "mrr@5": {
+            "value": 0.75,
+            "n": 5
+          },
+          "recall@1": {
+            "value": 0.6,
+            "n": 5
+          },
+          "recall@10": {
+            "value": null,
+            "n": 0
+          },
+          "recall@3": {
+            "value": 0.8,
+            "n": 5
+          },
+          "recall@5": {
+            "value": 1.0,
+            "n": 5
+          },
+          "token_f1": {
+            "value": 0.3259018759018759,
+            "n": 5
+          }
+        },
+        "score": {
+          "n_questions": 5,
+          "all_gold_documents@1": {
+            "value": 0.0,
+            "n": 5
+          },
+          "all_gold_documents@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_documents@3": {
+            "value": 0.2,
+            "n": 5
+          },
+          "all_gold_documents@5": {
+            "value": 0.4,
+            "n": 5
+          },
+          "all_gold_passages@1": {
+            "value": 0.0,
+            "n": 5
+          },
+          "all_gold_passages@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_passages@3": {
+            "value": 0.0,
+            "n": 5
+          },
+          "all_gold_passages@5": {
+            "value": 0.0,
+            "n": 5
+          },
+          "em": {
+            "value": 0.0,
+            "n": 5
+          },
+          "mrr@5": {
+            "value": 0.08,
+            "n": 5
+          },
+          "recall@1": {
+            "value": 0.0,
+            "n": 5
+          },
+          "recall@10": {
+            "value": null,
+            "n": 0
+          },
+          "recall@3": {
+            "value": 0.0,
+            "n": 5
+          },
+          "recall@5": {
+            "value": 0.4,
+            "n": 5
+          },
+          "token_f1": {
+            "value": 0.18769230769230769,
+            "n": 5
+          }
+        },
+        "statistic": {
+          "n_questions": 5,
+          "all_gold_documents@1": {
+            "value": 0.8,
+            "n": 5
+          },
+          "all_gold_documents@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_documents@3": {
+            "value": 1.0,
+            "n": 5
+          },
+          "all_gold_documents@5": {
+            "value": 1.0,
+            "n": 5
+          },
+          "all_gold_passages@1": {
+            "value": 0.6,
+            "n": 5
+          },
+          "all_gold_passages@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_passages@3": {
+            "value": 0.8,
+            "n": 5
+          },
+          "all_gold_passages@5": {
+            "value": 0.8,
+            "n": 5
+          },
+          "em": {
+            "value": 0.0,
+            "n": 5
+          },
+          "mrr@5": {
+            "value": 0.8,
+            "n": 5
+          },
+          "recall@1": {
+            "value": 0.8,
+            "n": 5
+          },
+          "recall@10": {
+            "value": null,
+            "n": 0
+          },
+          "recall@3": {
+            "value": 0.8,
+            "n": 5
+          },
+          "recall@5": {
+            "value": 0.8,
+            "n": 5
+          },
+          "token_f1": {
+            "value": 0.20881481481481484,
+            "n": 5
+          }
+        },
+        "venue": {
+          "n_questions": 5,
+          "all_gold_documents@1": {
+            "value": 0.4,
+            "n": 5
+          },
+          "all_gold_documents@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_documents@3": {
+            "value": 0.6,
+            "n": 5
+          },
+          "all_gold_documents@5": {
+            "value": 1.0,
+            "n": 5
+          },
+          "all_gold_passages@1": {
+            "value": 0.2,
+            "n": 5
+          },
+          "all_gold_passages@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_passages@3": {
+            "value": 0.2,
+            "n": 5
+          },
+          "all_gold_passages@5": {
+            "value": 0.2,
+            "n": 5
+          },
+          "em": {
+            "value": 0.0,
+            "n": 5
+          },
+          "mrr@5": {
+            "value": 0.5166666666666666,
+            "n": 5
+          },
+          "recall@1": {
+            "value": 0.4,
+            "n": 5
+          },
+          "recall@10": {
+            "value": null,
+            "n": 0
+          },
+          "recall@3": {
+            "value": 0.6,
+            "n": 5
+          },
+          "recall@5": {
+            "value": 0.8,
+            "n": 5
+          },
+          "token_f1": {
+            "value": 0.31801301095418744,
+            "n": 5
+          }
+        }
+      },
+      "counts": {
+        "success": 30,
+        "error": 0,
+        "missing": 0,
+        "abstained": 8
+      },
+      "per_question": [
+        {
+          "question_id": "v1_001",
+          "question_type": "champion",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.16666666666666666
+        },
+        {
+          "question_id": "v1_002",
+          "question_type": "champion",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.5,
+          "em": 0.0,
+          "token_f1": 0.16666666666666666
+        },
+        {
+          "question_id": "v1_003",
+          "question_type": "champion",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.2,
+          "em": 0.0,
+          "token_f1": 0.10526315789473684
+        },
+        {
+          "question_id": "v1_004",
+          "question_type": "champion",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.13333333333333333
+        },
+        {
+          "question_id": "v1_005",
+          "question_type": "champion",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.2857142857142857
+        },
+        {
+          "question_id": "v1_006",
+          "question_type": "host",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 0.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 0.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.25,
+          "em": 0.0,
+          "token_f1": 0.25
+        },
+        {
+          "question_id": "v1_007",
+          "question_type": "host",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.2857142857142857
+        },
+        {
+          "question_id": "v1_008",
+          "question_type": "host",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.36363636363636365
+        },
+        {
+          "question_id": "v1_009",
+          "question_type": "host",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 0.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.5,
+          "em": 0.0,
+          "token_f1": 0.4444444444444444
+        },
+        {
+          "question_id": "v1_010",
+          "question_type": "host",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 0.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 0.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.2857142857142857
+        },
+        {
+          "question_id": "v1_011",
+          "question_type": "venue",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 0.0,
+          "recall@5": 0.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.0,
+          "em": 0.0,
+          "token_f1": 0.14814814814814814
+        },
+        {
+          "question_id": "v1_012",
+          "question_type": "venue",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 0.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.25,
+          "em": 0.0,
+          "token_f1": 0.3076923076923077
+        },
+        {
+          "question_id": "v1_013",
+          "question_type": "venue",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.3333333333333333,
+          "em": 0.0,
+          "token_f1": 0.36363636363636365
+        },
+        {
+          "question_id": "v1_014",
+          "question_type": "venue",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 1.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.47058823529411764
+        },
+        {
+          "question_id": "v1_015",
+          "question_type": "venue",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.3
+        },
+        {
+          "question_id": "v1_016",
+          "question_type": "score",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 0.0,
+          "recall@5": 0.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 0.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.0,
+          "em": 0.0,
+          "token_f1": 0.0
+        },
+        {
+          "question_id": "v1_017",
+          "question_type": "score",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 0.0,
+          "recall@5": 0.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 0.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.0,
+          "em": 0.0,
+          "token_f1": 0.0
+        },
+        {
+          "question_id": "v1_018",
+          "question_type": "score",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 0.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.2,
+          "em": 0.0,
+          "token_f1": 0.4
+        },
+        {
+          "question_id": "v1_019",
+          "question_type": "score",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 0.0,
+          "recall@5": 0.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 0.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.0,
+          "em": 0.0,
+          "token_f1": 0.0
+        },
+        {
+          "question_id": "v1_020",
+          "question_type": "score",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.2,
+          "em": 0.0,
+          "token_f1": 0.5384615384615384
+        },
+        {
+          "question_id": "v1_021",
+          "question_type": "award",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 0.0,
+          "recall@5": 0.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 0.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.0,
+          "em": 0.0,
+          "token_f1": 0.0
+        },
+        {
+          "question_id": "v1_022",
+          "question_type": "award",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 0.0,
+          "recall@5": 0.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 0.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.0,
+          "em": 0.0,
+          "token_f1": 0.0
+        },
+        {
+          "question_id": "v1_023",
+          "question_type": "award",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 0.0,
+          "recall@5": 0.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 0.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.0,
+          "em": 0.0,
+          "token_f1": 0.0
+        },
+        {
+          "question_id": "v1_024",
+          "question_type": "award",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.3333333333333333
+        },
+        {
+          "question_id": "v1_025",
+          "question_type": "award",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 0.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.0,
+          "em": 0.0,
+          "token_f1": 0.0
+        },
+        {
+          "question_id": "v1_026",
+          "question_type": "statistic",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.07407407407407407
+        },
+        {
+          "question_id": "v1_027",
+          "question_type": "statistic",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 1.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.25
+        },
+        {
+          "question_id": "v1_028",
+          "question_type": "statistic",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 0.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.0,
+          "em": 0.0,
+          "token_f1": 0.0
+        },
+        {
+          "question_id": "v1_029",
+          "question_type": "statistic",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 1.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.32
+        },
+        {
+          "question_id": "v1_030",
+          "question_type": "statistic",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 1.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.4
+        }
+      ],
+      "citations": {
+        "review_status": "reviewed",
+        "provisional": false,
+        "n_eligible_answers": 22,
+        "n_claims": 32,
+        "n_pairs": 32,
+        "precision_strict": 1.0,
+        "recall_strict": 0.96875,
+        "precision_lenient": 1.0,
+        "recall_lenient": 0.96875
+      },
+      "inputs": {
+        "manifest": {
+          "run_id": "20261030-194900_v1_bm25_k5",
+          "corpus_version": "v1",
+          "corpus_sha256": "809ca7299ef02ca5ec30abcf3cf958d7648408d8aa1ec73fd017e6bd25e0d217",
+          "benchmark_version": "v1",
+          "benchmark_file_sha256": "42ab5cec303f709ec0a5ef39642455861d43244dfacbf18e3fd8bed0648d3244",
+          "retriever": "bm25",
+          "top_k": 5,
+          "pipeline": "v1",
+          "model_name": "deepseek-v4-flash",
+          "temperature": 0.0,
+          "seed": null,
+          "prompt_version": "rag-v1-001",
+          "git_commit": "239a8acd28ae1cfcf6c8300d313a8277884e9a96",
+          "created_at": "2026-10-30T19:49:00.780024+07:00"
+        },
+        "predictions_sha256": "921c82d1072b4aba64fad4a5148ad643c91b86e0716a2a021a4e9dde4e0c8174",
+        "annotations_sha256": "acd388201bd1e129f63f0071b0dbff2a317a3dcae215a8f662f27e304160fb3f"
+      },
+      "retriever": "bm25"
+    },
+    {
+      "overall": {
+        "n_questions": 30,
+        "all_gold_documents@1": {
+          "value": 0.5666666666666667,
+          "n": 30
+        },
+        "all_gold_documents@10": {
+          "value": null,
+          "n": 0
+        },
+        "all_gold_documents@3": {
+          "value": 0.8666666666666667,
+          "n": 30
+        },
+        "all_gold_documents@5": {
+          "value": 0.9333333333333333,
+          "n": 30
+        },
+        "all_gold_passages@1": {
+          "value": 0.26666666666666666,
+          "n": 30
+        },
+        "all_gold_passages@10": {
+          "value": null,
+          "n": 0
+        },
+        "all_gold_passages@3": {
+          "value": 0.4666666666666667,
+          "n": 30
+        },
+        "all_gold_passages@5": {
+          "value": 0.5666666666666667,
+          "n": 30
+        },
+        "em": {
+          "value": 0.0,
+          "n": 30
+        },
+        "mrr@5": {
+          "value": 0.601111111111111,
+          "n": 30
+        },
+        "recall@1": {
+          "value": 0.5,
+          "n": 30
+        },
+        "recall@10": {
+          "value": null,
+          "n": 0
+        },
+        "recall@3": {
+          "value": 0.6666666666666666,
+          "n": 30
+        },
+        "recall@5": {
+          "value": 0.7666666666666667,
+          "n": 30
+        },
+        "token_f1": {
+          "value": 0.21837226442649885,
+          "n": 30
+        }
+      },
+      "per_category": {
+        "award": {
+          "n_questions": 5,
+          "all_gold_documents@1": {
+            "value": 0.4,
+            "n": 5
+          },
+          "all_gold_documents@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_documents@3": {
+            "value": 0.8,
+            "n": 5
+          },
+          "all_gold_documents@5": {
+            "value": 1.0,
+            "n": 5
+          },
+          "all_gold_passages@1": {
+            "value": 0.2,
+            "n": 5
+          },
+          "all_gold_passages@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_passages@3": {
+            "value": 0.6,
+            "n": 5
+          },
+          "all_gold_passages@5": {
+            "value": 1.0,
+            "n": 5
+          },
+          "em": {
+            "value": 0.0,
+            "n": 5
+          },
+          "mrr@5": {
+            "value": 0.49000000000000005,
+            "n": 5
+          },
+          "recall@1": {
+            "value": 0.2,
+            "n": 5
+          },
+          "recall@10": {
+            "value": null,
+            "n": 0
+          },
+          "recall@3": {
+            "value": 0.6,
+            "n": 5
+          },
+          "recall@5": {
+            "value": 1.0,
+            "n": 5
+          },
+          "token_f1": {
+            "value": 0.2879120879120879,
+            "n": 5
+          }
+        },
+        "champion": {
+          "n_questions": 5,
+          "all_gold_documents@1": {
+            "value": 0.6,
+            "n": 5
+          },
+          "all_gold_documents@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_documents@3": {
+            "value": 1.0,
+            "n": 5
+          },
+          "all_gold_documents@5": {
+            "value": 1.0,
+            "n": 5
+          },
+          "all_gold_passages@1": {
+            "value": 0.0,
+            "n": 5
+          },
+          "all_gold_passages@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_passages@3": {
+            "value": 0.0,
+            "n": 5
+          },
+          "all_gold_passages@5": {
+            "value": 0.0,
+            "n": 5
+          },
+          "em": {
+            "value": 0.0,
+            "n": 5
+          },
+          "mrr@5": {
+            "value": 0.65,
+            "n": 5
+          },
+          "recall@1": {
+            "value": 0.6,
+            "n": 5
+          },
+          "recall@10": {
+            "value": null,
+            "n": 0
+          },
+          "recall@3": {
+            "value": 0.6,
+            "n": 5
+          },
+          "recall@5": {
+            "value": 0.8,
+            "n": 5
+          },
+          "token_f1": {
+            "value": 0.14603174603174604,
+            "n": 5
+          }
+        },
+        "host": {
+          "n_questions": 5,
+          "all_gold_documents@1": {
+            "value": 0.8,
+            "n": 5
+          },
+          "all_gold_documents@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_documents@3": {
+            "value": 1.0,
+            "n": 5
+          },
+          "all_gold_documents@5": {
+            "value": 1.0,
+            "n": 5
+          },
+          "all_gold_passages@1": {
+            "value": 0.8,
+            "n": 5
+          },
+          "all_gold_passages@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_passages@3": {
+            "value": 1.0,
+            "n": 5
+          },
+          "all_gold_passages@5": {
+            "value": 1.0,
+            "n": 5
+          },
+          "em": {
+            "value": 0.0,
+            "n": 5
+          },
+          "mrr@5": {
+            "value": 1.0,
+            "n": 5
+          },
+          "recall@1": {
+            "value": 1.0,
+            "n": 5
+          },
+          "recall@10": {
+            "value": null,
+            "n": 0
+          },
+          "recall@3": {
+            "value": 1.0,
+            "n": 5
+          },
+          "recall@5": {
+            "value": 1.0,
+            "n": 5
+          },
+          "token_f1": {
+            "value": 0.31559290382819793,
+            "n": 5
+          }
+        },
+        "score": {
+          "n_questions": 5,
+          "all_gold_documents@1": {
+            "value": 0.2,
+            "n": 5
+          },
+          "all_gold_documents@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_documents@3": {
+            "value": 0.6,
+            "n": 5
+          },
+          "all_gold_documents@5": {
+            "value": 0.6,
+            "n": 5
+          },
+          "all_gold_passages@1": {
+            "value": 0.2,
+            "n": 5
+          },
+          "all_gold_passages@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_passages@3": {
+            "value": 0.4,
+            "n": 5
+          },
+          "all_gold_passages@5": {
+            "value": 0.4,
+            "n": 5
+          },
+          "em": {
+            "value": 0.0,
+            "n": 5
+          },
+          "mrr@5": {
+            "value": 0.3,
+            "n": 5
+          },
+          "recall@1": {
+            "value": 0.2,
+            "n": 5
+          },
+          "recall@10": {
+            "value": null,
+            "n": 0
+          },
+          "recall@3": {
+            "value": 0.4,
+            "n": 5
+          },
+          "recall@5": {
+            "value": 0.4,
+            "n": 5
+          },
+          "token_f1": {
+            "value": 0.124,
+            "n": 5
+          }
+        },
+        "statistic": {
+          "n_questions": 5,
+          "all_gold_documents@1": {
+            "value": 0.4,
+            "n": 5
+          },
+          "all_gold_documents@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_documents@3": {
+            "value": 0.8,
+            "n": 5
+          },
+          "all_gold_documents@5": {
+            "value": 1.0,
+            "n": 5
+          },
+          "all_gold_passages@1": {
+            "value": 0.2,
+            "n": 5
+          },
+          "all_gold_passages@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_passages@3": {
+            "value": 0.6,
+            "n": 5
+          },
+          "all_gold_passages@5": {
+            "value": 0.6,
+            "n": 5
+          },
+          "em": {
+            "value": 0.0,
+            "n": 5
+          },
+          "mrr@5": {
+            "value": 0.6,
+            "n": 5
+          },
+          "recall@1": {
+            "value": 0.6,
+            "n": 5
+          },
+          "recall@10": {
+            "value": null,
+            "n": 0
+          },
+          "recall@3": {
+            "value": 0.6,
+            "n": 5
+          },
+          "recall@5": {
+            "value": 0.6,
+            "n": 5
+          },
+          "token_f1": {
+            "value": 0.13753905668799288,
+            "n": 5
+          }
+        },
+        "venue": {
+          "n_questions": 5,
+          "all_gold_documents@1": {
+            "value": 1.0,
+            "n": 5
+          },
+          "all_gold_documents@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_documents@3": {
+            "value": 1.0,
+            "n": 5
+          },
+          "all_gold_documents@5": {
+            "value": 1.0,
+            "n": 5
+          },
+          "all_gold_passages@1": {
+            "value": 0.2,
+            "n": 5
+          },
+          "all_gold_passages@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_passages@3": {
+            "value": 0.2,
+            "n": 5
+          },
+          "all_gold_passages@5": {
+            "value": 0.4,
+            "n": 5
+          },
+          "em": {
+            "value": 0.0,
+            "n": 5
+          },
+          "mrr@5": {
+            "value": 0.5666666666666667,
+            "n": 5
+          },
+          "recall@1": {
+            "value": 0.4,
+            "n": 5
+          },
+          "recall@10": {
+            "value": null,
+            "n": 0
+          },
+          "recall@3": {
+            "value": 0.8,
+            "n": 5
+          },
+          "recall@5": {
+            "value": 0.8,
+            "n": 5
+          },
+          "token_f1": {
+            "value": 0.2991577920989686,
+            "n": 5
+          }
+        }
+      },
+      "counts": {
+        "success": 30,
+        "error": 0,
+        "missing": 0,
+        "abstained": 6
+      },
+      "per_question": [
+        {
+          "question_id": "v1_001",
+          "question_type": "champion",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.16666666666666666
+        },
+        {
+          "question_id": "v1_002",
+          "question_type": "champion",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.16666666666666666
+        },
+        {
+          "question_id": "v1_003",
+          "question_type": "champion",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 0.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.0,
+          "em": 0.0,
+          "token_f1": 0.0
+        },
+        {
+          "question_id": "v1_004",
+          "question_type": "champion",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.25,
+          "em": 0.0,
+          "token_f1": 0.2857142857142857
+        },
+        {
+          "question_id": "v1_005",
+          "question_type": "champion",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.1111111111111111
+        },
+        {
+          "question_id": "v1_006",
+          "question_type": "host",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 1.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.2857142857142857
+        },
+        {
+          "question_id": "v1_007",
+          "question_type": "host",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 1.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.2857142857142857
+        },
+        {
+          "question_id": "v1_008",
+          "question_type": "host",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 1.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.4444444444444444
+        },
+        {
+          "question_id": "v1_009",
+          "question_type": "host",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.4444444444444444
+        },
+        {
+          "question_id": "v1_010",
+          "question_type": "host",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 1.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.11764705882352941
+        },
+        {
+          "question_id": "v1_011",
+          "question_type": "venue",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 0.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.0,
+          "em": 0.0,
+          "token_f1": 0.12121212121212122
+        },
+        {
+          "question_id": "v1_012",
+          "question_type": "venue",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.3333333333333333,
+          "em": 0.0,
+          "token_f1": 0.3076923076923077
+        },
+        {
+          "question_id": "v1_013",
+          "question_type": "venue",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.5,
+          "em": 0.0,
+          "token_f1": 0.2962962962962963
+        },
+        {
+          "question_id": "v1_014",
+          "question_type": "venue",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 1.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.47058823529411764
+        },
+        {
+          "question_id": "v1_015",
+          "question_type": "venue",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.3
+        },
+        {
+          "question_id": "v1_016",
+          "question_type": "score",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 1.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.32
+        },
+        {
+          "question_id": "v1_017",
+          "question_type": "score",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 0.0,
+          "recall@5": 0.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 0.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.0,
+          "em": 0.0,
+          "token_f1": 0.0
+        },
+        {
+          "question_id": "v1_018",
+          "question_type": "score",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 0.0,
+          "recall@5": 0.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 0.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.0,
+          "em": 0.0,
+          "token_f1": 0.0
+        },
+        {
+          "question_id": "v1_019",
+          "question_type": "score",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.5,
+          "em": 0.0,
+          "token_f1": 0.3
+        },
+        {
+          "question_id": "v1_020",
+          "question_type": "score",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 0.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.0,
+          "em": 0.0,
+          "token_f1": 0.0
+        },
+        {
+          "question_id": "v1_021",
+          "question_type": "award",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 1.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.15384615384615385
+        },
+        {
+          "question_id": "v1_022",
+          "question_type": "award",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 0.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.2,
+          "em": 0.0,
+          "token_f1": 0.2857142857142857
+        },
+        {
+          "question_id": "v1_023",
+          "question_type": "award",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.5,
+          "em": 0.0,
+          "token_f1": 0.3333333333333333
+        },
+        {
+          "question_id": "v1_024",
+          "question_type": "award",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.5,
+          "em": 0.0,
+          "token_f1": 0.3333333333333333
+        },
+        {
+          "question_id": "v1_025",
+          "question_type": "award",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.25,
+          "em": 0.0,
+          "token_f1": 0.3333333333333333
+        },
+        {
+          "question_id": "v1_026",
+          "question_type": "statistic",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.15384615384615385
+        },
+        {
+          "question_id": "v1_027",
+          "question_type": "statistic",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 0.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.0,
+          "em": 0.0,
+          "token_f1": 0.0
+        },
+        {
+          "question_id": "v1_028",
+          "question_type": "statistic",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 1.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.36363636363636365
+        },
+        {
+          "question_id": "v1_029",
+          "question_type": "statistic",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.1702127659574468
+        },
+        {
+          "question_id": "v1_030",
+          "question_type": "statistic",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 0.0,
+          "recall@5": 0.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.0,
+          "em": 0.0,
+          "token_f1": 0.0
+        }
+      ],
+      "citations": {
+        "review_status": "reviewed",
+        "provisional": false,
+        "n_eligible_answers": 24,
+        "n_claims": 34,
+        "n_pairs": 36,
+        "precision_strict": 0.9722222222222222,
+        "recall_strict": 1.0,
+        "precision_lenient": 1.0,
+        "recall_lenient": 1.0
+      },
+      "inputs": {
+        "manifest": {
+          "run_id": "20261030-194956_v1_dense_k5",
+          "corpus_version": "v1",
+          "corpus_sha256": "809ca7299ef02ca5ec30abcf3cf958d7648408d8aa1ec73fd017e6bd25e0d217",
+          "benchmark_version": "v1",
+          "benchmark_file_sha256": "42ab5cec303f709ec0a5ef39642455861d43244dfacbf18e3fd8bed0648d3244",
+          "retriever": "dense",
+          "top_k": 5,
+          "pipeline": "v1",
+          "model_name": "deepseek-v4-flash",
+          "temperature": 0.0,
+          "seed": null,
+          "prompt_version": "rag-v1-001",
+          "git_commit": "239a8acd28ae1cfcf6c8300d313a8277884e9a96",
+          "created_at": "2026-10-30T19:49:56.466118+07:00"
+        },
+        "predictions_sha256": "1792bd0c74e903ef785ced9bb1e61fa645fecf13fc58bdf9f56fe0f0702ff6a7",
+        "annotations_sha256": "7e07fde9d89854787625b2d73b8271cd00ce693a2833bf8d8e6b8ef249485cf1"
+      },
+      "retriever": "dense"
+    },
+    {
+      "overall": {
+        "n_questions": 30,
+        "all_gold_documents@1": {
+          "value": 0.5333333333333333,
+          "n": 30
+        },
+        "all_gold_documents@10": {
+          "value": null,
+          "n": 0
+        },
+        "all_gold_documents@3": {
+          "value": 0.8666666666666667,
+          "n": 30
+        },
+        "all_gold_documents@5": {
+          "value": 0.9,
+          "n": 30
+        },
+        "all_gold_passages@1": {
+          "value": 0.23333333333333334,
+          "n": 30
+        },
+        "all_gold_passages@10": {
+          "value": null,
+          "n": 0
+        },
+        "all_gold_passages@3": {
+          "value": 0.4666666666666667,
+          "n": 30
+        },
+        "all_gold_passages@5": {
+          "value": 0.5,
+          "n": 30
+        },
+        "em": {
+          "value": 0.0,
+          "n": 30
+        },
+        "mrr@5": {
+          "value": 0.6888888888888889,
+          "n": 30
+        },
+        "recall@1": {
+          "value": 0.6333333333333333,
+          "n": 30
+        },
+        "recall@10": {
+          "value": null,
+          "n": 0
+        },
+        "recall@3": {
+          "value": 0.7666666666666667,
+          "n": 30
+        },
+        "recall@5": {
+          "value": 0.7666666666666667,
+          "n": 30
+        },
+        "token_f1": {
+          "value": 0.2193319216574926,
+          "n": 30
+        }
+      },
+      "per_category": {
+        "award": {
+          "n_questions": 5,
+          "all_gold_documents@1": {
+            "value": 0.2,
+            "n": 5
+          },
+          "all_gold_documents@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_documents@3": {
+            "value": 0.6,
+            "n": 5
+          },
+          "all_gold_documents@5": {
+            "value": 0.6,
+            "n": 5
+          },
+          "all_gold_passages@1": {
+            "value": 0.2,
+            "n": 5
+          },
+          "all_gold_passages@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_passages@3": {
+            "value": 0.4,
+            "n": 5
+          },
+          "all_gold_passages@5": {
+            "value": 0.4,
+            "n": 5
+          },
+          "em": {
+            "value": 0.0,
+            "n": 5
+          },
+          "mrr@5": {
+            "value": 0.26666666666666666,
+            "n": 5
+          },
+          "recall@1": {
+            "value": 0.2,
+            "n": 5
+          },
+          "recall@10": {
+            "value": null,
+            "n": 0
+          },
+          "recall@3": {
+            "value": 0.4,
+            "n": 5
+          },
+          "recall@5": {
+            "value": 0.4,
+            "n": 5
+          },
+          "token_f1": {
+            "value": 0.09019607843137253,
+            "n": 5
+          }
+        },
+        "champion": {
+          "n_questions": 5,
+          "all_gold_documents@1": {
+            "value": 0.6,
+            "n": 5
+          },
+          "all_gold_documents@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_documents@3": {
+            "value": 1.0,
+            "n": 5
+          },
+          "all_gold_documents@5": {
+            "value": 1.0,
+            "n": 5
+          },
+          "all_gold_passages@1": {
+            "value": 0.0,
+            "n": 5
+          },
+          "all_gold_passages@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_passages@3": {
+            "value": 0.0,
+            "n": 5
+          },
+          "all_gold_passages@5": {
+            "value": 0.0,
+            "n": 5
+          },
+          "em": {
+            "value": 0.0,
+            "n": 5
+          },
+          "mrr@5": {
+            "value": 0.8666666666666668,
+            "n": 5
+          },
+          "recall@1": {
+            "value": 0.8,
+            "n": 5
+          },
+          "recall@10": {
+            "value": null,
+            "n": 0
+          },
+          "recall@3": {
+            "value": 1.0,
+            "n": 5
+          },
+          "recall@5": {
+            "value": 1.0,
+            "n": 5
+          },
+          "token_f1": {
+            "value": 0.13177726926010677,
+            "n": 5
+          }
+        },
+        "host": {
+          "n_questions": 5,
+          "all_gold_documents@1": {
+            "value": 0.4,
+            "n": 5
+          },
+          "all_gold_documents@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_documents@3": {
+            "value": 1.0,
+            "n": 5
+          },
+          "all_gold_documents@5": {
+            "value": 1.0,
+            "n": 5
+          },
+          "all_gold_passages@1": {
+            "value": 0.2,
+            "n": 5
+          },
+          "all_gold_passages@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_passages@3": {
+            "value": 0.8,
+            "n": 5
+          },
+          "all_gold_passages@5": {
+            "value": 1.0,
+            "n": 5
+          },
+          "em": {
+            "value": 0.0,
+            "n": 5
+          },
+          "mrr@5": {
+            "value": 0.9,
+            "n": 5
+          },
+          "recall@1": {
+            "value": 0.8,
+            "n": 5
+          },
+          "recall@10": {
+            "value": null,
+            "n": 0
+          },
+          "recall@3": {
+            "value": 1.0,
+            "n": 5
+          },
+          "recall@5": {
+            "value": 1.0,
+            "n": 5
+          },
+          "token_f1": {
+            "value": 0.2994312876665818,
+            "n": 5
+          }
+        },
+        "score": {
+          "n_questions": 5,
+          "all_gold_documents@1": {
+            "value": 0.6,
+            "n": 5
+          },
+          "all_gold_documents@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_documents@3": {
+            "value": 0.8,
+            "n": 5
+          },
+          "all_gold_documents@5": {
+            "value": 0.8,
+            "n": 5
+          },
+          "all_gold_passages@1": {
+            "value": 0.4,
+            "n": 5
+          },
+          "all_gold_passages@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_passages@3": {
+            "value": 0.4,
+            "n": 5
+          },
+          "all_gold_passages@5": {
+            "value": 0.4,
+            "n": 5
+          },
+          "em": {
+            "value": 0.0,
+            "n": 5
+          },
+          "mrr@5": {
+            "value": 0.6,
+            "n": 5
+          },
+          "recall@1": {
+            "value": 0.6,
+            "n": 5
+          },
+          "recall@10": {
+            "value": null,
+            "n": 0
+          },
+          "recall@3": {
+            "value": 0.6,
+            "n": 5
+          },
+          "recall@5": {
+            "value": 0.6,
+            "n": 5
+          },
+          "token_f1": {
+            "value": 0.298974358974359,
+            "n": 5
+          }
+        },
+        "statistic": {
+          "n_questions": 5,
+          "all_gold_documents@1": {
+            "value": 0.4,
+            "n": 5
+          },
+          "all_gold_documents@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_documents@3": {
+            "value": 0.8,
+            "n": 5
+          },
+          "all_gold_documents@5": {
+            "value": 1.0,
+            "n": 5
+          },
+          "all_gold_passages@1": {
+            "value": 0.4,
+            "n": 5
+          },
+          "all_gold_passages@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_passages@3": {
+            "value": 0.8,
+            "n": 5
+          },
+          "all_gold_passages@5": {
+            "value": 0.8,
+            "n": 5
+          },
+          "em": {
+            "value": 0.0,
+            "n": 5
+          },
+          "mrr@5": {
+            "value": 0.7,
+            "n": 5
+          },
+          "recall@1": {
+            "value": 0.6,
+            "n": 5
+          },
+          "recall@10": {
+            "value": null,
+            "n": 0
+          },
+          "recall@3": {
+            "value": 0.8,
+            "n": 5
+          },
+          "recall@5": {
+            "value": 0.8,
+            "n": 5
+          },
+          "token_f1": {
+            "value": 0.1688888888888889,
+            "n": 5
+          }
+        },
+        "venue": {
+          "n_questions": 5,
+          "all_gold_documents@1": {
+            "value": 1.0,
+            "n": 5
+          },
+          "all_gold_documents@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_documents@3": {
+            "value": 1.0,
+            "n": 5
+          },
+          "all_gold_documents@5": {
+            "value": 1.0,
+            "n": 5
+          },
+          "all_gold_passages@1": {
+            "value": 0.2,
+            "n": 5
+          },
+          "all_gold_passages@10": {
+            "value": null,
+            "n": 0
+          },
+          "all_gold_passages@3": {
+            "value": 0.4,
+            "n": 5
+          },
+          "all_gold_passages@5": {
+            "value": 0.4,
+            "n": 5
+          },
+          "em": {
+            "value": 0.0,
+            "n": 5
+          },
+          "mrr@5": {
+            "value": 0.8,
+            "n": 5
+          },
+          "recall@1": {
+            "value": 0.8,
+            "n": 5
+          },
+          "recall@10": {
+            "value": null,
+            "n": 0
+          },
+          "recall@3": {
+            "value": 0.8,
+            "n": 5
+          },
+          "recall@5": {
+            "value": 0.8,
+            "n": 5
+          },
+          "token_f1": {
+            "value": 0.32672364672364673,
+            "n": 5
+          }
+        }
+      },
+      "counts": {
+        "success": 30,
+        "error": 0,
+        "missing": 0,
+        "abstained": 6
+      },
+      "per_question": [
+        {
+          "question_id": "v1_001",
+          "question_type": "champion",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.16666666666666666
+        },
+        {
+          "question_id": "v1_002",
+          "question_type": "champion",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.16666666666666666
+        },
+        {
+          "question_id": "v1_003",
+          "question_type": "champion",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.3333333333333333,
+          "em": 0.0,
+          "token_f1": 0.10526315789473684
+        },
+        {
+          "question_id": "v1_004",
+          "question_type": "champion",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.13333333333333333
+        },
+        {
+          "question_id": "v1_005",
+          "question_type": "champion",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.08695652173913043
+        },
+        {
+          "question_id": "v1_006",
+          "question_type": "host",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.5,
+          "em": 0.0,
+          "token_f1": 0.2857142857142857
+        },
+        {
+          "question_id": "v1_007",
+          "question_type": "host",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.2857142857142857
+        },
+        {
+          "question_id": "v1_008",
+          "question_type": "host",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 1.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.36363636363636365
+        },
+        {
+          "question_id": "v1_009",
+          "question_type": "host",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.4444444444444444
+        },
+        {
+          "question_id": "v1_010",
+          "question_type": "host",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.11764705882352941
+        },
+        {
+          "question_id": "v1_011",
+          "question_type": "venue",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 0.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.0,
+          "em": 0.0,
+          "token_f1": 0.14814814814814814
+        },
+        {
+          "question_id": "v1_012",
+          "question_type": "venue",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.3076923076923077
+        },
+        {
+          "question_id": "v1_013",
+          "question_type": "venue",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.4
+        },
+        {
+          "question_id": "v1_014",
+          "question_type": "venue",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 1.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.4444444444444444
+        },
+        {
+          "question_id": "v1_015",
+          "question_type": "venue",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.3333333333333333
+        },
+        {
+          "question_id": "v1_016",
+          "question_type": "score",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 1.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.5333333333333333
+        },
+        {
+          "question_id": "v1_017",
+          "question_type": "score",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 0.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.0,
+          "em": 0.0,
+          "token_f1": 0.0
+        },
+        {
+          "question_id": "v1_018",
+          "question_type": "score",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 0.0,
+          "recall@5": 0.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 0.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.0,
+          "em": 0.0,
+          "token_f1": 0.0
+        },
+        {
+          "question_id": "v1_019",
+          "question_type": "score",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 1.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.46153846153846156
+        },
+        {
+          "question_id": "v1_020",
+          "question_type": "score",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.5
+        },
+        {
+          "question_id": "v1_021",
+          "question_type": "award",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.3333333333333333,
+          "em": 0.0,
+          "token_f1": 0.11764705882352941
+        },
+        {
+          "question_id": "v1_022",
+          "question_type": "award",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 0.0,
+          "recall@5": 0.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 0.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.0,
+          "em": 0.0,
+          "token_f1": 0.0
+        },
+        {
+          "question_id": "v1_023",
+          "question_type": "award",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 0.0,
+          "recall@5": 0.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 0.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.0,
+          "em": 0.0,
+          "token_f1": 0.0
+        },
+        {
+          "question_id": "v1_024",
+          "question_type": "award",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 1.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.3333333333333333
+        },
+        {
+          "question_id": "v1_025",
+          "question_type": "award",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 0.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.0,
+          "em": 0.0,
+          "token_f1": 0.0
+        },
+        {
+          "question_id": "v1_026",
+          "question_type": "statistic",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.2
+        },
+        {
+          "question_id": "v1_027",
+          "question_type": "statistic",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 0.0,
+          "all_gold_passages@3": 0.0,
+          "all_gold_documents@3": 0.0,
+          "recall@5": 0.0,
+          "all_gold_passages@5": 0.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.0,
+          "em": 0.0,
+          "token_f1": 0.0
+        },
+        {
+          "question_id": "v1_028",
+          "question_type": "statistic",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 1.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.3333333333333333
+        },
+        {
+          "question_id": "v1_029",
+          "question_type": "statistic",
+          "status": "success",
+          "recall@1": 1.0,
+          "all_gold_passages@1": 1.0,
+          "all_gold_documents@1": 1.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 1.0,
+          "em": 0.0,
+          "token_f1": 0.17777777777777778
+        },
+        {
+          "question_id": "v1_030",
+          "question_type": "statistic",
+          "status": "success",
+          "recall@1": 0.0,
+          "all_gold_passages@1": 0.0,
+          "all_gold_documents@1": 0.0,
+          "recall@3": 1.0,
+          "all_gold_passages@3": 1.0,
+          "all_gold_documents@3": 1.0,
+          "recall@5": 1.0,
+          "all_gold_passages@5": 1.0,
+          "all_gold_documents@5": 1.0,
+          "recall@10": null,
+          "all_gold_passages@10": null,
+          "all_gold_documents@10": null,
+          "mrr@5": 0.5,
+          "em": 0.0,
+          "token_f1": 0.13333333333333333
+        }
+      ],
+      "citations": {
+        "review_status": "reviewed",
+        "provisional": false,
+        "n_eligible_answers": 24,
+        "n_claims": 38,
+        "n_pairs": 40,
+        "precision_strict": 1.0,
+        "recall_strict": 1.0,
+        "precision_lenient": 1.0,
+        "recall_lenient": 1.0
+      },
+      "inputs": {
+        "manifest": {
+          "run_id": "20261107-155839_v1_hybrid_k5",
+          "corpus_version": "v1",
+          "corpus_sha256": "809ca7299ef02ca5ec30abcf3cf958d7648408d8aa1ec73fd017e6bd25e0d217",
+          "benchmark_version": "v1",
+          "benchmark_file_sha256": "42ab5cec303f709ec0a5ef39642455861d43244dfacbf18e3fd8bed0648d3244",
+          "retriever": "hybrid",
+          "top_k": 5,
+          "pipeline": "v1",
+          "model_name": "deepseek-v4-flash",
+          "temperature": 0.0,
+          "seed": null,
+          "prompt_version": "rag-v1-001",
+          "git_commit": "3aec0810dd5dd62fff61baea388e60ccddde0f5b",
+          "created_at": "2026-11-07T15:58:39.785544+07:00"
+        },
+        "predictions_sha256": "61ba92e5adec4d7b5380d9c37c9ddc5ffcf57f9de3aae8fb4489c29616b9dcb8",
+        "annotations_sha256": "335a9c5e5c48ad14b806cc9ef28c9ea52d692e2f9dc23657a7a0e6e27e2e4357"
+      },
+      "retriever": "hybrid"
+    }
+  ]
+}
