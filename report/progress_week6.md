@@ -1,4 +1,4 @@
-# Báo cáo tiến độ — đến 15/11/2026
+# Báo cáo tiến độ - đến 15/11/2026
 
 **Đề tài:** Evaluating Retrieval-Augmented Generation for FIFA World Cup Question Answering
 **Thành viên:** Member A (Khánh), Member B (Tiến Anh)
@@ -53,7 +53,7 @@ Nhận xét:
   với Dense. Lý do: các đoạn của kỳ khác năm thường được cả hai phương pháp
   cùng chọn, nên được ưu tiên hơn đoạn đúng.
 
-### 3.2 RAG V2 — query decomposition
+### 3.2 RAG V2 - query decomposition
 
 Cách hoạt động: LLM tách câu hỏi phức tạp thành 1–4 câu hỏi con; hệ thống tìm
 đoạn văn bản cho từng câu hỏi con, gộp lại và loại bỏ trùng lặp, rồi sinh câu
