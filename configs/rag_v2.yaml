@@ -10,6 +10,12 @@ v2:
   max_sub_questions: 4
   include_original_question: true
   on_decomposition_failure: fallback
+  # Decided 2026-11-15 (A + B): no cap on the merged, deduplicated evidence.
+  # Design reason: aggregation questions need evidence for every year (e.g.
+  # v2_020 cites merged positions 13 and 17), so a cap removes the evidence
+  # decomposition exists to gather. Fairness is handled by reporting the
+  # passage-budget control run V1-on-V2 with k = 10 (about the V2 mean of 10.6)
+  # next to V1 k = 5 and V2. Capped V2 runs (5, 10) belong to the Week 8 k ablation.
   max_evidence: null
 
 decomposition:
