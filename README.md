@@ -98,11 +98,14 @@ python scripts/build_corpus.py --config configs/corpus.yaml
 python scripts/build_index.py --method bm25  --config configs/retrieval.yaml
 python scripts/build_index.py --method dense --config configs/retrieval.yaml
 
-# 3. Run RAG V1
-python scripts/run_rag.py --config configs/rag_v1.yaml
+# 3. Run RAG V1 (benchmark V1)
+python -m scripts.run_rag --retriever bm25 --model dsv4flash
 
-# 4. Run RAG V2 (multi-hop)
-python scripts/run_rag.py --config configs/rag_v2.yaml --version v2
+# 4. Run RAG V2 (multi-hop): V1-on-V2 baseline, then V2-on-V2
+#    configs/rag_v2.yaml is layered over configs/rag_v1.yaml
+python -m scripts.run_rag --pipeline v1 --benchmark benchmark/v2/questions.json --retriever hybrid --model dsv4flash
+python -m scripts.run_rag --pipeline v2
+#    add --dry-run to check retrieval/prompts without calling an LLM
 
 # 5. Evaluate
 python scripts/evaluate.py --config configs/eval.yaml

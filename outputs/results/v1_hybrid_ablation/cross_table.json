@@ -1,0 +1,52 @@
+[
+  {
+    "retrieval": "hit",
+    "answer": "correct",
+    "citation": "fully_supported",
+    "interpretation": "Grounded success",
+    "bm25": 20,
+    "dense": 22,
+    "hybrid": 23,
+    "total": 65
+  },
+  {
+    "retrieval": "miss",
+    "answer": "abstained",
+    "citation": "no_claims",
+    "interpretation": "Retrieval miss handled safely",
+    "bm25": 8,
+    "dense": 6,
+    "hybrid": 6,
+    "total": 20
+  },
+  {
+    "retrieval": "miss",
+    "answer": "partial",
+    "citation": "fully_supported",
+    "interpretation": "Retrieval miss; faithful but incomplete answer",
+    "bm25": 1,
+    "dense": 1,
+    "hybrid": 1,
+    "total": 3
+  },
+  {
+    "retrieval": "hit",
+    "answer": "correct",
+    "citation": "partially_supported",
+    "interpretation": "Correct; citation weaker than claim",
+    "bm25": 0,
+    "dense": 1,
+    "hybrid": 0,
+    "total": 1
+  },
+  {
+    "retrieval": "hit",
+    "answer": "correct",
+    "citation": "uncited",
+    "interpretation": "Correct; citation missing",
+    "bm25": 1,
+    "dense": 0,
+    "hybrid": 0,
+    "total": 1
+  }
+]

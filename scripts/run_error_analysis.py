@@ -170,7 +170,11 @@ def main() -> int:
         print(f"Pilot form: {path}")
         return 0
 
-    error_labels = json.loads(_resolve(section["error_labels"]).read_text(encoding="utf-8"))
+    # error_labels may list several files (e.g. frozen V1 labels + an ablation run's labels).
+    label_paths = section["error_labels"]
+    label_files = [json.loads(_resolve(p).read_text(encoding="utf-8"))
+                   for p in ([label_paths] if isinstance(label_paths, str) else label_paths)]
+    error_labels = {**label_files[0], "items": [i for f in label_files for i in f["items"]]}
     root_causes = {(item["run_id"], item["question_id"]): item
                    for item in error_labels["items"] if item.get("kind", "failure") == "failure"}
     problems: list[str] = []
