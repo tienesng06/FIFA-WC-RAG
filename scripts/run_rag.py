@@ -140,6 +140,16 @@ def load_decomposer(config: dict, dry_run: bool):
     return getattr(module, class_name)(**(section.get("params") or {})), target
 
 
+def check_v2_settings(config: dict) -> None:
+    """Reject a config whose decomposer and pipeline sub-question limits differ."""
+    pipeline_limit = (config.get("v2") or {}).get("max_sub_questions")
+    decomposer_limit = ((config.get("decomposition") or {}).get("params") or {}).get("max_sub_questions")
+    if None not in (pipeline_limit, decomposer_limit) and pipeline_limit != decomposer_limit:
+        raise ValueError(
+            f"v2.max_sub_questions ({pipeline_limit}) differs from "
+            f"decomposition.params.max_sub_questions ({decomposer_limit}); set them equal.")
+
+
 def make_run_id(run_time: datetime, pipeline: str, benchmark_version: str,
                 method: str, top_k: int) -> str:
     label = pipeline if pipeline == benchmark_version == "v1" else f"{pipeline}-on-{benchmark_version}"
@@ -237,6 +247,7 @@ def main(argv: list[str] | None = None) -> int:
         generator = Generator(**generator_params)
     decomposer_class = None
     if pipeline_name == "v2":
+        check_v2_settings(config)
         decomposer, decomposer_class = load_decomposer(config, args.dry_run)
         v2_params = {k: v for k, v in (config.get("v2") or {}).items() if k in V2_PIPELINE_KEYS}
         pipeline = RAGPipelineV2(retriever, generator, prompt_builder, decomposer, **v2_params)
@@ -312,6 +323,7 @@ def main(argv: list[str] | None = None) -> int:
         "pipeline_settings": pipeline.settings() if pipeline_name == "v2" else None,
         "decomposer": (
             {"class": decomposer_class,
+             "version": getattr(decomposer, "VERSION", None),
              "params": (config.get("decomposition") or {}).get("params"),
              "dry_run": args.dry_run}
             if pipeline_name == "v2" else None

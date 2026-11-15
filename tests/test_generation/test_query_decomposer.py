@@ -244,3 +244,9 @@ def test_runner_config_and_actual_v2_pipeline_use_a_decomposer(monkeypatch):
     assert all(
         passage["retrieved_by"] for passage in record["retrieved_passages"]
     )
+
+def test_prompt_names_the_key_the_parser_requires():
+    decomposer, _, _ = make_decomposer([])
+    prompt = decomposer.build_prompt("Who won in 1998 and 2010?")
+    assert "exactly one key: sub_questions." in prompt
+    assert decomposer.parse_sub_questions(VALID) == json.loads(VALID)["sub_questions"]
