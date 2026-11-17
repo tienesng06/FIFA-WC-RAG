@@ -77,3 +77,39 @@ def test_invalid_chunk_parameters_are_rejected() -> None:
         DocumentChunker(max_tokens=0)
     with pytest.raises(ValueError):
         DocumentChunker(max_tokens=10, overlap=10)
+
+
+def test_sentence_strategy_keeps_sentences_whole_and_adds_header():
+    from src.corpus.chunker import DocumentChunker
+    sentences = [f"Sentence number {i} says Brazil won the final in a long and detailed way." for i in range(40)]
+    document = {"doc_id": "1970_FIFA_World_Cup", "page_title": "1970 FIFA World Cup", "year": 1970,
+                "text": "== Final ==\n" + " ".join(sentences)}
+    chunker = DocumentChunker(max_tokens=80, overlap=20, strategy="sentences", context_header=True)
+    chunks = chunker.chunk(document)
+    assert len(chunks) > 1
+    for chunk in chunks:
+        assert chunk.text.startswith("1970 FIFA World Cup — Final\n")
+        assert chunk.token_count <= 80
+        body = chunk.text.split("\n", 1)[1]
+        assert body.startswith("Sentence number") and body.endswith("way.")
+    first, second = chunks[0].text, chunks[1].text
+    assert first.splitlines()[-1].split(". ")[-1] in second  # sentence-level overlap
+
+
+def test_default_strategy_is_unchanged_token_windows():
+    import pytest
+    from src.corpus.chunker import DocumentChunker
+    with pytest.raises(ValueError):
+        DocumentChunker(strategy="paragraphs")
+    chunker = DocumentChunker(max_tokens=10, overlap=2)
+    chunks = chunker.chunk({"doc_id": "d", "text": "one two three four five six seven eight nine ten eleven twelve"})
+    assert chunks[0].text == "one two three four five six seven eight nine ten"
+
+
+def test_sentence_strategy_keeps_fitting_lines_whole():
+    from src.corpus.chunker import DocumentChunker
+    lines = [f"1970 FIFA World Cup – Group match {i}: Team A {i}–0 Team B. Venue: Stadium {i}. Attendance: 1,000." for i in range(12)]
+    chunker = DocumentChunker(max_tokens=90, overlap=10, strategy="sentences", context_header=True)
+    chunks = chunker.chunk({"doc_id": "d", "page_title": "1970 FIFA World Cup", "text": "== Group ==\n" + "\n".join(lines)})
+    body = [line for chunk in chunks for line in chunk.text.split("\n")[1:]]
+    assert set(body) == set(lines)  # every match line appears whole, never split across chunks

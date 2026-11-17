@@ -42,10 +42,22 @@ def main():
     else:
         raise ValueError("data_source must be 'local' or 'wikipedia'.")
     cleaner = TextCleaner()
+    chunking = config["chunking"]
+    chunker_config = {
+        "max_tokens": chunking["max_tokens"],
+        "overlap": chunking["overlap"],
+        "tokenizer": chunking.get("tokenizer", "cl100k_base"),
+    }
+    # Only recorded when set, so the v1 manifest keeps its original form.
+    for key in ("strategy", "context_header"):
+        if key in chunking:
+            chunker_config[key] = chunking[key]
     chunker = DocumentChunker(
-        max_tokens=config["chunking"]["max_tokens"],
-        overlap=config["chunking"]["overlap"],
-        encoding_name=config["chunking"].get("tokenizer", "cl100k_base"),
+        max_tokens=chunker_config["max_tokens"],
+        overlap=chunker_config["overlap"],
+        encoding_name=chunker_config["tokenizer"],
+        strategy=chunker_config.get("strategy", "tokens"),
+        context_header=chunker_config.get("context_header", False),
     )
 
     source_documents = loader.load()
@@ -92,11 +104,7 @@ def main():
         output_path,
         num_docs=len(documents),
         num_chunks=len(records),
-        chunker_config={
-            "max_tokens": config["chunking"]["max_tokens"],
-            "overlap": config["chunking"]["overlap"],
-            "tokenizer": config["chunking"].get("tokenizer", "cl100k_base"),
-        },
+        chunker_config=chunker_config,
         source=config.get("source", "kaggle" if config["data_source"] == "local" else "wikipedia"),
     )
 
