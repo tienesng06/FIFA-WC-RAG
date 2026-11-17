@@ -29,7 +29,6 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from src.evaluation.answer_metrics import ABSTENTION, score_answer
 from src.evaluation.citation_metrics import citation_report, question_citation_scores, validate_annotations
-from src.evaluation.retrieval_metrics import all_support_recall
 from src.utils.io_utils import load_json, load_jsonl, sha256_file
 
 METRIC_VERSION = "week7-v2-001"
@@ -63,6 +62,20 @@ def check_runs(manifests):
     return {key: [manifest.get(key) for manifest in manifests] for key in VARIED_KEYS}
 
 
+def support_groups(question):
+    """Needed evidence as groups: every group must be hit, any member of a group suffices.
+
+    Resolved benchmarks (scripts/resolve_gold.py --evidence) carry
+    ``gold_passage_groups`` (one group of satisfying chunks per needed fact);
+    otherwise every gold passage / document is its own group (original semantics).
+    """
+    groups = question.get("gold_passage_groups")
+    if groups:
+        doc_groups = [sorted({chunk_id.rsplit("_chunk_", 1)[0] for chunk_id in group}) for group in groups]
+        return groups, doc_groups
+    return [[passage] for passage in question["gold_passages"]], [[doc] for doc in question["gold_documents"]]
+
+
 def evidence_scores(question, passages, cutoffs, depth):
     """Coverage of gold passages/documents in the evidence and at fixed cutoffs.
 
@@ -71,24 +84,29 @@ def evidence_scores(question, passages, cutoffs, depth):
     ids = [passage["chunk_id"] for passage in passages]
     if len(ids) != len(set(ids)):
         raise ValueError(f"{question['id']}: duplicate chunk IDs in evidence (dedupe failed)")
-    docs = list(dict.fromkeys(passage["doc_id"] for passage in passages))
-    gold_p, gold_d = question["gold_passages"], question["gold_documents"]
-    found_p, found_d = set(gold_p) & set(ids), set(gold_d) & set(docs)
+    groups, doc_groups = support_groups(question)
+
+    def hits(chunk_ids, doc_ids):
+        chunk_ids, doc_ids = set(chunk_ids), set(doc_ids)
+        return ([bool(chunk_ids & set(group)) for group in groups],
+                [bool(doc_ids & set(group)) for group in doc_groups])
+
+    found_p, found_d = hits(ids, (passage["doc_id"] for passage in passages))
     row = {
         "n_evidence": len(ids),
-        "any_gold_passage": float(bool(found_p)),
-        "gold_passage_coverage": len(found_p) / len(gold_p),
-        "all_gold_passages": float(found_p == set(gold_p)),
-        "gold_document_coverage": len(found_d) / len(gold_d),
-        "all_gold_documents": float(found_d == set(gold_d)),
+        "any_gold_passage": float(any(found_p)),
+        "gold_passage_coverage": sum(found_p) / len(found_p),
+        "all_gold_passages": float(all(found_p)),
+        "gold_document_coverage": sum(found_d) / len(found_d),
+        "all_gold_documents": float(all(found_d)),
     }
     for k in cutoffs:
-        available = k <= depth
-        top_docs = list(dict.fromkeys(passage["doc_id"] for passage in passages[:k]))
-        row[f"all_gold_passages@{k}"] = all_support_recall(ids, gold_p, k) if available and ids else (
-            0.0 if available else None)
-        row[f"all_gold_documents@{k}"] = all_support_recall(top_docs, gold_d, k) if available and top_docs else (
-            0.0 if available else None)
+        if k > depth:
+            row[f"all_gold_passages@{k}"] = row[f"all_gold_documents@{k}"] = None
+            continue
+        top_p, top_d = hits(ids[:k], (passage["doc_id"] for passage in passages[:k]))
+        row[f"all_gold_passages@{k}"] = float(all(top_p))
+        row[f"all_gold_documents@{k}"] = float(all(top_d))
     return row
 
 
@@ -254,19 +272,34 @@ def render_report(payload):
 
 def repeat_answer_labels(config):
     """Answer labels per (run_id, question_id): citation annotations first, then the repeat-label file."""
-    labels = {}
+    labels, statuses = {}, []
     for spec in config["prediction_runs"]:
+        if not spec.get("citations"):
+            continue
         annotation = load_json(str(resolve(spec["citations"])))
+        statuses.append(annotation.get("review_status", "unknown"))
         for item in annotation["items"]:
             labels[(annotation["run_id"], item["question_id"])] = (item["answer"], item["answer_label"])
-    path = (config.get("repeats") or {}).get("answer_labels")
-    review = "missing"
-    if path:
+    paths = (config.get("repeats") or {}).get("answer_labels") or []
+    for path in [paths] if isinstance(paths, str) else paths:
         data = load_json(str(resolve(path)))
-        review = data.get("review_status", "unknown")
+        statuses.append(data.get("review_status", "unknown"))
         for item in data["items"]:
             labels.setdefault((item["run_id"], item["question_id"]), (item["answer"], item["answer_label"]))
+    review = "reviewed" if statuses and all(s == "reviewed" for s in statuses) else \
+        ("missing" if not statuses else "not all reviewed: " + ", ".join(sorted(set(statuses))))
     return labels, review
+
+
+def gold_questions(spec, questions):
+    """Per-configuration gold: a resolved benchmark (scripts/resolve_gold.py --evidence) for the
+    run's corpus, which must hold exactly the same questions as the benchmark the runs used."""
+    if not spec.get("gold"):
+        return questions
+    resolved = {q["id"]: q for q in load_json(str(resolve(spec["gold"])))}
+    if set(resolved) != set(questions) or any(resolved[i]["question"] != questions[i]["question"] for i in questions):
+        raise ValueError(f"{spec['label']}: resolved gold {spec['gold']} has different questions")
+    return {qid: resolved[qid] for qid in questions}
 
 
 def spread(values):
@@ -278,13 +311,21 @@ def summarise_repeats(config, questions):
     cutoffs = config["retrieval_cutoffs"]
     labels, review = repeat_answer_labels(config)
     configs = {}
+    benchmark_hash = config.get("benchmark_file_sha256")
     for spec in config["prediction_runs"]:
         run_dirs = [spec["predictions"], *((config.get("repeats") or {}).get("runs", {}).get(spec["label"], []))]
         runs, manifests = [], []
+        spec_questions = gold_questions(spec, questions)
         for run_dir in run_dirs:
             directory = resolve(run_dir)
             manifest = load_json(str(directory / "run_manifest.json"))
             predictions = load_jsonl(str(directory / "predictions.jsonl"))
+            if benchmark_hash and manifest.get("benchmark_file_sha256") != benchmark_hash:
+                raise ValueError(f"{manifest['run_id']}: run used a different benchmark file")
+            if spec.get("corpus") and manifest.get("corpus_version") != spec["corpus"]:
+                raise ValueError(f"{manifest['run_id']}: corpus {manifest.get('corpus_version')} ≠ {spec['corpus']}")
+            if spec.get("pipeline") and manifest.get("pipeline", "v1") != spec["pipeline"]:
+                raise ValueError(f"{manifest['run_id']}: pipeline differs from the configuration")
             manifests.append(manifest)
             depth = manifest["top_k"] if manifest.get("pipeline", "v1") == "v1" else max(cutoffs)
             per_question = {}
@@ -299,7 +340,7 @@ def summarise_repeats(config, questions):
                     if known[0] != record["answer"]:
                         raise ValueError(f"{manifest['run_id']}:{qid}: answer text differs from its label")
                     label = known[1]
-                row = evidence_scores(questions[qid], record.get("retrieved_passages") or [], cutoffs, depth)
+                row = evidence_scores(spec_questions[qid], record.get("retrieved_passages") or [], cutoffs, depth)
                 row["answer_label"] = label
                 if record.get("decomposition"):
                     row["n_sub_questions"] = len(record["decomposition"]["sub_questions"])
@@ -329,27 +370,37 @@ def summarise_repeats(config, questions):
             "n_evidence": spread([mean(run, "n_evidence") for run in runs]),
             "unstable_questions": [qid for qid, item in stability.items()
                                    if 0 < item["n_correct"] < len(runs)],
+            "per_type_correct": {
+                kind: sum(item["n_correct"] for qid, item in stability.items()
+                          if questions[qid]["question_type"] == kind) / len(runs)
+                for kind in dict.fromkeys(q["question_type"] for q in questions.values())},
             "per_question": stability,
         }
     return {"answer_label_review_status": review, "configs": configs}
 
 
-def render_repeats(summary, questions):
+def render_repeats(summary, questions, title="V2 evaluation: run-to-run variation"):
     configs = summary["configs"]
     labels = list(configs)
     n = len(next(iter(configs.values()))["runs"])
     show = lambda s, d=2: (f"{s['mean']:.{d}f} ({s['min']:.{d}f}–{s['max']:.{d}f})" if d
                            else f"{s['mean']:.1f} ({s['min']}–{s['max']})")
-    lines = [f"# V2 evaluation: run-to-run variation ({n} runs per configuration)", "",
-             f"Answer labels: {summary['answer_label_review_status']}. Values are mean (min–max) over runs.", "",
+    lines = [f"Answer labels: {summary['answer_label_review_status']}. Values are mean (min–max) over runs.", "",
+             f"# {title} ({n} runs per configuration)", "",
              "| Metric | " + " | ".join(labels) + " |", "|---|" + "---|" * len(labels)]
-    for key, title, digits in (("correct", "Correct (of 20)", 0), ("abstained", "Abstained", 0),
+    for key, name, digits in (("correct", f"Correct (of {len(questions)})", 0), ("abstained", "Abstained", 0),
                                ("incorrect", "Incorrect or partial", 0),
                                ("gold_passage_coverage", "Gold passage coverage", 2),
                                ("all_gold_passages", "All gold passages", 2),
                                ("gold_document_coverage", "Gold document coverage", 2),
                                ("n_evidence", "Evidence passages", 1)):
-        lines.append(f"| {title} | " + " | ".join(show(configs[label][key], digits) for label in labels) + " |")
+        lines.append(f"| {name} | " + " | ".join(show(configs[label][key], digits) for label in labels) + " |")
+    kinds = list(next(iter(configs.values()))["per_type_correct"])
+    counts = {kind: sum(q["question_type"] == kind for q in questions.values()) for kind in kinds}
+    lines += ["", "## Correct answers by question type (mean over runs)", "",
+              "| Type | n | " + " | ".join(labels) + " |", "|---|---:|" + "---:|" * len(labels)]
+    lines += [f"| {kind} | {counts[kind]} | " + " | ".join(f"{configs[label]['per_type_correct'][kind]:.1f}"
+                                                         for label in labels) + " |" for kind in kinds]
     lines += ["", "## Per question (correct runs out of " + str(n) + ")", "",
               "| Question | Type | " + " | ".join(labels) + " | V2 sub-questions |",
               "|---|---|" + "---:|" * len(labels) + "---|"]
@@ -379,12 +430,13 @@ def main(argv=None):
     questions = {question["id"]: question for question in load_json(str(benchmark))}
     if args.repeats:
         summary = summarise_repeats(config, questions)
-        output = resolve(config["output_dir"]) / "repeats"
+        output = resolve((config.get("repeats") or {}).get("output_dir") or Path(config["output_dir"]) / "repeats")
         output.mkdir(parents=True, exist_ok=True)
         (output / "repeats.json").write_text(json.dumps(
             {"metric_version": METRIC_VERSION, "benchmark_sha256": benchmark_hash, **summary},
             ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        (output / "repeats.md").write_text(render_repeats(summary, questions), encoding="utf-8")
+        (output / "repeats.md").write_text(
+            render_repeats(summary, questions, config.get("title", "V2 evaluation: run-to-run variation")), encoding="utf-8")
         for label, item in summary["configs"].items():
             print(f"{label}: correct {item['correct']['values']}, abstained {item['abstained']['values']}")
         print("Results:", output)

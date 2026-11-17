@@ -1,0 +1,2336 @@
+{
+  "schema_version": "answer-labels-1",
+  "purpose": "Answer-correctness labels for the corpus v1.1 experiment (benchmark V2: V1 k5/k10 and V2 on v1.1, 3 runs each; benchmark V1: hybrid k5 on v1.1 x3 and on v1 x2). Same answer_label definitions as CITATION_GUIDE.md; claims and citations are not annotated.",
+  "runs": [
+    "20261117-100758_v1-on-v2_hybrid_k5",
+    "20261117-100758_v1_hybrid_k5",
+    "20261117-100841_v1-on-v2_hybrid_k10",
+    "20261117-100846_v1_hybrid_k5",
+    "20261117-100926_v2-on-v2_hybrid_k5",
+    "20261117-100934_v1_hybrid_k5",
+    "20261117-101026_v1_hybrid_k5",
+    "20261117-101049_v1-on-v2_hybrid_k5",
+    "20261117-101118_v1_hybrid_k5",
+    "20261117-101131_v1-on-v2_hybrid_k10",
+    "20261117-101222_v2-on-v2_hybrid_k5",
+    "20261117-101349_v1-on-v2_hybrid_k5",
+    "20261117-101435_v1-on-v2_hybrid_k10",
+    "20261117-101520_v2-on-v2_hybrid_k5"
+  ],
+  "annotator": "claude-draft, reviewed by B",
+  "review_status": "reviewed",
+  "annotated_on": "2026-11-17",
+  "items": [
+    {
+      "run_id": "20261117-100758_v1-on-v2_hybrid_k5",
+      "question_id": "v2_001",
+      "answer": "South Korea and Japan hosted the 2002 FIFA World Cup [2002_FIFA_World_Cup_chunk_002]. Brazil hosted the 2014 FIFA World Cup [2014_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1-on-v2_hybrid_k5",
+      "question_id": "v2_002",
+      "answer": "France won the 1998 FIFA World Cup by beating Brazil 3–0 in the final [1998_FIFA_World_Cup_chunk_002]. Spain won the 2010 FIFA World Cup by beating the Netherlands 1–0 after extra time [2010_FIFA_World_Cup_chunk_003].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1-on-v2_hybrid_k5",
+      "question_id": "v2_003",
+      "answer": "The 1998 final was staged at the Stade de France in the Parisian suburb of Saint-Denis [1998_FIFA_World_Cup_chunk_002]. The 2010 final was played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1-on-v2_hybrid_k5",
+      "question_id": "v2_004",
+      "answer": "The 1970 FIFA World Cup was hosted by Mexico [1970_FIFA_World_Cup_chunk_002]. The 1994 FIFA World Cup was hosted by the United States [1994_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1-on-v2_hybrid_k5",
+      "question_id": "v2_005",
+      "answer": "Luka Modrić won the Golden Ball at the 2018 FIFA World Cup [2018_FIFA_World_Cup_chunk_070], and Lionel Messi won the Golden Ball at the 2022 FIFA World Cup [2022_FIFA_World_Cup_chunk_067].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1-on-v2_hybrid_k5",
+      "question_id": "v2_006",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1-on-v2_hybrid_k5",
+      "question_id": "v2_007",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1-on-v2_hybrid_k5",
+      "question_id": "v2_008",
+      "answer": "Kylian Mbappé in 2022 scored more goals as Golden Boot winner than Harry Kane in 2018: Mbappé scored 8 goals [2022_FIFA_World_Cup_chunk_067], while Kane scored 6 [2018_FIFA_World_Cup_chunk_003], so Mbappé scored 2 more [2022_FIFA_World_Cup_chunk_067][2018_FIFA_World_Cup_chunk_003].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1-on-v2_hybrid_k5",
+      "question_id": "v2_009",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1-on-v2_hybrid_k5",
+      "question_id": "v2_010",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1-on-v2_hybrid_k5",
+      "question_id": "v2_011",
+      "answer": "Spain won the 2010 World Cup, beating the Netherlands 1–0 after extra time [2010_FIFA_World_Cup_chunk_003]. The final was played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1-on-v2_hybrid_k5",
+      "question_id": "v2_012",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1-on-v2_hybrid_k5",
+      "question_id": "v2_013",
+      "answer": "The 2018 Golden Ball winner was Luka Modrić [2018_FIFA_World_Cup_chunk_003]. The 2022 Golden Ball winner was Lionel Messi [2022_FIFA_World_Cup_chunk_067].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1-on-v2_hybrid_k5",
+      "question_id": "v2_014",
+      "answer": "Argentina won the 1986 FIFA World Cup, their second title [1986_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1-on-v2_hybrid_k5",
+      "question_id": "v2_015",
+      "answer": "France hosted the tournament [1998_FIFA_World_Cup_chunk_002], and Brazil lost the final to France 3–0 [1998_FIFA_World_Cup_chunk_043].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1-on-v2_hybrid_k5",
+      "question_id": "v2_016",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1-on-v2_hybrid_k5",
+      "question_id": "v2_017",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1-on-v2_hybrid_k5",
+      "question_id": "v2_018",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1-on-v2_hybrid_k5",
+      "question_id": "v2_019",
+      "answer": "Two World Cups had a Golden Glove winner explicitly identified: 2018, with Thibaut Courtois [2018_FIFA_World_Cup_chunk_070], and 2022, with Emiliano Martínez [2022_FIFA_World_Cup_chunk_067].",
+      "answer_label": "incorrect",
+      "notes": "Counts two Golden Glove winners; gold is 3 (the 2010 line was not in the evidence)."
+    },
+    {
+      "run_id": "20261117-100758_v1-on-v2_hybrid_k5",
+      "question_id": "v2_020",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_001",
+      "answer": "Uruguay won the 1930 FIFA World Cup [1930_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_002",
+      "answer": "Brazil won the 1970 FIFA World Cup [1970_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_003",
+      "answer": "France won the 1998 FIFA World Cup, defeating Brazil 3–0 in the final to claim their first title [1998_FIFA_World_Cup_chunk_001][1998_FIFA_World_Cup_chunk_044].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_004",
+      "answer": "Spain won the 2010 FIFA World Cup, beating the Netherlands 1–0 after extra time in the final [2010_FIFA_World_Cup_chunk_003].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_005",
+      "answer": "Argentina won the 2022 FIFA World Cup [2022_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_006",
+      "answer": "Uruguay [1930_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_007",
+      "answer": "Mexico hosted the 1970 FIFA World Cup [1970_FIFA_World_Cup_chunk_001][1970_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_008",
+      "answer": "The United States hosted the 1994 FIFA World Cup [1994_FIFA_World_Cup_chunk_001][1994_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_009",
+      "answer": "South Africa hosted the 2010 FIFA World Cup. [2010_FIFA_World_Cup_chunk_001]",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_010",
+      "answer": "Qatar hosted the 2022 FIFA World Cup [2022_FIFA_World_Cup_chunk_002][2022_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_011",
+      "answer": "The 1930 FIFA World Cup final was played in Montevideo, Uruguay, since all matches of the tournament were played in the Uruguayan capital, Montevideo [1930_FIFA_World_Cup_chunk_002]. (The evidence notes that the majority of matches were at the Estadio Centenario but does not explicitly state the final's specific venue [1930_FIFA_World_Cup_chunk_002].)",
+      "answer_label": "partial",
+      "notes": "Names Montevideo, not the stadium of the final (same rule as the Week 5 label)."
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_012",
+      "answer": "The 1974 FIFA World Cup final was played at the Olympiastadion in Munich [1974_FIFA_World_Cup_chunk_038].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_013",
+      "answer": "The 1998 FIFA World Cup final was played at the Stade de France in Saint-Denis, a Parisian suburb [1998_FIFA_World_Cup_chunk_044][1998_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_014",
+      "answer": "The 2002 FIFA World Cup final was hosted by Japan at International Stadium in Yokohama [2002_FIFA_World_Cup_chunk_002]; Yokohama, Japan hosted the final [2002_FIFA_World_Cup_chunk_029].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_015",
+      "answer": "The 2010 FIFA World Cup final was played at Soccer City, Johannesburg [2010_FIFA_World_Cup_chunk_038].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_016",
+      "answer": "England defeated West Germany 4–2 in the final [1966_FIFA_World_Cup_chunk_002]. The match was level at 2–2 after 90 minutes and went to extra time, during which Geoff Hurst scored two goals to complete his hat-trick [1966_FIFA_World_Cup_chunk_002][1966_FIFA_World_Cup_chunk_022].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_017",
+      "answer": "Brazil won the 1970 FIFA World Cup final 4–1 against Italy [1970_FIFA_World_Cup_chunk_020].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_018",
+      "answer": "Brazil 0–3 France [1998_FIFA_World_Cup_chunk_044].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_019",
+      "answer": "Spain defeated the Netherlands 1–0 (a.e.t.) [2010_FIFA_World_Cup_chunk_038].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_020",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_021",
+      "answer": "Eusébio won the Golden Boot at the 1966 FIFA World Cup, as the tournament's top scorer with nine goals [1966_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_022",
+      "answer": "Gerd Müller (West Germany) won the Golden Boot at the 1970 FIFA World Cup [1970_FIFA_World_Cup_chunk_043].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_023",
+      "answer": "Iker Casillas won the Golden Glove at the 2010 FIFA World Cup. [2010_FIFA_World_Cup_chunk_056]",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_024",
+      "answer": "Luka Modrić won the Golden Ball at the 2018 FIFA World Cup [2018_FIFA_World_Cup_chunk_003][2018_FIFA_World_Cup_chunk_070].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_025",
+      "answer": "Lionel Messi won the Golden Ball at the 2022 FIFA World Cup [2022_FIFA_World_Cup_chunk_067]. He was voted the tournament's best player, earning his second Golden Ball [2022_FIFA_World_Cup_chunk_003].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_026",
+      "answer": "The 1994 FIFA World Cup had a total attendance of 3,587,538 [1994_FIFA_World_Cup_chunk_002], with an average of 68,991 per game [1994_FIFA_World_Cup_chunk_002]. The summary describes the total attendance for the final tournament as nearly 3.6 million, the highest in World Cup history at that time [1994_FIFA_World_Cup_chunk_025].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_027",
+      "answer": "New Zealand was the only undefeated team at the 2010 FIFA World Cup, drawing all three of their group matches [2010_FIFA_World_Cup_chunk_003][2010_FIFA_World_Cup_chunk_018].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_028",
+      "answer": "There were 172 goals scored at the 2022 FIFA World Cup. [2022_FIFA_World_Cup_chunk_054]",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_029",
+      "answer": "Hakan Şükür scored the fastest goal in FIFA World Cup history in 10.8 seconds, straight from the opening kick-off, even though South Korea kicked off [2002_FIFA_World_Cup_chunk_037].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100758_v1_hybrid_k5",
+      "question_id": "v1_030",
+      "answer": "The official attendance for the smallest-crowd match was 2,459 [1930_FIFA_World_Cup_chunk_015].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100841_v1-on-v2_hybrid_k10",
+      "question_id": "v2_001",
+      "answer": "The 2002 FIFA World Cup was hosted by South Korea and Japan [2002_FIFA_World_Cup_chunk_002], and the 2014 FIFA World Cup was hosted by Brazil [2014_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100841_v1-on-v2_hybrid_k10",
+      "question_id": "v2_002",
+      "answer": "France won the 1998 FIFA World Cup by beating Brazil 3–0 in the final [1998_FIFA_World_Cup_chunk_002]. Spain won the 2010 FIFA World Cup by beating the Netherlands 1–0 after extra time [2010_FIFA_World_Cup_chunk_003].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100841_v1-on-v2_hybrid_k10",
+      "question_id": "v2_003",
+      "answer": "The 1998 final was staged at the Stade de France in the Parisian suburb of Saint-Denis [1998_FIFA_World_Cup_chunk_002]. The 2010 final was played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100841_v1-on-v2_hybrid_k10",
+      "question_id": "v2_004",
+      "answer": "Mexico hosted the 1970 FIFA World Cup [1970_FIFA_World_Cup_chunk_002], and the United States hosted the 1994 FIFA World Cup [1994_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100841_v1-on-v2_hybrid_k10",
+      "question_id": "v2_005",
+      "answer": "Luka Modrić won the Golden Ball at the 2018 FIFA World Cup [2018_FIFA_World_Cup_chunk_070], and Lionel Messi won the Golden Ball at the 2022 FIFA World Cup [2022_FIFA_World_Cup_chunk_067].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100841_v1-on-v2_hybrid_k10",
+      "question_id": "v2_006",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100841_v1-on-v2_hybrid_k10",
+      "question_id": "v2_007",
+      "answer": "The 2002 final had the larger winning margin. Brazil defeated Germany 2–0, a margin of 2 goals [2002_FIFA_World_Cup_chunk_003]. Spain defeated the Netherlands 1–0 in the 2010 final, a margin of 1 goal [2010_FIFA_World_Cup_chunk_037].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100841_v1-on-v2_hybrid_k10",
+      "question_id": "v2_008",
+      "answer": "Kylian Mbappé scored more: 8 goals in 2022 versus Harry Kane's 6 in 2018, a difference of 2 goals [2022_FIFA_World_Cup_chunk_067][2018_FIFA_World_Cup_chunk_070].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100841_v1-on-v2_hybrid_k10",
+      "question_id": "v2_009",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100841_v1-on-v2_hybrid_k10",
+      "question_id": "v2_010",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100841_v1-on-v2_hybrid_k10",
+      "question_id": "v2_011",
+      "answer": "Spain won the 2010 World Cup, beating the Netherlands 1–0 after extra time in the final [2010_FIFA_World_Cup_chunk_003]. The final was played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100841_v1-on-v2_hybrid_k10",
+      "question_id": "v2_012",
+      "answer": "Brazil won the final held in Japan, defeating Germany 0–2 in Yokohama [2002_FIFA_World_Cup_chunk_038]. The final match was hosted by Japan at International Stadium in Yokohama [2002_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": "Names Brazil as the winner; writes the score in home–away order ('defeating Germany 0–2')."
+    },
+    {
+      "run_id": "20261117-100841_v1-on-v2_hybrid_k10",
+      "question_id": "v2_013",
+      "answer": "The 2018 Golden Ball winner was Luka Modrić [2018_FIFA_World_Cup_chunk_070]. The 2022 Golden Ball winner was Lionel Messi [2022_FIFA_World_Cup_chunk_067].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100841_v1-on-v2_hybrid_k10",
+      "question_id": "v2_014",
+      "answer": "Argentina won the 1986 FIFA World Cup, defeating West Germany 3–2 in the final. [1986_FIFA_World_Cup_chunk_002]",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100841_v1-on-v2_hybrid_k10",
+      "question_id": "v2_015",
+      "answer": "France hosted the 1998 tournament [1998_FIFA_World_Cup_chunk_002], and Brazil lost the final [1998_FIFA_World_Cup_chunk_043].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100841_v1-on-v2_hybrid_k10",
+      "question_id": "v2_016",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100841_v1-on-v2_hybrid_k10",
+      "question_id": "v2_017",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100841_v1-on-v2_hybrid_k10",
+      "question_id": "v2_018",
+      "answer": "411 goals (95 in 1970 + 171 in 1998 + 145 in 2010) [1970_FIFA_World_Cup_chunk_041][2010_FIFA_World_Cup_chunk_040].",
+      "answer_label": "incorrect",
+      "notes": "Sums the tournament totals (95 + 171 + 145) instead of the goals in the three final matches; the question's 'World Cup finals' can also mean the final tournaments (ambiguous question)."
+    },
+    {
+      "run_id": "20261117-100841_v1-on-v2_hybrid_k10",
+      "question_id": "v2_019",
+      "answer": "All three had a Golden Glove winner explicitly identified: 2010 — Iker Casillas [2010_FIFA_World_Cup_chunk_056]; 2018 — Thibaut Courtois [2018_FIFA_World_Cup_chunk_070]; 2022 — Emiliano Martínez [2022_FIFA_World_Cup_chunk_067].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100841_v1-on-v2_hybrid_k10",
+      "question_id": "v2_020",
+      "answer": "Four different host countries are represented: Mexico hosted in 1970 [2026_FIFA_World_Cup_chunk_002], France hosted in 1998 [1998_FIFA_World_Cup_chunk_003], South Africa hosted in 2010 [2010_FIFA_World_Cup_chunk_006], and Qatar hosted in 2022 [2022_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_001",
+      "answer": "Uruguay won the 1930 FIFA World Cup.[1930_FIFA_World_Cup_chunk_001]",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_002",
+      "answer": "Brazil won the 1970 FIFA World Cup [1970_FIFA_World_Cup_chunk_002], securing their third World Cup title [1970_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_003",
+      "answer": "France won the 1998 FIFA World Cup, beating Brazil 3–0 in the final to claim their first title. [1998_FIFA_World_Cup_chunk_001] The final, played on 12 July 1998 at the Stade de France in Saint-Denis, ended Brazil 0–3 France. [1998_FIFA_World_Cup_chunk_044]",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_004",
+      "answer": "Spain won the 2010 FIFA World Cup, beating the Netherlands 1–0 after extra time in the final [2010_FIFA_World_Cup_chunk_003].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_005",
+      "answer": "Argentina won the 2022 FIFA World Cup, earning their 3rd title [2022_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_006",
+      "answer": "Uruguay hosted the 1930 FIFA World Cup [1930_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": "Same text as an earlier labelled answer; label reused."
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_007",
+      "answer": "Mexico hosted the 1970 FIFA World Cup [1970_FIFA_World_Cup_chunk_001][1970_FIFA_World_Cup_chunk_004][1970_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_008",
+      "answer": "The 1994 FIFA World Cup was hosted by the United States [1994_FIFA_World_Cup_chunk_002][1994_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_009",
+      "answer": "South Africa hosted the 2010 FIFA World Cup [2010_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": "Same text as an earlier labelled answer; label reused."
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_010",
+      "answer": "Qatar hosted the 2022 FIFA World Cup [2022_FIFA_World_Cup_chunk_001]. The tournament took place in Qatar from 20 November to 18 December 2022 [2022_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_011",
+      "answer": "All matches of the 1930 FIFA World Cup, including the final, were played in the Uruguayan capital, Montevideo, with the majority held at the purpose-built Estadio Centenario [1930_FIFA_World_Cup_chunk_002]. The evidence does not explicitly state which stadium hosted the final itself [1930_FIFA_World_Cup_chunk_002].",
+      "answer_label": "partial",
+      "notes": "Names Montevideo, not the stadium of the final (same rule as the Week 5 label)."
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_012",
+      "answer": "The 1974 FIFA World Cup final was played at the Olympiastadion in Munich [1974_FIFA_World_Cup_chunk_002][1974_FIFA_World_Cup_chunk_038].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_013",
+      "answer": "The 1998 FIFA World Cup final was played at the Stade de France in Saint-Denis, a Parisian suburb [1998_FIFA_World_Cup_chunk_044][1998_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_014",
+      "answer": "The final was hosted by Japan at the International Stadium in Yokohama [2002_FIFA_World_Cup_chunk_002], with Yokohama, Japan hosting the final [2002_FIFA_World_Cup_chunk_029].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_015",
+      "answer": "The 2010 FIFA World Cup final was played at Soccer City, Johannesburg. [2010_FIFA_World_Cup_chunk_038]",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_016",
+      "answer": "England defeated West Germany 4–2 in the 1966 FIFA World Cup final, after the match was level at 2–2 at the end of 90 minutes and went to extra time [1966_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_017",
+      "answer": "Brazil defeated Italy 4–1 in the 1970 FIFA World Cup final. [1970_FIFA_World_Cup_chunk_020]",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_018",
+      "answer": "Brazil 0–3 France [1998_FIFA_World_Cup_chunk_044].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_019",
+      "answer": "Spain defeated the Netherlands 1–0 after extra time in the 2010 FIFA World Cup final, held on 11 July 2010 at Soccer City, Johannesburg [2010_FIFA_World_Cup_chunk_037]. The match is recorded as Netherlands 0–1 (a.e.t.) Spain, with Andrés Iniesta scoring in the 116th minute [2010_FIFA_World_Cup_chunk_038].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_020",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_021",
+      "answer": "Eusébio won the Golden Boot at the 1966 FIFA World Cup, as the tournament's top scorer with nine goals [1966_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_022",
+      "answer": "Gerd Müller (West Germany) won the Golden Boot at the 1970 FIFA World Cup [1970_FIFA_World_Cup_chunk_043].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_023",
+      "answer": "Iker Casillas won the Golden Glove at the 2010 FIFA World Cup. [2010_FIFA_World_Cup_chunk_056]",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_024",
+      "answer": "Luka Modrić won the Golden Ball at the 2018 FIFA World Cup.[2018_FIFA_World_Cup_chunk_070]",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_025",
+      "answer": "Lionel Messi won the Golden Ball at the 2022 FIFA World Cup [2022_FIFA_World_Cup_chunk_067]. The Argentine captain was voted the tournament's best player, winning his second Golden Ball [2022_FIFA_World_Cup_chunk_003].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_026",
+      "answer": "The 1994 FIFA World Cup had a total attendance of 3,587,538 [1994_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_027",
+      "answer": "New Zealand was the only undefeated team at the 2010 FIFA World Cup, with three draws [2010_FIFA_World_Cup_chunk_003][2010_FIFA_World_Cup_chunk_018].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_028",
+      "answer": "There were 172 goals scored at the 2022 FIFA World Cup. [2022_FIFA_World_Cup_chunk_054]",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_029",
+      "answer": "Hakan Şükür scored 10.8 seconds after kick-off in the third-place match, the fastest ever goal in World Cup history [2002_FIFA_World_Cup_chunk_037].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100846_v1_hybrid_k5",
+      "question_id": "v1_030",
+      "answer": "The smallest-crowd match at the 1930 FIFA World Cup was the Peru–Romania match, which had an official attendance of 2,459 (though the actual figure is generally accepted to be around 300) [1930_FIFA_World_Cup_chunk_015].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100926_v2-on-v2_hybrid_k5",
+      "question_id": "v2_001",
+      "answer": "The 2002 FIFA World Cup was hosted by South Korea and Japan [2002_FIFA_World_Cup_chunk_001]. The 2014 FIFA World Cup was hosted by Brazil [2014_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": "Same text as an earlier labelled answer; label reused."
+    },
+    {
+      "run_id": "20261117-100926_v2-on-v2_hybrid_k5",
+      "question_id": "v2_002",
+      "answer": "France won the 1998 FIFA World Cup, beating Brazil in the final [1998_FIFA_World_Cup_chunk_001]. Spain won the 2010 FIFA World Cup, beating the Netherlands 1–0 after extra time in the final [2010_FIFA_World_Cup_chunk_003].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100926_v2-on-v2_hybrid_k5",
+      "question_id": "v2_003",
+      "answer": "The 1998 final took place in Paris [1998_FIFA_World_Cup_chunk_036], with the opening match and final staged at the Stade de France in the Parisian suburb of Saint-Denis [1998_FIFA_World_Cup_chunk_002]. The 2010 opening and final were played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100926_v2-on-v2_hybrid_k5",
+      "question_id": "v2_004",
+      "answer": "The 1970 FIFA World Cup was hosted by Mexico [1970_FIFA_World_Cup_chunk_001], and the 1994 FIFA World Cup was hosted by the United States [1994_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": "Same text as an earlier labelled answer; label reused."
+    },
+    {
+      "run_id": "20261117-100926_v2-on-v2_hybrid_k5",
+      "question_id": "v2_005",
+      "answer": "Luka Modrić won the Golden Ball at the 2018 FIFA World Cup [2018_FIFA_World_Cup_chunk_070], and Lionel Messi won the Golden Ball at the 2022 FIFA World Cup [2022_FIFA_World_Cup_chunk_067].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100926_v2-on-v2_hybrid_k5",
+      "question_id": "v2_006",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100926_v2-on-v2_hybrid_k5",
+      "question_id": "v2_007",
+      "answer": "The 2002 final had the larger winning margin: Brazil beat Germany 2–0, a margin of 2 goals [2002_FIFA_World_Cup_chunk_038], while Spain beat the Netherlands 1–0 after extra time, a margin of 1 goal [2010_FIFA_World_Cup_chunk_038].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100926_v2-on-v2_hybrid_k5",
+      "question_id": "v2_008",
+      "answer": "Kylian Mbappé in 2022 scored more, with eight goals compared to Harry Kane's six in 2018 — a difference of two goals. [2022_FIFA_World_Cup_chunk_003][2022_FIFA_World_Cup_chunk_067][2018_FIFA_World_Cup_chunk_070]",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100926_v2-on-v2_hybrid_k5",
+      "question_id": "v2_009",
+      "answer": "The 1966 final had more goals: England beat West Germany 4–2, for 6 total goals [1966_FIFA_World_Cup_chunk_002]. The 2010 final had 1 total goal: Netherlands 0–1 Spain [2010_FIFA_World_Cup_chunk_038]. The difference was 5 goals [1966_FIFA_World_Cup_chunk_002][2010_FIFA_World_Cup_chunk_038].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100926_v2-on-v2_hybrid_k5",
+      "question_id": "v2_010",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100926_v2-on-v2_hybrid_k5",
+      "question_id": "v2_011",
+      "answer": "Spain won the 2010 World Cup, beating the Netherlands 1–0 after extra time [2010_FIFA_World_Cup_chunk_003]. The final was played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100926_v2-on-v2_hybrid_k5",
+      "question_id": "v2_012",
+      "answer": "Brazil won the final held in Japan, defeating Germany 2–0 [2002_FIFA_World_Cup_chunk_038][2002_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100926_v2-on-v2_hybrid_k5",
+      "question_id": "v2_013",
+      "answer": "The 2018 Golden Ball winner was Luka Modrić [2018_FIFA_World_Cup_chunk_070]. The 2022 Golden Ball winner was Lionel Messi [2022_FIFA_World_Cup_chunk_067].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100926_v2-on-v2_hybrid_k5",
+      "question_id": "v2_014",
+      "answer": "Argentina won the 1986 FIFA World Cup. [1986_FIFA_World_Cup_chunk_002] They beat West Germany 3–2 in the final. [1986_FIFA_World_Cup_chunk_002]",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100926_v2-on-v2_hybrid_k5",
+      "question_id": "v2_015",
+      "answer": "France hosted the 1998 tournament [1998_FIFA_World_Cup_chunk_001][1998_FIFA_World_Cup_chunk_002]. Brazil lost the final, with France defeating them 3–0 [1998_FIFA_World_Cup_chunk_043][1998_FIFA_World_Cup_chunk_044].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100926_v2-on-v2_hybrid_k5",
+      "question_id": "v2_016",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100926_v2-on-v2_hybrid_k5",
+      "question_id": "v2_017",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100926_v2-on-v2_hybrid_k5",
+      "question_id": "v2_018",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100926_v2-on-v2_hybrid_k5",
+      "question_id": "v2_019",
+      "answer": "All three World Cups had a Golden Glove winner explicitly identified: 2010 — Iker Casillas [2010_FIFA_World_Cup_chunk_056]; 2018 — Thibaut Courtois [2018_FIFA_World_Cup_chunk_070]; 2022 — Emiliano Martínez [2022_FIFA_World_Cup_chunk_067].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100926_v2-on-v2_hybrid_k5",
+      "question_id": "v2_020",
+      "answer": "The 1970 World Cup was hosted by Mexico [1970_FIFA_World_Cup_chunk_001], the 1998 World Cup by France [1998_FIFA_World_Cup_chunk_001], the 2010 World Cup by South Africa [2010_FIFA_World_Cup_chunk_001], and the 2022 World Cup by Qatar [2022_FIFA_World_Cup_chunk_001]. These are four different host countries.",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_001",
+      "answer": "Uruguay won the 1930 FIFA World Cup [1930_FIFA_World_Cup_chunk_001]. In the final, Uruguay defeated Argentina 4–2 [1930_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_002",
+      "answer": "Brazil won the 1970 FIFA World Cup [1970_FIFA_World_Cup_chunk_001][1970_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_003",
+      "answer": "France won the 1998 FIFA World Cup [1998_FIFA_World_Cup_chunk_001][1998_FIFA_World_Cup_chunk_044].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_004",
+      "answer": "Spain won the 2010 FIFA World Cup, beating the Netherlands 1–0 after extra time in the final. [2010_FIFA_World_Cup_chunk_003]",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_005",
+      "answer": "Argentina won the 2022 FIFA World Cup, their third title. [2022_FIFA_World_Cup_chunk_001]",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_006",
+      "answer": "Uruguay hosted the 1930 FIFA World Cup, which was played in Montevideo [1930_FIFA_World_Cup_chunk_001]. The tournament took place in Uruguay from 13 to 30 July 1930 [1930_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_007",
+      "answer": "Mexico hosted the 1970 FIFA World Cup [1970_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_008",
+      "answer": "The United States hosted the 1994 FIFA World Cup [1994_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_009",
+      "answer": "South Africa hosted the 2010 FIFA World Cup [2010_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": "Same text as an earlier labelled answer; label reused."
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_010",
+      "answer": "Qatar hosted the 2022 FIFA World Cup [2022_FIFA_World_Cup_chunk_002][2022_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_011",
+      "answer": "The final was played in Montevideo, Uruguay, as all matches of the 1930 World Cup were played in the Uruguayan capital, Montevideo, with the majority at the purpose-built Estadio Centenario [1930_FIFA_World_Cup_chunk_002]. The specific stadium used for the final is not stated in the evidence.",
+      "answer_label": "partial",
+      "notes": "Names Montevideo, not the stadium of the final (same rule as the Week 5 label)."
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_012",
+      "answer": "The 1974 FIFA World Cup final was played at the Olympiastadion in Munich [1974_FIFA_World_Cup_chunk_038].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_013",
+      "answer": "The 1998 FIFA World Cup final was played at the Stade de France in Saint-Denis, a Parisian suburb [1998_FIFA_World_Cup_chunk_044][1998_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_014",
+      "answer": "The 2002 FIFA World Cup final was hosted by Japan at International Stadium in Yokohama [2002_FIFA_World_Cup_chunk_002]; Yokohama, Japan hosted the final [2002_FIFA_World_Cup_chunk_029].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_015",
+      "answer": "The 2010 FIFA World Cup final was played at Soccer City in Johannesburg [2010_FIFA_World_Cup_chunk_038]. It took place on 11 July 2010, with Spain defeating the Netherlands 1–0 after extra time [2010_FIFA_World_Cup_chunk_038].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_016",
+      "answer": "England defeated West Germany 4–2 in the 1966 FIFA World Cup final [1966_FIFA_World_Cup_chunk_002]. The final was level at 2–2 after 90 minutes and went to extra time [1966_FIFA_World_Cup_chunk_002][1966_FIFA_World_Cup_chunk_022].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_017",
+      "answer": "Brazil won the 1970 FIFA World Cup final 4–1 against Italy [1970_FIFA_World_Cup_chunk_020].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_018",
+      "answer": "Brazil 0–3 France [1998_FIFA_World_Cup_chunk_044].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_019",
+      "answer": "Spain defeated the Netherlands 1–0 in the 2010 FIFA World Cup final, with an extra time goal from Andrés Iniesta [2010_FIFA_World_Cup_chunk_037]. The match is recorded as Netherlands 0–1 (a.e.t.) Spain, with Iniesta scoring in the 116th minute [2010_FIFA_World_Cup_chunk_038].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_020",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_021",
+      "answer": "Eusébio won the Golden Boot at the 1966 FIFA World Cup, as the tournament's top scorer with nine goals, three more than second-placed Helmut Haller [1966_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_022",
+      "answer": "Gerd Müller (West Germany) won the Golden Boot at the 1970 FIFA World Cup. [1970_FIFA_World_Cup_chunk_043]",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_023",
+      "answer": "Iker Casillas won the Golden Glove at the 2010 FIFA World Cup [2010_FIFA_World_Cup_chunk_056].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_024",
+      "answer": "Luka Modrić won the Golden Ball at the 2018 FIFA World Cup.[2018_FIFA_World_Cup_chunk_070]",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_025",
+      "answer": "Lionel Messi won the Golden Ball at the 2022 FIFA World Cup [2022_FIFA_World_Cup_chunk_067]. Argentine captain Lionel Messi was voted the tournament's best player, winning his second Golden Ball [2022_FIFA_World_Cup_chunk_003].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_026",
+      "answer": "The 1994 FIFA World Cup had a total attendance of 3,587,538, an average of 68,991 per game [1994_FIFA_World_Cup_chunk_002]. This figure of nearly 3.6 million remains described as the highest total attendance in World Cup history at the time, prior to the 1998 expansion [1994_FIFA_World_Cup_chunk_025]. The record of 3,587,538 stood for 32 years until it was surpassed during the 2026 FIFA World Cup [2026_FIFA_World_Cup_chunk_092].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_027",
+      "answer": "New Zealand was the only undefeated team at the 2010 FIFA World Cup [2010_FIFA_World_Cup_chunk_003].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_028",
+      "answer": "172 goals were scored at the 2022 FIFA World Cup [2022_FIFA_World_Cup_chunk_054].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_029",
+      "answer": "The fastest goal in FIFA World Cup history was scored by Hakan Şükür 10.8 seconds after kick-off, straight from the opening kick-off even though South Korea kicked off [2002_FIFA_World_Cup_chunk_037]. Turkey’s third-place match against South Korea also included this fastest goal, scored 10.8 seconds after kick-off [2002_FIFA_World_Cup_chunk_003].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-100934_v1_hybrid_k5",
+      "question_id": "v1_030",
+      "answer": "The official attendance for the smallest-crowd match at the 1930 FIFA World Cup was 2,459 (though the actual figure is generally accepted to be around 300). [1930_FIFA_World_Cup_chunk_015]",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_001",
+      "answer": "Uruguay won the 1930 FIFA World Cup, defeating Argentina 4–2 in the final [1930_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": "Same text as an earlier labelled answer; label reused."
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_002",
+      "answer": "Brazil won the 1970 FIFA World Cup, defeating Italy 4–1 in the final [1970_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": "Same text as an earlier labelled answer; label reused."
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_003",
+      "answer": "France won the 1998 FIFA World Cup, beating defending champions Brazil 3–0 in the final to win their first title [1998_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": "Same text as an earlier labelled answer; label reused."
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_004",
+      "answer": "Spain won the 2010 FIFA World Cup [2010_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_005",
+      "answer": "Argentina won the 2022 FIFA World Cup, defeating France in the final on penalties after a 3–3 draw following extra time [2022_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_006",
+      "answer": "Uruguay hosted the 1930 FIFA World Cup [1930_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": "Same text as an earlier labelled answer; label reused."
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_007",
+      "answer": "Mexico hosted the 1970 FIFA World Cup [1970_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_008",
+      "answer": "The United States hosted the 1994 FIFA World Cup. [1994_FIFA_World_Cup_chunk_001]",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_009",
+      "answer": "South Africa hosted the 2010 FIFA World Cup [2010_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": "Same text as an earlier labelled answer; label reused."
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_010",
+      "answer": "Qatar hosted the 2022 FIFA World Cup [2022_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_011",
+      "answer": "The 1930 FIFA World Cup final was played in Montevideo, Uruguay; all matches were played in Montevideo, though the evidence does not explicitly specify the final’s stadium. [1930_FIFA_World_Cup_chunk_001]",
+      "answer_label": "partial",
+      "notes": "Names Montevideo, not the stadium of the final (same rule as the Week 5 label)."
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_012",
+      "answer": "The 1974 FIFA World Cup final was played at the Olympiastadion in Munich [1974_FIFA_World_Cup_chunk_001][1974_FIFA_World_Cup_chunk_010].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_013",
+      "answer": "The 1998 FIFA World Cup final was played at the newly built Stade de France in the Parisian commune of Saint-Denis [1998_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_014",
+      "answer": "The 2002 FIFA World Cup final was hosted by Japan at International Stadium in Yokohama [2002_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": "Same text as an earlier labelled answer; label reused."
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_015",
+      "answer": "The 2010 FIFA World Cup final was played at the Soccer City stadium in Johannesburg, South Africa. [2010_FIFA_World_Cup_chunk_001]",
+      "answer_label": "correct",
+      "notes": "Same text as an earlier labelled answer; label reused."
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_016",
+      "answer": "England defeated West Germany 4–2 in the 1966 FIFA World Cup final; the match was level at 2–2 after 90 minutes and went into extra time [1966_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_017",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_018",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_019",
+      "answer": "Spain defeated the Netherlands 1–0 in the 2010 FIFA World Cup final.",
+      "answer_label": "correct",
+      "notes": "Correct, but the answer has no inline citations."
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_020",
+      "answer": "Argentina won the 2022 FIFA World Cup final against France 4–2 on penalties, following a 3–3 draw after extra time [2022_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": "Same text as an earlier labelled answer; label reused."
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_021",
+      "answer": "Portuguese striker Eusébio won the Golden Boot at the 1966 FIFA World Cup, as the tournament's top scorer with nine goals.",
+      "answer_label": "correct",
+      "notes": "Correct, but the answer has no inline citations."
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_022",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_023",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_024",
+      "answer": "Luka Modrić won the Golden Ball at the 2018 FIFA World Cup [2018_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_025",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_026",
+      "answer": "The total attendance at the 1994 FIFA World Cup was 3,587,538.[1994_FIFA_World_Cup_chunk_001]",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_027",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_028",
+      "answer": "There were 172 goals scored at the 2022 FIFA World Cup. [2022_FIFA_World_Cup_chunk_038]",
+      "answer_label": "correct",
+      "notes": "Same text as an earlier labelled answer; label reused."
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_029",
+      "answer": "According to the 2002 tournament summary, the fastest goal in FIFA World Cup history was scored by Hakan Şükür of Turkey against South Korea in the third-place match, 10.8 seconds after kick-off [2002_FIFA_World_Cup_chunk_002][2002_FIFA_World_Cup_chunk_019].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101026_v1_hybrid_k5",
+      "question_id": "v1_030",
+      "answer": "The official attendance was 2,459 (though the actual figure is generally accepted to be around 300). [1930_FIFA_World_Cup_chunk_013]",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101049_v1-on-v2_hybrid_k5",
+      "question_id": "v2_001",
+      "answer": "The 2002 FIFA World Cup was hosted by South Korea and Japan [2002_FIFA_World_Cup_chunk_002]. The 2014 FIFA World Cup was hosted by Brazil [2014_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101049_v1-on-v2_hybrid_k5",
+      "question_id": "v2_002",
+      "answer": "France won the 1998 FIFA World Cup, beating Brazil 3–0 in the final [1998_FIFA_World_Cup_chunk_002]. Spain won the 2010 FIFA World Cup, beating the Netherlands 1–0 after extra time [2010_FIFA_World_Cup_chunk_003].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101049_v1-on-v2_hybrid_k5",
+      "question_id": "v2_003",
+      "answer": "The 1998 final was staged at the Stade de France in the Parisian suburb of Saint-Denis [1998_FIFA_World_Cup_chunk_002], and the final took place in Paris [1998_FIFA_World_Cup_chunk_036]. The 2010 final was played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101049_v1-on-v2_hybrid_k5",
+      "question_id": "v2_004",
+      "answer": "The 1970 FIFA World Cup was hosted by Mexico [1970_FIFA_World_Cup_chunk_002], and the 1994 FIFA World Cup was hosted by the United States [1994_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101049_v1-on-v2_hybrid_k5",
+      "question_id": "v2_005",
+      "answer": "Luka Modrić won the Golden Ball at the 2018 FIFA World Cup [2018_FIFA_World_Cup_chunk_070][2018_FIFA_World_Cup_chunk_003], and Lionel Messi won the Golden Ball at the 2022 FIFA World Cup [2022_FIFA_World_Cup_chunk_067].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101049_v1-on-v2_hybrid_k5",
+      "question_id": "v2_006",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101049_v1-on-v2_hybrid_k5",
+      "question_id": "v2_007",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101049_v1-on-v2_hybrid_k5",
+      "question_id": "v2_008",
+      "answer": "Kylian Mbappé scored more goals as the 2022 Golden Boot winner, with 8 goals [2022_FIFA_World_Cup_chunk_067], compared with Harry Kane’s 6 goals as the 2018 Golden Boot winner [2018_FIFA_World_Cup_chunk_070]. Mbappé scored 2 more goals.",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101049_v1-on-v2_hybrid_k5",
+      "question_id": "v2_009",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101049_v1-on-v2_hybrid_k5",
+      "question_id": "v2_010",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101049_v1-on-v2_hybrid_k5",
+      "question_id": "v2_011",
+      "answer": "Spain won the 2010 tournament, beating the Netherlands 1–0 after extra time [2010_FIFA_World_Cup_chunk_003]. The final was played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101049_v1-on-v2_hybrid_k5",
+      "question_id": "v2_012",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101049_v1-on-v2_hybrid_k5",
+      "question_id": "v2_013",
+      "answer": "The 2018 Golden Ball winner was Luka Modrić [2018_FIFA_World_Cup_chunk_003]. The 2022 Golden Ball winner was Lionel Messi [2022_FIFA_World_Cup_chunk_003].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101049_v1-on-v2_hybrid_k5",
+      "question_id": "v2_014",
+      "answer": "Argentina won the 1986 FIFA World Cup [1986_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101049_v1-on-v2_hybrid_k5",
+      "question_id": "v2_015",
+      "answer": "France hosted the tournament, and Brazil lost the final [1998_FIFA_World_Cup_chunk_002][1998_FIFA_World_Cup_chunk_043].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101049_v1-on-v2_hybrid_k5",
+      "question_id": "v2_016",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101049_v1-on-v2_hybrid_k5",
+      "question_id": "v2_017",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101049_v1-on-v2_hybrid_k5",
+      "question_id": "v2_018",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101049_v1-on-v2_hybrid_k5",
+      "question_id": "v2_019",
+      "answer": "Two of the three World Cups had a Golden Glove winner explicitly identified: 2018, where Thibaut Courtois won the Golden Glove [2018_FIFA_World_Cup_chunk_070], and 2022, where Emiliano Martínez won the Golden Glove [2022_FIFA_World_Cup_chunk_067]. The supplied evidence does not identify a 2010 Golden Glove winner, so the count is 2.",
+      "answer_label": "incorrect",
+      "notes": "Counts two Golden Glove winners; gold is 3 (the 2010 line was not in the evidence)."
+    },
+    {
+      "run_id": "20261117-101049_v1-on-v2_hybrid_k5",
+      "question_id": "v2_020",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_001",
+      "answer": "Uruguay won the 1930 FIFA World Cup, defeating Argentina 4–2 in the final. [1930_FIFA_World_Cup_chunk_001]",
+      "answer_label": "correct",
+      "notes": "Same text as an earlier labelled answer; label reused."
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_002",
+      "answer": "Brazil won the 1970 FIFA World Cup, defeating Italy 4–1 in the final [1970_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": "Same text as an earlier labelled answer; label reused."
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_003",
+      "answer": "France won the 1998 FIFA World Cup, beating defending champions Brazil 3–0 in the final to win their first title. [1998_FIFA_World_Cup_chunk_001]",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_004",
+      "answer": "Spain won the 2010 FIFA World Cup, beating the Netherlands 1–0 after extra time in the final [2010_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": "Same text as an earlier labelled answer; label reused."
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_005",
+      "answer": "Argentina won the 2022 FIFA World Cup, defeating France 4–2 on penalties after a 3–3 draw following extra time. [2022_FIFA_World_Cup_chunk_001]",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_006",
+      "answer": "Uruguay hosted the 1930 FIFA World Cup [1930_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": "Same text as an earlier labelled answer; label reused."
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_007",
+      "answer": "Mexico hosted the 1970 FIFA World Cup [1970_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_008",
+      "answer": "The United States hosted the 1994 FIFA World Cup, which took place from June 17 to July 17, 1994, at nine venues across the country [1994_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_009",
+      "answer": "South Africa hosted the 2010 FIFA World Cup.[2010_FIFA_World_Cup_chunk_001]",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_010",
+      "answer": "Qatar hosted the 2022 FIFA World Cup [2022_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_011",
+      "answer": "The 1930 FIFA World Cup final was played in Montevideo, Uruguay, since all matches of the tournament were played in the Uruguayan capital, Montevideo [1930_FIFA_World_Cup_chunk_001]. The evidence does not specify the exact stadium used for the final; it only notes that the majority of matches were played at the purpose-built Estadio Centenario [1930_FIFA_World_Cup_chunk_001].",
+      "answer_label": "partial",
+      "notes": "Names Montevideo, not the stadium of the final (same rule as the Week 5 label)."
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_012",
+      "answer": "The 1974 FIFA World Cup final was played at the Olympiastadion in Munich [1974_FIFA_World_Cup_chunk_010][1974_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": "Same text as an earlier labelled answer; label reused."
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_013",
+      "answer": "The 1998 FIFA World Cup final was staged at the newly built Stade de France in the Parisian commune of Saint-Denis [1998_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": "Same text as an earlier labelled answer; label reused."
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_014",
+      "answer": "The 2002 FIFA World Cup final match was hosted by Japan at International Stadium in Yokohama [2002_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_015",
+      "answer": "The 2010 FIFA World Cup final was played at the Soccer City stadium in Johannesburg, South Africa's largest city [2010_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_016",
+      "answer": "England defeated West Germany 4–2 in the 1966 FIFA World Cup final [1966_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_017",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_018",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_019",
+      "answer": "Spain defeated the Netherlands 1–0 in the 2010 FIFA World Cup final [2010_FIFA_World_Cup_chunk_022].",
+      "answer_label": "correct",
+      "notes": "Same text as an earlier labelled answer; label reused."
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_020",
+      "answer": "Argentina won the 2022 FIFA World Cup final, defeating title holder France 4–2 on penalties following a 3–3 draw after extra time [2022_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_021",
+      "answer": "Portuguese striker Eusébio won the Golden Boot at the 1966 FIFA World Cup, as the tournament's top scorer with nine goals. [1966_FIFA_World_Cup_chunk_001]",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_022",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_023",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_024",
+      "answer": "Luka Modrić won the Golden Ball at the 2018 FIFA World Cup [2018_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_025",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_026",
+      "answer": "The 1994 FIFA World Cup had a total attendance of 3,587,538, with an average of 68,991 per game. [1994_FIFA_World_Cup_chunk_001]",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_027",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_028",
+      "answer": "172 goals were scored at the 2022 FIFA World Cup [2022_FIFA_World_Cup_chunk_038].",
+      "answer_label": "correct",
+      "notes": "Same text as an earlier labelled answer; label reused."
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_029",
+      "answer": "According to the 2002 tournament summary, the fastest goal in FIFA World Cup history was scored by Turkey’s Hakan Şükür 10.8 seconds after kick-off in the third-place match against South Korea [2002_FIFA_World_Cup_chunk_002][2002_FIFA_World_Cup_chunk_019].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101118_v1_hybrid_k5",
+      "question_id": "v1_030",
+      "answer": "The official attendance for that match was 2,459 (though the actual figure is generally accepted to be around 300) [1930_FIFA_World_Cup_chunk_013].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101131_v1-on-v2_hybrid_k10",
+      "question_id": "v2_001",
+      "answer": "The 2002 FIFA World Cup was held in South Korea and Japan [2002_FIFA_World_Cup_chunk_002]. The 2014 FIFA World Cup took place in Brazil [2014_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101131_v1-on-v2_hybrid_k10",
+      "question_id": "v2_002",
+      "answer": "France won the 1998 FIFA World Cup, beating Brazil 3–0 in the final [1998_FIFA_World_Cup_chunk_002]. Spain won the 2010 FIFA World Cup, beating the Netherlands 1–0 after extra time in the final [2010_FIFA_World_Cup_chunk_003].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101131_v1-on-v2_hybrid_k10",
+      "question_id": "v2_003",
+      "answer": "The 1998 final was staged at the Stade de France in the Parisian suburb of Saint-Denis [1998_FIFA_World_Cup_chunk_002]; it took place in Paris on 12 July 1998 [1998_FIFA_World_Cup_chunk_036]. The 2010 final was played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101131_v1-on-v2_hybrid_k10",
+      "question_id": "v2_004",
+      "answer": "Mexico hosted the 1970 FIFA World Cup [1970_FIFA_World_Cup_chunk_002], and the United States hosted the 1994 FIFA World Cup [1994_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101131_v1-on-v2_hybrid_k10",
+      "question_id": "v2_005",
+      "answer": "Luka Modrić won the Golden Ball at the 2018 FIFA World Cup [2018_FIFA_World_Cup_chunk_070], and Lionel Messi won it at the 2022 FIFA World Cup [2022_FIFA_World_Cup_chunk_067].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101131_v1-on-v2_hybrid_k10",
+      "question_id": "v2_006",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101131_v1-on-v2_hybrid_k10",
+      "question_id": "v2_007",
+      "answer": "The 2002 final had the larger winning margin: Brazil defeated Germany 2–0, a margin of 2 [2002_FIFA_World_Cup_chunk_003], while Spain defeated the Netherlands 1–0 in the 2010 final, a margin of 1 [2010_FIFA_World_Cup_chunk_037].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101131_v1-on-v2_hybrid_k10",
+      "question_id": "v2_008",
+      "answer": "Kylian Mbappé in 2022 scored more goals as Golden Boot winner than Harry Kane in 2018: Mbappé had 8 goals [2022_FIFA_World_Cup_chunk_067], while Kane had 6 goals [2018_FIFA_World_Cup_chunk_070], a difference of 2 goals.",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101131_v1-on-v2_hybrid_k10",
+      "question_id": "v2_009",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101131_v1-on-v2_hybrid_k10",
+      "question_id": "v2_010",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101131_v1-on-v2_hybrid_k10",
+      "question_id": "v2_011",
+      "answer": "Spain won the 2010 tournament, beating the Netherlands 1–0 after extra time [2010_FIFA_World_Cup_chunk_003]. The final was played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101131_v1-on-v2_hybrid_k10",
+      "question_id": "v2_012",
+      "answer": "Brazil won the final held in Yokohama, Japan, defeating Germany 2–0 [2002_FIFA_World_Cup_chunk_038].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101131_v1-on-v2_hybrid_k10",
+      "question_id": "v2_013",
+      "answer": "The 2018 Golden Ball winner was Luka Modrić [2018_FIFA_World_Cup_chunk_070]. The 2022 Golden Ball winner was Lionel Messi [2022_FIFA_World_Cup_chunk_067].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101131_v1-on-v2_hybrid_k10",
+      "question_id": "v2_014",
+      "answer": "Argentina won the 1986 FIFA World Cup, beating West Germany 3–2 in the final [1986_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101131_v1-on-v2_hybrid_k10",
+      "question_id": "v2_015",
+      "answer": "France hosted the 1998 tournament [1998_FIFA_World_Cup_chunk_002], and Brazil lost the final [1998_FIFA_World_Cup_chunk_043].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101131_v1-on-v2_hybrid_k10",
+      "question_id": "v2_016",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101131_v1-on-v2_hybrid_k10",
+      "question_id": "v2_017",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101131_v1-on-v2_hybrid_k10",
+      "question_id": "v2_018",
+      "answer": "The 1970 World Cup had 95 goals [1970_FIFA_World_Cup_chunk_041], the 1998 World Cup had 171 goals [2010_FIFA_World_Cup_chunk_040], and the 2010 World Cup had 145 goals [2010_FIFA_World_Cup_chunk_040]. Combined, that is 95 + 171 + 145 = 411 goals.",
+      "answer_label": "incorrect",
+      "notes": "Sums the tournament totals (95 + 171 + 145) instead of the goals in the three final matches; the question's 'World Cup finals' can also mean the final tournaments (ambiguous question)."
+    },
+    {
+      "run_id": "20261117-101131_v1-on-v2_hybrid_k10",
+      "question_id": "v2_019",
+      "answer": "All 3: the 2010 Golden Glove winner was Iker Casillas [2010_FIFA_World_Cup_chunk_056], the 2018 winner was Thibaut Courtois [2018_FIFA_World_Cup_chunk_070], and the 2022 winner was Emiliano Martínez [2022_FIFA_World_Cup_chunk_067].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101131_v1-on-v2_hybrid_k10",
+      "question_id": "v2_020",
+      "answer": "The 1970 World Cup was hosted by Mexico [2026_FIFA_World_Cup_chunk_002]; the 1998 World Cup was hosted by France [1998_FIFA_World_Cup_chunk_003]; the 2010 World Cup was hosted by South Africa [2010_FIFA_World_Cup_chunk_006]; and the 2022 World Cup was hosted by Qatar [2022_FIFA_World_Cup_chunk_002]. Therefore, four different host countries are represented.",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101222_v2-on-v2_hybrid_k5",
+      "question_id": "v2_001",
+      "answer": "The 2002 FIFA World Cup was hosted by South Korea and Japan [2002_FIFA_World_Cup_chunk_001][2002_FIFA_World_Cup_chunk_002], the first World Cup to be hosted by more than one nation and the first held in Asia [2002_FIFA_World_Cup_chunk_002][2002_FIFA_World_Cup_chunk_004]. The 2014 FIFA World Cup was hosted by Brazil [2014_FIFA_World_Cup_chunk_001][2014_FIFA_World_Cup_chunk_002], which was the fifth time the tournament was held in South America [2014_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101222_v2-on-v2_hybrid_k5",
+      "question_id": "v2_002",
+      "answer": "France won the 1998 FIFA World Cup [1998_FIFA_World_Cup_chunk_001], and Spain won the 2010 FIFA World Cup [2010_FIFA_World_Cup_chunk_003].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101222_v2-on-v2_hybrid_k5",
+      "question_id": "v2_003",
+      "answer": "The 1998 final was staged at the Stade de France in the Parisian suburb of Saint-Denis [1998_FIFA_World_Cup_chunk_002], and the final took place on 12 July 1998 in Paris [1998_FIFA_World_Cup_chunk_036]. The 2010 final was played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101222_v2-on-v2_hybrid_k5",
+      "question_id": "v2_004",
+      "answer": "The 1970 FIFA World Cup was hosted by Mexico [1970_FIFA_World_Cup_chunk_001], and the 1994 FIFA World Cup was hosted by the United States [1994_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": "Same text as an earlier labelled answer; label reused."
+    },
+    {
+      "run_id": "20261117-101222_v2-on-v2_hybrid_k5",
+      "question_id": "v2_005",
+      "answer": "Luka Modrić won the Golden Ball at the 2018 FIFA World Cup [2018_FIFA_World_Cup_chunk_070], and Lionel Messi won it at the 2022 FIFA World Cup [2022_FIFA_World_Cup_chunk_067].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101222_v2-on-v2_hybrid_k5",
+      "question_id": "v2_006",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101222_v2-on-v2_hybrid_k5",
+      "question_id": "v2_007",
+      "answer": "The 2002 final had the larger winning margin: Brazil beat Germany 2–0, a two-goal margin [2002_FIFA_World_Cup_chunk_038]. The 2010 final had a one-goal margin: Spain beat the Netherlands 1–0 after extra time [2010_FIFA_World_Cup_chunk_038].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101222_v2-on-v2_hybrid_k5",
+      "question_id": "v2_008",
+      "answer": "Kylian Mbappé in 2022 scored more Golden Boot goals than Harry Kane in 2018. Kane scored six goals [2018_FIFA_World_Cup_chunk_003], while Mbappé scored eight goals [2022_FIFA_World_Cup_chunk_003], so Mbappé scored two more.",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101222_v2-on-v2_hybrid_k5",
+      "question_id": "v2_009",
+      "answer": "The 1966 final had more goals: England beat West Germany 4–2, for 6 total goals [1966_FIFA_World_Cup_chunk_002], while the 2010 final was Netherlands 0–1 Spain, for 1 total goal [2010_FIFA_World_Cup_chunk_038]. The difference was 5 goals.",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101222_v2-on-v2_hybrid_k5",
+      "question_id": "v2_010",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101222_v2-on-v2_hybrid_k5",
+      "question_id": "v2_011",
+      "answer": "Spain won the 2010 World Cup, beating the Netherlands 1–0 after extra time [2010_FIFA_World_Cup_chunk_003]. The final was played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101222_v2-on-v2_hybrid_k5",
+      "question_id": "v2_012",
+      "answer": "Brazil won the final, which was held in Yokohama, Japan, defeating Germany 2–0 [2002_FIFA_World_Cup_chunk_038].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101222_v2-on-v2_hybrid_k5",
+      "question_id": "v2_013",
+      "answer": "The 2018 Golden Ball winner was Luka Modrić [2018_FIFA_World_Cup_chunk_070]. The 2022 Golden Ball winner was Lionel Messi [2022_FIFA_World_Cup_chunk_067].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101222_v2-on-v2_hybrid_k5",
+      "question_id": "v2_014",
+      "answer": "Argentina won the 1986 FIFA World Cup, defeating West Germany 3–2 in the final at Mexico City's Estadio Azteca; it was Argentina's second title [1986_FIFA_World_Cup_chunk_002]. The tournament summary lists Argentina as champions (2nd title) and West Germany as runners-up [1986_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101222_v2-on-v2_hybrid_k5",
+      "question_id": "v2_015",
+      "answer": "France hosted the 1998 tournament [1998_FIFA_World_Cup_chunk_002]. The team that lost the final was Brazil, who were defeated 3–0 by France [1998_FIFA_World_Cup_chunk_043].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101222_v2-on-v2_hybrid_k5",
+      "question_id": "v2_016",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101222_v2-on-v2_hybrid_k5",
+      "question_id": "v2_017",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101222_v2-on-v2_hybrid_k5",
+      "question_id": "v2_018",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101222_v2-on-v2_hybrid_k5",
+      "question_id": "v2_019",
+      "answer": "Two: the 2018 Golden Glove winner was explicitly identified as Thibaut Courtois [2018_FIFA_World_Cup_chunk_070], and the 2022 Golden Glove winner was explicitly identified as Emiliano Martínez [2022_FIFA_World_Cup_chunk_067]. The supplied evidence does not identify a 2010 Golden Glove winner.",
+      "answer_label": "incorrect",
+      "notes": "Counts two Golden Glove winners; gold is 3 (the 2010 line was not in the evidence)."
+    },
+    {
+      "run_id": "20261117-101222_v2-on-v2_hybrid_k5",
+      "question_id": "v2_020",
+      "answer": "Four different host countries are represented: Mexico hosted in 1970 [1970_FIFA_World_Cup_chunk_001], France hosted in 1998 [1998_FIFA_World_Cup_chunk_001], South Africa hosted in 2010 [2010_FIFA_World_Cup_chunk_001], and Qatar hosted in 2022 [2022_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101349_v1-on-v2_hybrid_k5",
+      "question_id": "v2_001",
+      "answer": "The 2002 FIFA World Cup was hosted by South Korea and Japan [2002_FIFA_World_Cup_chunk_002]. The 2014 FIFA World Cup was hosted by Brazil [2014_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101349_v1-on-v2_hybrid_k5",
+      "question_id": "v2_002",
+      "answer": "France won the 1998 FIFA World Cup by beating Brazil 3–0 in the final [1998_FIFA_World_Cup_chunk_002]. Spain won the 2010 FIFA World Cup by beating the Netherlands 1–0 after extra time [2010_FIFA_World_Cup_chunk_003].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101349_v1-on-v2_hybrid_k5",
+      "question_id": "v2_003",
+      "answer": "The 1998 final was staged at the Stade de France in the Parisian suburb of Saint-Denis [1998_FIFA_World_Cup_chunk_002], and the final took place in Paris [1998_FIFA_World_Cup_chunk_036]. The 2010 final was played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101349_v1-on-v2_hybrid_k5",
+      "question_id": "v2_004",
+      "answer": "The 1970 FIFA World Cup was hosted by Mexico [1970_FIFA_World_Cup_chunk_002]. The 1994 FIFA World Cup was hosted by the United States [1994_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101349_v1-on-v2_hybrid_k5",
+      "question_id": "v2_005",
+      "answer": "Luka Modrić won the Golden Ball at the 2018 FIFA World Cup [2018_FIFA_World_Cup_chunk_070], and Lionel Messi won it at the 2022 FIFA World Cup [2022_FIFA_World_Cup_chunk_067].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101349_v1-on-v2_hybrid_k5",
+      "question_id": "v2_006",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101349_v1-on-v2_hybrid_k5",
+      "question_id": "v2_007",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101349_v1-on-v2_hybrid_k5",
+      "question_id": "v2_008",
+      "answer": "Kylian Mbappé in 2022 scored more goals as Golden Boot winner: he had 8 goals [2022_FIFA_World_Cup_chunk_067], while Harry Kane in 2018 had 6 goals [2018_FIFA_World_Cup_chunk_003], so Mbappé scored 2 more.",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101349_v1-on-v2_hybrid_k5",
+      "question_id": "v2_009",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101349_v1-on-v2_hybrid_k5",
+      "question_id": "v2_010",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101349_v1-on-v2_hybrid_k5",
+      "question_id": "v2_011",
+      "answer": "Spain won the 2010 tournament, beating the Netherlands 1–0 after extra time in the final [2010_FIFA_World_Cup_chunk_003]. The final was played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101349_v1-on-v2_hybrid_k5",
+      "question_id": "v2_012",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101349_v1-on-v2_hybrid_k5",
+      "question_id": "v2_013",
+      "answer": "Luka Modrić was voted the 2018 tournament's best player and awarded the Golden Ball [2018_FIFA_World_Cup_chunk_003]. In 2022, Lionel Messi won the Golden Ball [2022_FIFA_World_Cup_chunk_067].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101349_v1-on-v2_hybrid_k5",
+      "question_id": "v2_014",
+      "answer": "Argentina won the 1986 FIFA World Cup, their second title after winning in 1978, beating West Germany 3–2 in the final at Estadio Azteca in Mexico City [1986_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101349_v1-on-v2_hybrid_k5",
+      "question_id": "v2_015",
+      "answer": "France hosted the tournament [1998_FIFA_World_Cup_chunk_002], and Brazil lost the final to France 3–0 [1998_FIFA_World_Cup_chunk_043].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101349_v1-on-v2_hybrid_k5",
+      "question_id": "v2_016",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101349_v1-on-v2_hybrid_k5",
+      "question_id": "v2_017",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101349_v1-on-v2_hybrid_k5",
+      "question_id": "v2_018",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101349_v1-on-v2_hybrid_k5",
+      "question_id": "v2_019",
+      "answer": "Two: the 2018 Golden Glove winner was Thibaut Courtois [2018_FIFA_World_Cup_chunk_070], and the 2022 Golden Glove winner was Emiliano Martínez [2022_FIFA_World_Cup_chunk_067]. The supplied evidence does not identify a 2010 Golden Glove winner.",
+      "answer_label": "incorrect",
+      "notes": "Counts two Golden Glove winners; gold is 3 (the 2010 line was not in the evidence)."
+    },
+    {
+      "run_id": "20261117-101349_v1-on-v2_hybrid_k5",
+      "question_id": "v2_020",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101435_v1-on-v2_hybrid_k10",
+      "question_id": "v2_001",
+      "answer": "The 2002 FIFA World Cup was held in South Korea and Japan [2002_FIFA_World_Cup_chunk_002]. The 2014 FIFA World Cup took place in Brazil [2014_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101435_v1-on-v2_hybrid_k10",
+      "question_id": "v2_002",
+      "answer": "France won the 1998 FIFA World Cup, beating Brazil 3–0 in the final [1998_FIFA_World_Cup_chunk_002]. Spain won the 2010 FIFA World Cup, beating the Netherlands 1–0 after extra time in the final [2010_FIFA_World_Cup_chunk_003].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101435_v1-on-v2_hybrid_k10",
+      "question_id": "v2_003",
+      "answer": "The 1998 FIFA World Cup final was staged at the Stade de France in the Parisian suburb of Saint-Denis [1998_FIFA_World_Cup_chunk_002], and it took place in Paris on 12 July 1998 [1998_FIFA_World_Cup_chunk_036]. The 2010 FIFA World Cup final was played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101435_v1-on-v2_hybrid_k10",
+      "question_id": "v2_004",
+      "answer": "Mexico hosted the 1970 FIFA World Cup [1970_FIFA_World_Cup_chunk_002], and the United States hosted the 1994 FIFA World Cup [1994_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101435_v1-on-v2_hybrid_k10",
+      "question_id": "v2_005",
+      "answer": "Luka Modrić won the Golden Ball at the 2018 FIFA World Cup [2018_FIFA_World_Cup_chunk_070], and Lionel Messi won the Golden Ball at the 2022 FIFA World Cup [2022_FIFA_World_Cup_chunk_067].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101435_v1-on-v2_hybrid_k10",
+      "question_id": "v2_006",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101435_v1-on-v2_hybrid_k10",
+      "question_id": "v2_007",
+      "answer": "The 2002 final had the larger winning margin: Brazil defeated Germany 2–0 [2002_FIFA_World_Cup_chunk_003], while Spain defeated the Netherlands 1–0 in the 2010 final [2010_FIFA_World_Cup_chunk_037].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101435_v1-on-v2_hybrid_k10",
+      "question_id": "v2_008",
+      "answer": "Kylian Mbappé scored more goals as Golden Boot winner in 2022 than Harry Kane did in 2018. Kane won the 2018 Golden Boot with 6 goals [2018_FIFA_World_Cup_chunk_070], while Mbappé won the 2022 Golden Boot with 8 goals [2022_FIFA_World_Cup_chunk_067], so Mbappé scored 2 more goals [2018_FIFA_World_Cup_chunk_070][2022_FIFA_World_Cup_chunk_067].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101435_v1-on-v2_hybrid_k10",
+      "question_id": "v2_009",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101435_v1-on-v2_hybrid_k10",
+      "question_id": "v2_010",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101435_v1-on-v2_hybrid_k10",
+      "question_id": "v2_011",
+      "answer": "Spain won the 2010 tournament, beating the Netherlands 1–0 after extra time in the final [2010_FIFA_World_Cup_chunk_003]. The final was played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101435_v1-on-v2_hybrid_k10",
+      "question_id": "v2_012",
+      "answer": "Brazil won the final held in Japan, defeating Germany 2–0 in Yokohama [2002_FIFA_World_Cup_chunk_038]. The final match was hosted by Japan at International Stadium in Yokohama [2002_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101435_v1-on-v2_hybrid_k10",
+      "question_id": "v2_013",
+      "answer": "The 2018 Golden Ball winner was Luka Modrić [2018_FIFA_World_Cup_chunk_070]. The 2022 Golden Ball winner was Lionel Messi [2022_FIFA_World_Cup_chunk_067].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101435_v1-on-v2_hybrid_k10",
+      "question_id": "v2_014",
+      "answer": "Argentina won the 1986 FIFA World Cup, their second title after winning in 1978, beating West Germany 3–2 in the final at Mexico City's Estadio Azteca [1986_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101435_v1-on-v2_hybrid_k10",
+      "question_id": "v2_015",
+      "answer": "France hosted the 1998 tournament [1998_FIFA_World_Cup_chunk_002], and Brazil lost the final to France 3–0 [1998_FIFA_World_Cup_chunk_043].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101435_v1-on-v2_hybrid_k10",
+      "question_id": "v2_016",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101435_v1-on-v2_hybrid_k10",
+      "question_id": "v2_017",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101435_v1-on-v2_hybrid_k10",
+      "question_id": "v2_018",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101435_v1-on-v2_hybrid_k10",
+      "question_id": "v2_019",
+      "answer": "All three had an explicitly identified Golden Glove winner: 2010 — Iker Casillas [2010_FIFA_World_Cup_chunk_056]; 2018 — Thibaut Courtois [2018_FIFA_World_Cup_chunk_070]; 2022 — Emiliano Martínez [2022_FIFA_World_Cup_chunk_067]. Therefore, the count is 3.",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101435_v1-on-v2_hybrid_k10",
+      "question_id": "v2_020",
+      "answer": "The 1970 World Cup was hosted by Mexico [2026_FIFA_World_Cup_chunk_002], the 1998 World Cup by France [1998_FIFA_World_Cup_chunk_003], the 2010 World Cup by South Africa [2010_FIFA_World_Cup_chunk_006], and the 2022 World Cup by Qatar [2022_FIFA_World_Cup_chunk_002]. These are four different host countries.",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101520_v2-on-v2_hybrid_k5",
+      "question_id": "v2_001",
+      "answer": "The 2002 FIFA World Cup was hosted by South Korea and Japan [2002_FIFA_World_Cup_chunk_001][2002_FIFA_World_Cup_chunk_004]. The 2014 FIFA World Cup was hosted by Brazil [2014_FIFA_World_Cup_chunk_001][2014_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101520_v2-on-v2_hybrid_k5",
+      "question_id": "v2_002",
+      "answer": "France won the 1998 FIFA World Cup, beating Brazil in the final [1998_FIFA_World_Cup_chunk_001]. Spain won the 2010 FIFA World Cup, beating the Netherlands 1–0 after extra time in the final [2010_FIFA_World_Cup_chunk_003].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101520_v2-on-v2_hybrid_k5",
+      "question_id": "v2_003",
+      "answer": "The 1998 finals tournament was held in France, with the final staged at the Stade de France in the Parisian suburb of Saint-Denis [1998_FIFA_World_Cup_chunk_002]. The 2010 finals tournament was held in South Africa, with the opening and final played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101520_v2-on-v2_hybrid_k5",
+      "question_id": "v2_004",
+      "answer": "The 1970 FIFA World Cup was hosted by Mexico [1970_FIFA_World_Cup_chunk_001]. The 1994 FIFA World Cup was hosted by the United States [1994_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101520_v2-on-v2_hybrid_k5",
+      "question_id": "v2_005",
+      "answer": "Luka Modrić won the Golden Ball at the 2018 FIFA World Cup [2018_FIFA_World_Cup_chunk_070], and Lionel Messi won the Golden Ball at the 2022 FIFA World Cup [2022_FIFA_World_Cup_chunk_067].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101520_v2-on-v2_hybrid_k5",
+      "question_id": "v2_006",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101520_v2-on-v2_hybrid_k5",
+      "question_id": "v2_007",
+      "answer": "The 2002 final had the larger winning margin. Brazil beat Germany 2–0, a margin of two goals [2002_FIFA_World_Cup_chunk_038], while Spain beat the Netherlands 1–0 after extra time in the 2010 final, a margin of one goal [2010_FIFA_World_Cup_chunk_038].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101520_v2-on-v2_hybrid_k5",
+      "question_id": "v2_008",
+      "answer": "Kylian Mbappé scored more goals as the Golden Boot winner in 2022 (8 goals) than Harry Kane did in 2018 (6 goals), by a margin of 2 goals [2022_FIFA_World_Cup_chunk_003] [2018_FIFA_World_Cup_chunk_003].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101520_v2-on-v2_hybrid_k5",
+      "question_id": "v2_009",
+      "answer": "The 1966 final had more goals: England defeated West Germany 4–2, for 6 total goals [1966_FIFA_World_Cup_chunk_002], while Spain defeated the Netherlands 1–0 in the 2010 final, for 1 total goal [2010_FIFA_World_Cup_chunk_037]. The difference was 5 goals.",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101520_v2-on-v2_hybrid_k5",
+      "question_id": "v2_010",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101520_v2-on-v2_hybrid_k5",
+      "question_id": "v2_011",
+      "answer": "Spain won the 2010 World Cup [2010_FIFA_World_Cup_chunk_003], and the final was played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101520_v2-on-v2_hybrid_k5",
+      "question_id": "v2_012",
+      "answer": "Brazil won the final held in Japan, defeating Germany 2–0 [2002_FIFA_World_Cup_chunk_038]. The final was hosted by Japan at International Stadium in Yokohama [2002_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101520_v2-on-v2_hybrid_k5",
+      "question_id": "v2_013",
+      "answer": "The 2018 World Cup opening match was between hosts Russia and Saudi Arabia [2018_FIFA_World_Cup_chunk_036]. The 2018 Golden Ball winner was Luka Modrić [2018_FIFA_World_Cup_chunk_070]. The 2022 Golden Ball winner was Lionel Messi [2022_FIFA_World_Cup_chunk_067].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101520_v2-on-v2_hybrid_k5",
+      "question_id": "v2_014",
+      "answer": "Argentina won the 1986 FIFA World Cup [1986_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101520_v2-on-v2_hybrid_k5",
+      "question_id": "v2_015",
+      "answer": "France hosted the 1998 tournament [1998_FIFA_World_Cup_chunk_002]. The final, held at the Stade de France in Saint-Denis, was lost by Brazil, who were defeated 3–0 by France [1998_FIFA_World_Cup_chunk_044].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101520_v2-on-v2_hybrid_k5",
+      "question_id": "v2_016",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101520_v2-on-v2_hybrid_k5",
+      "question_id": "v2_017",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101520_v2-on-v2_hybrid_k5",
+      "question_id": "v2_018",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101520_v2-on-v2_hybrid_k5",
+      "question_id": "v2_019",
+      "answer": "All three World Cups had a Golden Glove winner explicitly identified: 2010 — Iker Casillas [2010_FIFA_World_Cup_chunk_056]; 2018 — Thibaut Courtois [2018_FIFA_World_Cup_chunk_070]; 2022 — Emiliano Martínez [2022_FIFA_World_Cup_chunk_067].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-101520_v2-on-v2_hybrid_k5",
+      "question_id": "v2_020",
+      "answer": "Four different host countries: Mexico (1970), France (1998), South Africa (2010), and Qatar (2022).",
+      "answer_label": "correct",
+      "notes": "Correct, but the answer has no inline citations."
+    }
+  ],
+  "reviewed_on": "2026-11-17"
+}

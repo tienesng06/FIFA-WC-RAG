@@ -94,6 +94,11 @@ pip install -r requirements.txt
 ```bash
 # 1. Parse and chunk the corpus (reads from data/raw/)
 python scripts/build_corpus.py --config configs/corpus.yaml
+#    corpus v1.1: same 23 articles from Wikipedia HTML (tables, infobox, match boxes kept),
+#    sentence-aware chunks with a "<title> — <section>" header; then build indices with --corpus-version v1.1
+python scripts/build_corpus.py --config configs/corpus_v1_1.yaml
+python -m scripts.compare_corpus_coverage --corpora v1 v1.1   # answer-fact coverage, no LLM calls
+python -m scripts.audit_corpus --corpus-version v1.1             # consistency audit of structured facts
 
 # 2. Build retrieval indices
 python scripts/build_index.py --method bm25  --config configs/retrieval.yaml
