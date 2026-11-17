@@ -57,7 +57,8 @@ This project designs, implements, and systematically evaluates a Retrieval-Augme
 │   ├── build_corpus.py      # Phase 1: load → clean → chunk
 │   ├── build_index.py       # Phase 3: build BM25 / dense index
 │   ├── run_rag.py           # Phase 4 & 7: run pipeline on benchmark
-│   └── evaluate.py          # Phase 5 & 8: compute all metrics
+│   ├── evaluate.py          # Phase 5: V1 metrics
+│   └── evaluate_v2.py       # Phase 8: V1 vs V2 on benchmark V2 (all-support)
 ├── configs/                 # YAML configuration files
 │   ├── corpus.yaml
 │   ├── retrieval.yaml
@@ -109,6 +110,7 @@ python -m scripts.run_rag --pipeline v2
 
 # 5. Evaluate
 python scripts/evaluate.py --config configs/eval.yaml
+python -m scripts.evaluate_v2 --config configs/eval_v2.yaml   # V1 vs V2 on benchmark V2
 ```
 
 ## Implementation Plan
