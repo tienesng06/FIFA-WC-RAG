@@ -1,0 +1,253 @@
+{
+  "schema_version": "answer-facts-1",
+  "benchmark": "benchmark/v2/questions.json",
+  "purpose": "Corpus-independent proxy for evidence coverage: each needed fact is (year, regex). A fact is covered when a retrieved chunk from that year's article, or a chunk mentioning the year, matches the regex (case-sensitive). Used to compare corpora before gold passages are remapped (scripts/compare_corpus_coverage.py). Written from the benchmark's gold_answer and notes, not from system output. Final scores match either team order (match boxes list home team first).",
+  "annotator": "claude-draft",
+  "review_status": "draft: pending human review by Member B",
+  "facts": {
+    "v2_001": [
+      [
+        2002,
+        "Japan"
+      ],
+      [
+        2014,
+        "Brazil"
+      ]
+    ],
+    "v2_002": [
+      [
+        1998,
+        "France[^.]{0,80}(won|beat|defeated|title)|Champions: France|won by host country France"
+      ],
+      [
+        2010,
+        "Spain[^.]{0,80}(won|beat|defeated|title)|Champions: Spain"
+      ]
+    ],
+    "v2_003": [
+      [
+        1998,
+        "Stade de France"
+      ],
+      [
+        2010,
+        "Soccer City"
+      ]
+    ],
+    "v2_004": [
+      [
+        1970,
+        "Mexico"
+      ],
+      [
+        1994,
+        "United States"
+      ]
+    ],
+    "v2_005": [
+      [
+        2018,
+        "Modrić[^.]{0,80}Golden Ball|Golden Ball[^.]{0,40}Modrić|Best player: Luka Modrić"
+      ],
+      [
+        2022,
+        "Messi[^.]{0,80}Golden Ball|Golden Ball[^.]{0,40}Messi|Best player: Lionel Messi"
+      ]
+    ],
+    "v2_006": [
+      [
+        1970,
+        "[Ff]inal[\\s\\S]{0,200}(?:4–1|1–4)|(?:4–1|1–4)[\\s\\S]{0,200}[Ff]inal"
+      ],
+      [
+        1998,
+        "[Ff]inal[\\s\\S]{0,200}(?:3–0|0–3)|(?:3–0|0–3)[\\s\\S]{0,200}[Ff]inal"
+      ]
+    ],
+    "v2_007": [
+      [
+        2002,
+        "[Ff]inal[\\s\\S]{0,200}(?:2–0|0–2)|(?:2–0|0–2)[\\s\\S]{0,200}[Ff]inal"
+      ],
+      [
+        2010,
+        "[Ff]inal[\\s\\S]{0,200}(?:1–0|0–1)|(?:1–0|0–1)[\\s\\S]{0,200}[Ff]inal"
+      ]
+    ],
+    "v2_008": [
+      [
+        2018,
+        "Kane[^.]{0,80}(six|6 goals)|6 goals: Harry Kane|Top scorer: Harry Kane"
+      ],
+      [
+        2022,
+        "Mbappé[^.]{0,80}(eight|8 goals)|8 goals: Kylian Mbappé|Top scorer: Kylian Mbappé|scored the most goals \\(eight\\)"
+      ]
+    ],
+    "v2_009": [
+      [
+        1966,
+        "[Ff]inal[\\s\\S]{0,200}(?:4–2|2–4)|(?:4–2|2–4)[\\s\\S]{0,200}[Ff]inal"
+      ],
+      [
+        2010,
+        "[Ff]inal[\\s\\S]{0,200}(?:1–0|0–1)|(?:1–0|0–1)[\\s\\S]{0,200}[Ff]inal"
+      ]
+    ],
+    "v2_010": [
+      [
+        1982,
+        "146"
+      ],
+      [
+        2022,
+        "172"
+      ]
+    ],
+    "v2_011": [
+      [
+        2010,
+        "Spain[^.]{0,80}(won|beat|defeated|title)|Champions: Spain"
+      ],
+      [
+        2010,
+        "Soccer City"
+      ]
+    ],
+    "v2_012": [
+      [
+        2002,
+        "Yokohama"
+      ],
+      [
+        2002,
+        "Brazil[^.]{0,80}(won|2–0|claimed|title)|Champions: Brazil"
+      ]
+    ],
+    "v2_013": [
+      [
+        2018,
+        "Modrić[^.]{0,80}Golden Ball|Golden Ball[^.]{0,40}Modrić|Best player: Luka Modrić"
+      ],
+      [
+        2022,
+        "Messi[^.]{0,80}Golden Ball|Golden Ball[^.]{0,40}Messi|Best player: Lionel Messi"
+      ]
+    ],
+    "v2_014": [
+      [
+        1986,
+        "Argentina[^.]{0,80}(won|beat|title)|Champions: Argentina|won by Argentina"
+      ]
+    ],
+    "v2_015": [
+      [
+        1998,
+        "hosts?[^.]{0,40}France|France[^.]{0,60}host|Host country: France|held in France"
+      ],
+      [
+        1998,
+        "Brazil[^.]{0,80}(3–0|final|Runners-up)|Runners-up: Brazil"
+      ]
+    ],
+    "v2_016": [
+      [
+        1998,
+        "won by host country France|Champions: France|France[^.]{0,80}(won|beat)"
+      ],
+      [
+        2010,
+        "Spain[^.]{0,80}(won|beat|title)|Champions: Spain"
+      ],
+      [
+        2010,
+        "South Africa"
+      ],
+      [
+        2018,
+        "France[^.]{0,80}(won|beat|claiming)|Champions: France"
+      ],
+      [
+        2018,
+        "Russia"
+      ],
+      [
+        2022,
+        "Argentina[^.]{0,80}(won|beat|title)|Champions: Argentina"
+      ],
+      [
+        2022,
+        "Qatar"
+      ]
+    ],
+    "v2_017": [
+      [
+        1966,
+        "[Ff]inal[\\s\\S]{0,200}(?:4–2|2–4)|(?:4–2|2–4)[\\s\\S]{0,200}[Ff]inal"
+      ],
+      [
+        1970,
+        "[Ff]inal[\\s\\S]{0,200}(?:4–1|1–4)|(?:4–1|1–4)[\\s\\S]{0,200}[Ff]inal"
+      ],
+      [
+        1998,
+        "[Ff]inal[\\s\\S]{0,200}(?:3–0|0–3)|(?:3–0|0–3)[\\s\\S]{0,200}[Ff]inal"
+      ],
+      [
+        2010,
+        "[Ff]inal[\\s\\S]{0,200}(?:1–0|0–1)|(?:1–0|0–1)[\\s\\S]{0,200}[Ff]inal"
+      ],
+      [
+        2022,
+        "[Ff]inal[\\s\\S]{0,300}(penalt|shoot-out)|(penalt|shoot-out)[\\s\\S]{0,300}[Ff]inal"
+      ]
+    ],
+    "v2_018": [
+      [
+        1970,
+        "[Ff]inal[\\s\\S]{0,200}(?:4–1|1–4)|(?:4–1|1–4)[\\s\\S]{0,200}[Ff]inal"
+      ],
+      [
+        1998,
+        "[Ff]inal[\\s\\S]{0,200}(?:3–0|0–3)|(?:3–0|0–3)[\\s\\S]{0,200}[Ff]inal"
+      ],
+      [
+        2010,
+        "[Ff]inal[\\s\\S]{0,200}(?:1–0|0–1)|(?:1–0|0–1)[\\s\\S]{0,200}[Ff]inal"
+      ]
+    ],
+    "v2_019": [
+      [
+        2010,
+        "Golden Glove[^.]{0,60}Casillas|Casillas[^.]{0,60}Golden Glove"
+      ],
+      [
+        2018,
+        "Golden Glove[^.]{0,60}Courtois|Courtois[^.]{0,60}Golden Glove"
+      ],
+      [
+        2022,
+        "Martínez[^.]{0,60}Golden Glove|Golden Glove[^.]{0,60}Martínez"
+      ]
+    ],
+    "v2_020": [
+      [
+        1970,
+        "Mexico"
+      ],
+      [
+        1998,
+        "France"
+      ],
+      [
+        2010,
+        "South Africa"
+      ],
+      [
+        2022,
+        "Qatar"
+      ]
+    ]
+  }
+}

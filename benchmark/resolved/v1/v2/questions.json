@@ -1,0 +1,814 @@
+[
+  {
+    "id": "v2_001",
+    "question": "Which countries hosted the 2002 and 2014 FIFA World Cups?",
+    "question_type": "multi_document",
+    "gold_answer": "South Korea and Japan hosted 2002; Brazil hosted 2014",
+    "accepted_answers": [
+      "South Korea and Japan hosted 2002; Brazil hosted 2014",
+      "2002: South Korea and Japan; 2014: Brazil"
+    ],
+    "gold_documents": [
+      "2002_FIFA_World_Cup",
+      "2014_FIFA_World_Cup"
+    ],
+    "gold_passages": [
+      "2002_FIFA_World_Cup_chunk_001",
+      "2014_FIFA_World_Cup_chunk_001"
+    ],
+    "num_hops": 1,
+    "notes": "The answer must identify both hosts for 2002 and the host for 2014.",
+    "gold_passage_groups": [
+      [
+        "2002_FIFA_World_Cup_chunk_001",
+        "2002_FIFA_World_Cup_chunk_003"
+      ],
+      [
+        "2014_FIFA_World_Cup_chunk_001",
+        "2014_FIFA_World_Cup_chunk_003"
+      ]
+    ],
+    "acceptable_passages": [
+      "2002_FIFA_World_Cup_chunk_001",
+      "2002_FIFA_World_Cup_chunk_003",
+      "2014_FIFA_World_Cup_chunk_001",
+      "2014_FIFA_World_Cup_chunk_003"
+    ]
+  },
+  {
+    "id": "v2_002",
+    "question": "Which teams won the 1998 and 2010 FIFA World Cups?",
+    "question_type": "multi_document",
+    "gold_answer": "France won 1998 and Spain won 2010",
+    "accepted_answers": [
+      "France won 1998 and Spain won 2010",
+      "1998: France; 2010: Spain"
+    ],
+    "gold_documents": [
+      "1998_FIFA_World_Cup",
+      "2010_FIFA_World_Cup"
+    ],
+    "gold_passages": [
+      "1998_FIFA_World_Cup_chunk_001",
+      "2010_FIFA_World_Cup_chunk_001"
+    ],
+    "num_hops": 1,
+    "notes": "",
+    "gold_passage_groups": [
+      [
+        "1998_FIFA_World_Cup_chunk_001",
+        "1998_FIFA_World_Cup_chunk_029",
+        "1986_FIFA_World_Cup_chunk_006"
+      ],
+      [
+        "2010_FIFA_World_Cup_chunk_001",
+        "2010_FIFA_World_Cup_chunk_022",
+        "1986_FIFA_World_Cup_chunk_006",
+        "2002_FIFA_World_Cup_chunk_005",
+        "1974_FIFA_World_Cup_chunk_010"
+      ]
+    ],
+    "acceptable_passages": [
+      "1998_FIFA_World_Cup_chunk_001",
+      "1998_FIFA_World_Cup_chunk_029",
+      "1986_FIFA_World_Cup_chunk_006",
+      "2010_FIFA_World_Cup_chunk_001",
+      "2010_FIFA_World_Cup_chunk_022",
+      "2002_FIFA_World_Cup_chunk_005",
+      "1974_FIFA_World_Cup_chunk_010"
+    ]
+  },
+  {
+    "id": "v2_003",
+    "question": "Where were the finals of the 1998 and 2010 FIFA World Cups played?",
+    "question_type": "multi_document",
+    "gold_answer": "The 1998 final was at Stade de France in Saint-Denis, and the 2010 final was at Soccer City in Johannesburg",
+    "accepted_answers": [
+      "The 1998 final was at Stade de France in Saint-Denis, and the 2010 final was at Soccer City in Johannesburg",
+      "1998: Stade de France; 2010: Soccer City, Johannesburg"
+    ],
+    "gold_documents": [
+      "1998_FIFA_World_Cup",
+      "2010_FIFA_World_Cup"
+    ],
+    "gold_passages": [
+      "1998_FIFA_World_Cup_chunk_029",
+      "2010_FIFA_World_Cup_chunk_022"
+    ],
+    "num_hops": 1,
+    "notes": "",
+    "gold_passage_groups": [
+      [
+        "1998_FIFA_World_Cup_chunk_029",
+        "1998_FIFA_World_Cup_chunk_001"
+      ],
+      [
+        "2010_FIFA_World_Cup_chunk_022",
+        "2010_FIFA_World_Cup_chunk_001"
+      ]
+    ],
+    "acceptable_passages": [
+      "1998_FIFA_World_Cup_chunk_029",
+      "1998_FIFA_World_Cup_chunk_001",
+      "2010_FIFA_World_Cup_chunk_022",
+      "2010_FIFA_World_Cup_chunk_001"
+    ]
+  },
+  {
+    "id": "v2_004",
+    "question": "Which countries hosted the 1970 and 1994 FIFA World Cups?",
+    "question_type": "multi_document",
+    "gold_answer": "Mexico hosted 1970 and the United States hosted 1994",
+    "accepted_answers": [
+      "Mexico hosted 1970 and the United States hosted 1994",
+      "1970: Mexico; 1994: United States",
+      "1970: Mexico; 1994: USA"
+    ],
+    "gold_documents": [
+      "1970_FIFA_World_Cup",
+      "1994_FIFA_World_Cup"
+    ],
+    "gold_passages": [
+      "1970_FIFA_World_Cup_chunk_001",
+      "1994_FIFA_World_Cup_chunk_001"
+    ],
+    "num_hops": 1,
+    "notes": "USA is accepted as an alias for United States.",
+    "gold_passage_groups": [
+      [
+        "1970_FIFA_World_Cup_chunk_001",
+        "1970_FIFA_World_Cup_chunk_003",
+        "1986_FIFA_World_Cup_chunk_001",
+        "2026_FIFA_World_Cup_chunk_001"
+      ],
+      [
+        "1994_FIFA_World_Cup_chunk_001"
+      ]
+    ],
+    "acceptable_passages": [
+      "1970_FIFA_World_Cup_chunk_001",
+      "1970_FIFA_World_Cup_chunk_003",
+      "1986_FIFA_World_Cup_chunk_001",
+      "2026_FIFA_World_Cup_chunk_001",
+      "1994_FIFA_World_Cup_chunk_001"
+    ]
+  },
+  {
+    "id": "v2_005",
+    "question": "Who won the Golden Ball at the 2018 and 2022 FIFA World Cups?",
+    "question_type": "multi_document",
+    "gold_answer": "Luka Modrić won it in 2018 and Lionel Messi won it in 2022",
+    "accepted_answers": [
+      "Luka Modrić won it in 2018 and Lionel Messi won it in 2022",
+      "2018: Luka Modric; 2022: Lionel Messi"
+    ],
+    "gold_documents": [
+      "2018_FIFA_World_Cup",
+      "2022_FIFA_World_Cup"
+    ],
+    "gold_passages": [
+      "2018_FIFA_World_Cup_chunk_001",
+      "2022_FIFA_World_Cup_chunk_002"
+    ],
+    "num_hops": 1,
+    "notes": "Accent-free Modric is accepted.",
+    "gold_passage_groups": [
+      [
+        "2018_FIFA_World_Cup_chunk_001",
+        "2018_FIFA_World_Cup_chunk_002"
+      ],
+      [
+        "2022_FIFA_World_Cup_chunk_002"
+      ]
+    ],
+    "acceptable_passages": [
+      "2018_FIFA_World_Cup_chunk_001",
+      "2018_FIFA_World_Cup_chunk_002",
+      "2022_FIFA_World_Cup_chunk_002"
+    ]
+  },
+  {
+    "id": "v2_006",
+    "question": "Which final had more total goals, the 1970 final or the 1998 final, and by how many?",
+    "question_type": "comparison",
+    "gold_answer": "The 1970 final had more goals, 5 compared with 3, by a difference of 2",
+    "accepted_answers": [
+      "The 1970 final had more goals, 5 compared with 3, by a difference of 2",
+      "1970 by 2 goals"
+    ],
+    "gold_documents": [
+      "1970_FIFA_World_Cup",
+      "1998_FIFA_World_Cup"
+    ],
+    "gold_passages": [
+      "1970_FIFA_World_Cup_chunk_001",
+      "1998_FIFA_World_Cup_chunk_001"
+    ],
+    "num_hops": 1,
+    "notes": "1970: Brazil 4–1 Italy; 1998: France 3–0 Brazil.",
+    "gold_passage_groups": [
+      [
+        "1970_FIFA_World_Cup_chunk_001",
+        "1970_FIFA_World_Cup_chunk_017"
+      ],
+      [
+        "1998_FIFA_World_Cup_chunk_001",
+        "1998_FIFA_World_Cup_chunk_029"
+      ]
+    ],
+    "acceptable_passages": [
+      "1970_FIFA_World_Cup_chunk_001",
+      "1970_FIFA_World_Cup_chunk_017",
+      "1998_FIFA_World_Cup_chunk_001",
+      "1998_FIFA_World_Cup_chunk_029"
+    ]
+  },
+  {
+    "id": "v2_007",
+    "question": "Which final had the larger winning margin, the 2002 final or the 2010 final, and what were the margins?",
+    "question_type": "comparison",
+    "gold_answer": "The 2002 final had the larger margin: Brazil won 2–0, while Spain won 1–0 in 2010",
+    "accepted_answers": [
+      "The 2002 final had the larger margin: Brazil won 2–0, while Spain won 1–0 in 2010",
+      "2002 by 2 goals versus 2010 by 1 goal"
+    ],
+    "gold_documents": [
+      "2002_FIFA_World_Cup",
+      "2010_FIFA_World_Cup"
+    ],
+    "gold_passages": [
+      "2002_FIFA_World_Cup_chunk_001",
+      "2010_FIFA_World_Cup_chunk_001"
+    ],
+    "num_hops": 1,
+    "notes": "",
+    "gold_passage_groups": [
+      [
+        "2002_FIFA_World_Cup_chunk_001"
+      ],
+      [
+        "2010_FIFA_World_Cup_chunk_001",
+        "2010_FIFA_World_Cup_chunk_022"
+      ]
+    ],
+    "acceptable_passages": [
+      "2002_FIFA_World_Cup_chunk_001",
+      "2010_FIFA_World_Cup_chunk_001",
+      "2010_FIFA_World_Cup_chunk_022"
+    ]
+  },
+  {
+    "id": "v2_008",
+    "question": "Who scored more goals as Golden Boot winner: Harry Kane in 2018 or Kylian Mbappé in 2022, and by how many?",
+    "question_type": "comparison",
+    "gold_answer": "Kylian Mbappé scored more, with 8 goals compared with Harry Kane's 6, a difference of 2",
+    "accepted_answers": [
+      "Kylian Mbappé scored more, with 8 goals compared with Harry Kane's 6, a difference of 2",
+      "Mbappe by 2 goals",
+      "Mbappé by 2 goals"
+    ],
+    "gold_documents": [
+      "2018_FIFA_World_Cup",
+      "2022_FIFA_World_Cup"
+    ],
+    "gold_passages": [
+      "2018_FIFA_World_Cup_chunk_001",
+      "2022_FIFA_World_Cup_chunk_001"
+    ],
+    "num_hops": 1,
+    "notes": "Accent-free Mbappe is accepted.",
+    "gold_passage_groups": [
+      [
+        "2018_FIFA_World_Cup_chunk_001",
+        "2018_FIFA_World_Cup_chunk_002"
+      ],
+      [
+        "2022_FIFA_World_Cup_chunk_001",
+        "2022_FIFA_World_Cup_chunk_002"
+      ]
+    ],
+    "acceptable_passages": [
+      "2018_FIFA_World_Cup_chunk_001",
+      "2018_FIFA_World_Cup_chunk_002",
+      "2022_FIFA_World_Cup_chunk_001",
+      "2022_FIFA_World_Cup_chunk_002"
+    ]
+  },
+  {
+    "id": "v2_009",
+    "question": "Which final had more goals, the 1966 final or the 2010 final, and what was the difference?",
+    "question_type": "comparison",
+    "gold_answer": "The 1966 final had more goals, 6 compared with 1, by a difference of 5",
+    "accepted_answers": [
+      "The 1966 final had more goals, 6 compared with 1, by a difference of 5",
+      "1966 by 5 goals"
+    ],
+    "gold_documents": [
+      "1966_FIFA_World_Cup",
+      "2010_FIFA_World_Cup"
+    ],
+    "gold_passages": [
+      "1966_FIFA_World_Cup_chunk_001",
+      "2010_FIFA_World_Cup_chunk_001"
+    ],
+    "num_hops": 1,
+    "notes": "1966: England 4–2 West Germany; 2010: Spain 1–0 Netherlands.",
+    "gold_passage_groups": [
+      [
+        "1966_FIFA_World_Cup_chunk_001"
+      ],
+      [
+        "2010_FIFA_World_Cup_chunk_001",
+        "2010_FIFA_World_Cup_chunk_022"
+      ]
+    ],
+    "acceptable_passages": [
+      "1966_FIFA_World_Cup_chunk_001",
+      "2010_FIFA_World_Cup_chunk_001",
+      "2010_FIFA_World_Cup_chunk_022"
+    ]
+  },
+  {
+    "id": "v2_010",
+    "question": "Which tournament recorded more goals, 1982 or 2022, and by how many goals?",
+    "question_type": "comparison",
+    "gold_answer": "2022 recorded more goals: 172 compared with 146 in 1982, a difference of 26",
+    "accepted_answers": [
+      "2022 recorded more goals: 172 compared with 146 in 1982, a difference of 26",
+      "2022 by 26 goals"
+    ],
+    "gold_documents": [
+      "1982_FIFA_World_Cup",
+      "2022_FIFA_World_Cup"
+    ],
+    "gold_passages": [
+      "1982_FIFA_World_Cup_chunk_022",
+      "2022_FIFA_World_Cup_chunk_038"
+    ],
+    "num_hops": 1,
+    "notes": "",
+    "gold_passage_groups": [
+      [
+        "1982_FIFA_World_Cup_chunk_022"
+      ],
+      [
+        "2022_FIFA_World_Cup_chunk_038",
+        "2022_FIFA_World_Cup_chunk_002"
+      ]
+    ],
+    "acceptable_passages": [
+      "1982_FIFA_World_Cup_chunk_022",
+      "2022_FIFA_World_Cup_chunk_038",
+      "2022_FIFA_World_Cup_chunk_002"
+    ]
+  },
+  {
+    "id": "v2_011",
+    "question": "The 2010 World Cup was hosted by South Africa. Which team won that tournament and where was the final played?",
+    "question_type": "multi_hop",
+    "gold_answer": "Spain won it, and the final was played at Soccer City in Johannesburg",
+    "accepted_answers": [
+      "Spain won it, and the final was played at Soccer City in Johannesburg",
+      "Spain; Soccer City, Johannesburg"
+    ],
+    "gold_documents": [
+      "2010_FIFA_World_Cup"
+    ],
+    "gold_passages": [
+      "2010_FIFA_World_Cup_chunk_001",
+      "2010_FIFA_World_Cup_chunk_022"
+    ],
+    "num_hops": 2,
+    "notes": "The host identifies the tournament; the answer then requires the champion and final venue.",
+    "gold_passage_groups": [
+      [
+        "2010_FIFA_World_Cup_chunk_001",
+        "2010_FIFA_World_Cup_chunk_022",
+        "1986_FIFA_World_Cup_chunk_006",
+        "2002_FIFA_World_Cup_chunk_005",
+        "1974_FIFA_World_Cup_chunk_010"
+      ],
+      [
+        "2010_FIFA_World_Cup_chunk_022",
+        "2010_FIFA_World_Cup_chunk_001"
+      ]
+    ],
+    "acceptable_passages": [
+      "2010_FIFA_World_Cup_chunk_001",
+      "2010_FIFA_World_Cup_chunk_022",
+      "1986_FIFA_World_Cup_chunk_006",
+      "2002_FIFA_World_Cup_chunk_005",
+      "1974_FIFA_World_Cup_chunk_010"
+    ]
+  },
+  {
+    "id": "v2_012",
+    "question": "Japan co-hosted the 2002 World Cup with South Korea. Which team won the final held in Japan?",
+    "question_type": "multi_hop",
+    "gold_answer": "Brazil",
+    "accepted_answers": [
+      "Brazil"
+    ],
+    "gold_documents": [
+      "2002_FIFA_World_Cup"
+    ],
+    "gold_passages": [
+      "2002_FIFA_World_Cup_chunk_001",
+      "2002_FIFA_World_Cup_chunk_020"
+    ],
+    "num_hops": 2,
+    "notes": "The co-host and final-host facts identify the relevant final before retrieving its winner.",
+    "gold_passage_groups": [
+      [
+        "2002_FIFA_World_Cup_chunk_001",
+        "2002_FIFA_World_Cup_chunk_003"
+      ],
+      [
+        "2002_FIFA_World_Cup_chunk_001",
+        "2002_FIFA_World_Cup_chunk_015",
+        "2002_FIFA_World_Cup_chunk_020"
+      ],
+      [
+        "2002_FIFA_World_Cup_chunk_020",
+        "2002_FIFA_World_Cup_chunk_001"
+      ]
+    ],
+    "acceptable_passages": [
+      "2002_FIFA_World_Cup_chunk_001",
+      "2002_FIFA_World_Cup_chunk_003",
+      "2002_FIFA_World_Cup_chunk_015",
+      "2002_FIFA_World_Cup_chunk_020"
+    ]
+  },
+  {
+    "id": "v2_013",
+    "question": "The 2018 Golden Ball winner played in the tournament hosted by Russia. Who was that player, and who won the same award in 2022?",
+    "question_type": "multi_hop",
+    "gold_answer": "Luka Modrić won the 2018 Golden Ball, and Lionel Messi won it in 2022",
+    "accepted_answers": [
+      "Luka Modrić won the 2018 Golden Ball, and Lionel Messi won it in 2022",
+      "2018: Luka Modric; 2022: Lionel Messi"
+    ],
+    "gold_documents": [
+      "2018_FIFA_World_Cup",
+      "2022_FIFA_World_Cup"
+    ],
+    "gold_passages": [
+      "2018_FIFA_World_Cup_chunk_001",
+      "2022_FIFA_World_Cup_chunk_002"
+    ],
+    "num_hops": 2,
+    "notes": "Accent-free Modric is accepted.",
+    "gold_passage_groups": [
+      [
+        "2018_FIFA_World_Cup_chunk_001"
+      ],
+      [
+        "2018_FIFA_World_Cup_chunk_001",
+        "2018_FIFA_World_Cup_chunk_002"
+      ],
+      [
+        "2022_FIFA_World_Cup_chunk_002"
+      ]
+    ],
+    "acceptable_passages": [
+      "2018_FIFA_World_Cup_chunk_001",
+      "2018_FIFA_World_Cup_chunk_002",
+      "2022_FIFA_World_Cup_chunk_002"
+    ]
+  },
+  {
+    "id": "v2_014",
+    "question": "Mexico hosted the 1970 World Cup and later hosted the 1986 World Cup. Who won the 1986 tournament?",
+    "question_type": "multi_hop",
+    "gold_answer": "Argentina",
+    "accepted_answers": [
+      "Argentina"
+    ],
+    "gold_documents": [
+      "1970_FIFA_World_Cup",
+      "1986_FIFA_World_Cup"
+    ],
+    "gold_passages": [
+      "1970_FIFA_World_Cup_chunk_001",
+      "1986_FIFA_World_Cup_chunk_001"
+    ],
+    "num_hops": 2,
+    "notes": "The 1986 passage links Mexico to the earlier 1970 hosting fact and states the 1986 winner.",
+    "gold_passage_groups": [
+      [
+        "1970_FIFA_World_Cup_chunk_001",
+        "1970_FIFA_World_Cup_chunk_003",
+        "1986_FIFA_World_Cup_chunk_001",
+        "2026_FIFA_World_Cup_chunk_001"
+      ],
+      [
+        "1986_FIFA_World_Cup_chunk_001"
+      ]
+    ],
+    "acceptable_passages": [
+      "1970_FIFA_World_Cup_chunk_001",
+      "1970_FIFA_World_Cup_chunk_003",
+      "1986_FIFA_World_Cup_chunk_001",
+      "2026_FIFA_World_Cup_chunk_001"
+    ]
+  },
+  {
+    "id": "v2_015",
+    "question": "The 1998 final was played at Stade de France. Which country hosted that tournament and which team lost the final?",
+    "question_type": "multi_hop",
+    "gold_answer": "France hosted it, and Brazil lost the final",
+    "accepted_answers": [
+      "France hosted it, and Brazil lost the final",
+      "France; Brazil"
+    ],
+    "gold_documents": [
+      "1998_FIFA_World_Cup"
+    ],
+    "gold_passages": [
+      "1998_FIFA_World_Cup_chunk_001"
+    ],
+    "num_hops": 2,
+    "notes": "The venue identifies the tournament before retrieving its host and runner-up.",
+    "gold_passage_groups": [
+      [
+        "1998_FIFA_World_Cup_chunk_001"
+      ],
+      [
+        "1998_FIFA_World_Cup_chunk_001",
+        "1998_FIFA_World_Cup_chunk_029"
+      ]
+    ],
+    "acceptable_passages": [
+      "1998_FIFA_World_Cup_chunk_001",
+      "1998_FIFA_World_Cup_chunk_029"
+    ]
+  },
+  {
+    "id": "v2_016",
+    "question": "Among the 1998, 2010, 2018, and 2022 World Cups, how many were won by a team other than the host nation?",
+    "question_type": "aggregation",
+    "gold_answer": "3",
+    "accepted_answers": [
+      "3",
+      "three",
+      "3 tournaments"
+    ],
+    "gold_documents": [
+      "1998_FIFA_World_Cup",
+      "2010_FIFA_World_Cup",
+      "2018_FIFA_World_Cup",
+      "2022_FIFA_World_Cup"
+    ],
+    "gold_passages": [
+      "1998_FIFA_World_Cup_chunk_001",
+      "2010_FIFA_World_Cup_chunk_001",
+      "2018_FIFA_World_Cup_chunk_001",
+      "2022_FIFA_World_Cup_chunk_001"
+    ],
+    "num_hops": 1,
+    "notes": "1998 was won by host France; 2010, 2018, and 2022 were won by Spain, France, and Argentina respectively, not by South Africa, Russia, or Qatar.",
+    "gold_passage_groups": [
+      [
+        "1998_FIFA_World_Cup_chunk_001",
+        "1998_FIFA_World_Cup_chunk_029"
+      ],
+      [
+        "2010_FIFA_World_Cup_chunk_001",
+        "2010_FIFA_World_Cup_chunk_022",
+        "1986_FIFA_World_Cup_chunk_006",
+        "2002_FIFA_World_Cup_chunk_005",
+        "1974_FIFA_World_Cup_chunk_010"
+      ],
+      [
+        "2010_FIFA_World_Cup_chunk_001",
+        "2010_FIFA_World_Cup_chunk_002"
+      ],
+      [
+        "2018_FIFA_World_Cup_chunk_001"
+      ],
+      [
+        "2018_FIFA_World_Cup_chunk_001"
+      ],
+      [
+        "2022_FIFA_World_Cup_chunk_001",
+        "2026_FIFA_World_Cup_chunk_001"
+      ],
+      [
+        "2022_FIFA_World_Cup_chunk_001",
+        "2026_FIFA_World_Cup_chunk_001"
+      ]
+    ],
+    "acceptable_passages": [
+      "1998_FIFA_World_Cup_chunk_001",
+      "1998_FIFA_World_Cup_chunk_029",
+      "2010_FIFA_World_Cup_chunk_001",
+      "2010_FIFA_World_Cup_chunk_022",
+      "1986_FIFA_World_Cup_chunk_006",
+      "2002_FIFA_World_Cup_chunk_005",
+      "1974_FIFA_World_Cup_chunk_010",
+      "2010_FIFA_World_Cup_chunk_002",
+      "2018_FIFA_World_Cup_chunk_001",
+      "2022_FIFA_World_Cup_chunk_001",
+      "2026_FIFA_World_Cup_chunk_001"
+    ]
+  },
+  {
+    "id": "v2_017",
+    "question": "Among the 1966, 1970, 1998, 2010, and 2022 finals, how many were decided by a penalty shoot-out?",
+    "question_type": "aggregation",
+    "gold_answer": "1",
+    "accepted_answers": [
+      "1",
+      "one",
+      "1 final"
+    ],
+    "gold_documents": [
+      "1966_FIFA_World_Cup",
+      "1970_FIFA_World_Cup",
+      "1998_FIFA_World_Cup",
+      "2010_FIFA_World_Cup",
+      "2022_FIFA_World_Cup"
+    ],
+    "gold_passages": [
+      "1966_FIFA_World_Cup_chunk_001",
+      "1970_FIFA_World_Cup_chunk_001",
+      "1998_FIFA_World_Cup_chunk_001",
+      "2010_FIFA_World_Cup_chunk_001",
+      "2022_FIFA_World_Cup_chunk_001"
+    ],
+    "num_hops": 1,
+    "notes": "Only the 2022 final in this set was decided by a penalty shoot-out.",
+    "gold_passage_groups": [
+      [
+        "1966_FIFA_World_Cup_chunk_001"
+      ],
+      [
+        "1970_FIFA_World_Cup_chunk_001",
+        "1970_FIFA_World_Cup_chunk_017"
+      ],
+      [
+        "1998_FIFA_World_Cup_chunk_001",
+        "1998_FIFA_World_Cup_chunk_029"
+      ],
+      [
+        "2010_FIFA_World_Cup_chunk_001",
+        "2010_FIFA_World_Cup_chunk_022"
+      ],
+      [
+        "2022_FIFA_World_Cup_chunk_001",
+        "2022_FIFA_World_Cup_chunk_037",
+        "1994_FIFA_World_Cup_chunk_041"
+      ]
+    ],
+    "acceptable_passages": [
+      "1966_FIFA_World_Cup_chunk_001",
+      "1970_FIFA_World_Cup_chunk_001",
+      "1970_FIFA_World_Cup_chunk_017",
+      "1998_FIFA_World_Cup_chunk_001",
+      "1998_FIFA_World_Cup_chunk_029",
+      "2010_FIFA_World_Cup_chunk_001",
+      "2010_FIFA_World_Cup_chunk_022",
+      "2022_FIFA_World_Cup_chunk_001",
+      "2022_FIFA_World_Cup_chunk_037",
+      "1994_FIFA_World_Cup_chunk_041"
+    ]
+  },
+  {
+    "id": "v2_018",
+    "question": "What is the combined number of goals scored in the 1970, 1998, and 2010 World Cup finals?",
+    "question_type": "aggregation",
+    "gold_answer": "9",
+    "accepted_answers": [
+      "9",
+      "9 goals"
+    ],
+    "gold_documents": [
+      "1970_FIFA_World_Cup",
+      "1998_FIFA_World_Cup",
+      "2010_FIFA_World_Cup"
+    ],
+    "gold_passages": [
+      "1970_FIFA_World_Cup_chunk_001",
+      "1998_FIFA_World_Cup_chunk_001",
+      "2010_FIFA_World_Cup_chunk_001"
+    ],
+    "num_hops": 1,
+    "notes": "The calculation is 5 goals in 1970, 3 in 1998, and 1 in 2010.",
+    "gold_passage_groups": [
+      [
+        "1970_FIFA_World_Cup_chunk_001",
+        "1970_FIFA_World_Cup_chunk_017"
+      ],
+      [
+        "1998_FIFA_World_Cup_chunk_001",
+        "1998_FIFA_World_Cup_chunk_029"
+      ],
+      [
+        "2010_FIFA_World_Cup_chunk_001",
+        "2010_FIFA_World_Cup_chunk_022"
+      ]
+    ],
+    "acceptable_passages": [
+      "1970_FIFA_World_Cup_chunk_001",
+      "1970_FIFA_World_Cup_chunk_017",
+      "1998_FIFA_World_Cup_chunk_001",
+      "1998_FIFA_World_Cup_chunk_029",
+      "2010_FIFA_World_Cup_chunk_001",
+      "2010_FIFA_World_Cup_chunk_022"
+    ]
+  },
+  {
+    "id": "v2_019",
+    "question": "How many of the 2010, 2018, and 2022 World Cups had a Golden Glove winner explicitly identified in the corpus?",
+    "question_type": "aggregation",
+    "gold_answer": "3",
+    "accepted_answers": [
+      "3",
+      "three",
+      "3 tournaments"
+    ],
+    "gold_documents": [
+      "2010_FIFA_World_Cup",
+      "2018_FIFA_World_Cup",
+      "2022_FIFA_World_Cup"
+    ],
+    "gold_passages": [
+      "2010_FIFA_World_Cup_chunk_028",
+      "2018_FIFA_World_Cup_chunk_002",
+      "2022_FIFA_World_Cup_chunk_002"
+    ],
+    "num_hops": 1,
+    "notes": "The corpus explicitly identifies a Golden Glove winner for all three tournaments.",
+    "gold_passage_groups": [
+      [
+        "2010_FIFA_World_Cup_chunk_028"
+      ],
+      [
+        "2018_FIFA_World_Cup_chunk_002"
+      ],
+      [
+        "2022_FIFA_World_Cup_chunk_002"
+      ]
+    ],
+    "acceptable_passages": [
+      "2010_FIFA_World_Cup_chunk_028",
+      "2018_FIFA_World_Cup_chunk_002",
+      "2022_FIFA_World_Cup_chunk_002"
+    ]
+  },
+  {
+    "id": "v2_020",
+    "question": "How many different host countries are represented by the 1970, 1998, 2010, and 2022 World Cups?",
+    "question_type": "aggregation",
+    "gold_answer": "4",
+    "accepted_answers": [
+      "4",
+      "four",
+      "4 countries"
+    ],
+    "gold_documents": [
+      "1970_FIFA_World_Cup",
+      "1998_FIFA_World_Cup",
+      "2010_FIFA_World_Cup",
+      "2022_FIFA_World_Cup"
+    ],
+    "gold_passages": [
+      "1970_FIFA_World_Cup_chunk_001",
+      "1998_FIFA_World_Cup_chunk_001",
+      "2010_FIFA_World_Cup_chunk_001",
+      "2022_FIFA_World_Cup_chunk_001"
+    ],
+    "num_hops": 1,
+    "notes": "The hosts are Mexico, France, South Africa, and Qatar.",
+    "gold_passage_groups": [
+      [
+        "1970_FIFA_World_Cup_chunk_001",
+        "1970_FIFA_World_Cup_chunk_003",
+        "1986_FIFA_World_Cup_chunk_001",
+        "2026_FIFA_World_Cup_chunk_001"
+      ],
+      [
+        "1998_FIFA_World_Cup_chunk_001"
+      ],
+      [
+        "2010_FIFA_World_Cup_chunk_001",
+        "2010_FIFA_World_Cup_chunk_002"
+      ],
+      [
+        "2022_FIFA_World_Cup_chunk_001",
+        "2026_FIFA_World_Cup_chunk_001"
+      ]
+    ],
+    "acceptable_passages": [
+      "1970_FIFA_World_Cup_chunk_001",
+      "1970_FIFA_World_Cup_chunk_003",
+      "1986_FIFA_World_Cup_chunk_001",
+      "2026_FIFA_World_Cup_chunk_001",
+      "1998_FIFA_World_Cup_chunk_001",
+      "2010_FIFA_World_Cup_chunk_001",
+      "2010_FIFA_World_Cup_chunk_002",
+      "2022_FIFA_World_Cup_chunk_001"
+    ]
+  }
+]

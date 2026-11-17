@@ -117,3 +117,24 @@ def test_v1_acceptable_passages_match_reviewed_annotations():
         assert question["acceptable_passages"] == [item["chunk_id"] for item in accepted]
         for item in accepted:
             assert " ".join(item["quote"].split()) in chunks[item["chunk_id"]], item
+
+
+def test_resolve_fact_evidence_writes_passage_groups(monkeypatch, tmp_path):
+    paths = _fake_paths(monkeypatch, tmp_path)
+    with paths["chunks"].open("a", encoding="utf-8") as file:
+        file.write(json.dumps({"chunk_id": "c3", "doc_id": "d1", "text": "Team  X were the WINNER was team x."}) + "\n")
+        file.write(json.dumps({"chunk_id": "c4", "doc_id": "d2", "text": "The winner was Team X."}) + "\n")
+    benchmark = tmp_path / "benchmark/questions.json"
+    benchmark.parent.mkdir()
+    benchmark.write_text(json.dumps([{"id": "q1", "gold_answer": "Team X", "gold_documents": ["d1"],
+                                      "gold_passages": ["old"], "num_hops": 1}]), encoding="utf-8")
+    evidence = tmp_path / "evidence.json"
+    evidence.write_text(json.dumps({"schema_version": "gold-evidence-2", "items": {"q1": [
+        {"fact": "winner", "quotes": [{"doc_id": "d1", "quote": "winner was Team X"}, {"doc_id": "d1", "quote": "not there"}]},
+        {"fact": "score", "quotes": [{"doc_id": "d1", "quote": "final score was 2–1"}]}]}}), encoding="utf-8")
+    output, report = resolve_gold.resolve_fact_evidence(benchmark, evidence, "v1.1", tmp_path / "out")
+    [item] = json.loads(output.read_text(encoding="utf-8"))
+    assert item["gold_passage_groups"] == [["c1", "c3"], ["c2"]]  # d2 is excluded by doc_id; case/space folded
+    assert item["gold_passages"] == ["c1", "c2"] and item["acceptable_passages"] == ["c1", "c3", "c2"]
+    assert item["gold_documents"] == ["d1"]
+    assert report["unresolved_facts"] == {} and report["quotes_not_found"] == {"q1": ["d1: 'not there'"]}

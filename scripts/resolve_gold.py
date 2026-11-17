@@ -1,5 +1,6 @@
 """Resolve benchmark quotes to passages in a different corpus release."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -44,12 +45,88 @@ def resolve_gold(benchmark: str | Path, corpus_version: str, out: str | Path) ->
     return output, unresolved
 
 
+def _norm(text: str) -> str:
+    return " ".join(text.split()).casefold()
+
+
+def fact_groups(facts: list[dict], chunks: list[dict]) -> tuple[list[list[str]], list[str], list[str]]:
+    """Chunk IDs satisfying each fact, facts with no chunk, and quotes found nowhere."""
+    groups, missing, unused = [], [], []
+    for fact in facts:
+        group = []
+        for quote in fact["quotes"]:
+            needle = _norm(quote["quote"])
+            hits = [chunk["chunk_id"] for chunk in chunks
+                    if chunk.get("doc_id") == quote["doc_id"] and needle and needle in _norm(chunk.get("text", ""))]
+            if not hits:
+                unused.append(f"{quote['doc_id']}: {quote['quote']!r}")
+            group.extend(hit for hit in hits if hit not in group)
+        if not group:
+            missing.append(fact["fact"])
+        groups.append(group)
+    return groups, missing, unused
+
+
+def resolve_fact_evidence(benchmark: str | Path, evidence: str | Path, corpus_version: str,
+                          out: str | Path) -> tuple[Path, dict]:
+    """Resolve fact-level gold evidence (schema gold-evidence-2) against one corpus.
+
+    Writes the benchmark with, per question, ``gold_passage_groups`` (one list of
+    satisfying chunk IDs per needed fact; all-support = every group hit),
+    ``gold_passages`` (one representative per fact) and ``acceptable_passages``
+    (all satisfying chunks; any-hit relevance). The source benchmark is not changed.
+    """
+    benchmark = Path(benchmark)
+    source = benchmark if benchmark.is_file() else benchmark / "questions.json"
+    questions = json.loads(source.read_text(encoding="utf-8"))
+    annotation = json.loads(Path(evidence).read_text(encoding="utf-8"))
+    if annotation.get("schema_version") != "gold-evidence-2":
+        raise ValueError("Evidence file must use schema gold-evidence-2")
+    chunks_path = corpus_paths(corpus_version)["chunks"]
+    chunks = [json.loads(line) for line in chunks_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    report = {"corpus_version": corpus_version, "benchmark": str(source), "evidence": str(evidence),
+              "benchmark_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+              "evidence_sha256": hashlib.sha256(Path(evidence).read_bytes()).hexdigest(),
+              "chunks_sha256": hashlib.sha256(chunks_path.read_bytes()).hexdigest(),
+              "evidence_review_status": annotation.get("review_status"),
+              "unresolved_facts": {}, "quotes_not_found": {}, "group_sizes": {}}
+    resolved = []
+    for question in questions:
+        facts = annotation["items"].get(question["id"])
+        if not facts:
+            raise ValueError(f"{question['id']}: no gold evidence")
+        groups, missing, unused = fact_groups(facts, chunks)
+        if missing:
+            report["unresolved_facts"][question["id"]] = missing
+        if unused:
+            report["quotes_not_found"][question["id"]] = unused
+        report["group_sizes"][question["id"]] = [len(group) for group in groups]
+        item = dict(question)
+        item["gold_passage_groups"] = groups
+        item["gold_passages"] = list(dict.fromkeys(group[0] for group in groups if group))
+        item["acceptable_passages"] = list(dict.fromkeys(chunk_id for group in groups for chunk_id in group))
+        resolved.append(item)
+    output_dir = Path(out)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    output = output_dir / "questions.json"
+    output.write_text(json.dumps(resolved, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (output_dir / "resolution.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return output, report
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--benchmark", required=True)
     parser.add_argument("--corpus-version", required=True)
     parser.add_argument("--out", required=True)
+    parser.add_argument("--evidence", help="Fact-level gold evidence (gold-evidence-2); writes passage groups.")
     args = parser.parse_args()
+    if args.evidence:
+        output, report = resolve_fact_evidence(args.benchmark, args.evidence, args.corpus_version, args.out)
+        print(f"Resolved annotations: {output}")
+        for qid, facts in report["unresolved_facts"].items():
+            print(f"UNRESOLVED {qid}: {facts}")
+        return 1 if report["unresolved_facts"] else 0
     output, unresolved = resolve_gold(args.benchmark, args.corpus_version, args.out)
     print(f"Resolved annotations: {output}")
     for line in unresolved:

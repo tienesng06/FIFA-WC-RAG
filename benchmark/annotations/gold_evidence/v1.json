@@ -1,0 +1,1573 @@
+{
+  "schema_version": "gold-evidence-2",
+  "benchmark": "benchmark/v1/questions.json",
+  "criterion": "A chunk is acceptable when one sentence in it, read with only the chunk's own document as context, explicitly states the gold answer for the asked tournament. Chunks from other documents count when that sentence names the tournament year. Statements that need outside knowledge or inference (e.g. 'reigning champions' in a later tournament, 'top scorer' for a Golden Boot question, a pronoun whose referent is outside the sentence) are rejected. Corpus v1.1 adds structured lines: an infobox 'Champions' or 'Host country' line, the final's match line (score and venue), and infobox 'Attendance' / 'Goals scored' lines and labelled award-table lines (Golden Ball/Boot/Glove: X) are accepted; infobox 'Top scorer', 'Best player' and 'Best goalkeeper' are rejected for Golden Boot/Ball/Glove questions (the award is not named).",
+  "semantics": "Each item is one needed fact. A chunk satisfies a fact when, after whitespace normalisation and case folding, it contains one of the fact's quotes and belongs to the quote's doc_id. V1 questions have one fact; any satisfying chunk is relevant (acceptable_passages). Quotes may exist in only one corpus (found_in lists v1 and/or v1.1, recomputed by the maintainer); a quote absent from one corpus is not an error, and every fact must resolve in every corpus that is compared.",
+  "procedure": "Quotes from benchmark/annotations/v1_acceptable_passages.json (reviewed, corpus v1) plus one structured line per question where corpus v1.1 has one; written from the corpora, not from predictions.",
+  "annotator": "claude-draft, reviewed by B",
+  "review_status": "reviewed",
+  "annotated_on": "2026-11-17",
+  "items": {
+    "v1_001": [
+      {
+        "fact": "Which team won the 1930 FIFA World Cup? → Uruguay",
+        "quotes": [
+          {
+            "doc_id": "1930_FIFA_World_Cup",
+            "quote": "Uruguay added the title of World Cup winner to their mantle of Olympic champions",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1930_FIFA_World_Cup",
+            "quote": "Uruguay defeated Argentina 4–2 in front of 68,346 people to become the first nation to win the World Cup",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1950_FIFA_World_Cup",
+            "quote": "Uruguay, who had won the inaugural competition in 1930",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1950_FIFA_World_Cup",
+            "quote": "1930 FIFA World Cup champions Uruguay",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1966_FIFA_World_Cup",
+            "quote": "the third host nation to win after Uruguay in 1930",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1930_FIFA_World_Cup",
+            "quote": "1930 FIFA World Cup – Champions: Uruguay",
+            "from": "corpus v1.1 structured line",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1930_FIFA_World_Cup",
+            "quote": "the semifinal loss to the eventual champions, Uruguay",
+            "from": "restored after review: corpus v1 wording",
+            "found_in": [
+              "v1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_002": [
+      {
+        "fact": "Which team won the 1970 FIFA World Cup? → Brazil",
+        "quotes": [
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "secured a 4–1 victory and a record third World Cup triumph",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "In the tournament final, Brazil won 4–1 against Italy",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "the Brazilian team that were crowned champions of the 1970 World Cup",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1974_FIFA_World_Cup",
+            "quote": "had been won for the third time by Brazil in 1970",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "1970 FIFA World Cup – Champions: Brazil",
+            "from": "corpus v1.1 structured line",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_003": [
+      {
+        "fact": "Which team won the 1998 FIFA World Cup? → France",
+        "quotes": [
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "The win gave France their first World Cup title",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "The tournament was won by host country France",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1986_FIFA_World_Cup",
+            "quote": "France (who won the 1998 tournament)",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "1998 FIFA World Cup – Champions: France",
+            "from": "corpus v1.1 structured line",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "the fewest goals conceded for a champion (2), equal with Italy (2006) and France (1998)",
+            "from": "restored after review: corpus v1 wording",
+            "found_in": [
+              "v1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_004": [
+      {
+        "fact": "Which team won the 2010 FIFA World Cup? → Spain",
+        "quotes": [
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "The win gave Spain their first World Cup title",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "Spain became the eighth nation to win the tournament",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "Spain's victory marked the first time that a team won the World Cup without conceding a goal in the knockout stage",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1974_FIFA_World_Cup",
+            "quote": "until Spain (winners of the UEFA Euro 2008) defeated the Netherlands in the 2010 FIFA World Cup final",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1982_FIFA_World_Cup",
+            "quote": "by a World Cup winning side (subsequently exceeded by Spain in 2010)",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1986_FIFA_World_Cup",
+            "quote": "Spain (who won the 2010 tournament)",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "Spain (who won the 2010 tournament)",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2014_FIFA_World_Cup",
+            "quote": "third consecutive title won by a European team, after Italy in 2006 and Spain in 2010",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2014_FIFA_World_Cup",
+            "quote": "third consecutive title won by a European team, after Italy in 2006 and Spain in 2010",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2014_FIFA_World_Cup",
+            "quote": "won three consecutive World Cups (following Italy in 2006 and Spain in 2010)",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "the second team (after Spain in 2010) to win the tournament after having lost their opening game",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "2010 FIFA World Cup – Champions: Spain",
+            "from": "corpus v1.1 structured line",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1954_FIFA_World_Cup",
+            "quote": "Spain in 2010, who all lost group matches 1–0 (coincidentally, all three teams won against the Netherlands in the final)",
+            "from": "restored after review: corpus v1 wording",
+            "found_in": [
+              "v1"
+            ]
+          },
+          {
+            "doc_id": "2018_FIFA_World_Cup",
+            "quote": "fourth consecutive title won by a European team, after Italy in 2006, Spain in 2010, and Germany in 2014",
+            "from": "restored after review: corpus v1 wording",
+            "found_in": [
+              "v1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_005": [
+      {
+        "fact": "Which team won the 2022 FIFA World Cup? → Argentina",
+        "quotes": [
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "Argentina won the final after scoring all of their penalties",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "Argentina were crowned the champions",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "2022 FIFA World Cup – Champions: Argentina",
+            "from": "corpus v1.1 structured line",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2026_FIFA_World_Cup",
+            "quote": "Argentina is the defending champion, having won its third World Cup in 2022",
+            "from": "restored after review: corpus v1 wording",
+            "found_in": [
+              "v1"
+            ]
+          },
+          {
+            "doc_id": "1982_FIFA_World_Cup",
+            "quote": "the first of two World Cup winners to draw or lose three matches at the Finals (Argentina matched this by drawing two games and losing one in 2022)",
+            "from": "restored after review: corpus v1 wording",
+            "found_in": [
+              "v1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_006": [
+      {
+        "fact": "Which country hosted the 1930 FIFA World Cup? → Uruguay",
+        "quotes": [
+          {
+            "doc_id": "1930_FIFA_World_Cup",
+            "quote": "selected Uruguay as the host nation",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1930_FIFA_World_Cup",
+            "quote": "Hosts Uruguay were in a group with Peru and Romania.",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1934_FIFA_World_Cup",
+            "quote": "which Uruguay had hosted in 1930",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1966_FIFA_World_Cup",
+            "quote": "the third host nation to win after Uruguay in 1930",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "Uruguay hosted the first World Cup in 1930",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1930_FIFA_World_Cup",
+            "quote": "1930 FIFA World Cup – Host country: Uruguay",
+            "from": "corpus v1.1 structured line",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_007": [
+      {
+        "fact": "Which country hosted the 1970 FIFA World Cup? → Mexico",
+        "quotes": [
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "join host nation Mexico",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "Mexico was chosen as the host nation",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "Mexico as the host nation",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "as Mexico prepared to host both the World Cup and the 1968 Summer Olympics",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "all of host Mexico's matches",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "the hosts Mexico would be in Group 1",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "host nation Mexico faced the Soviet Union",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "Mexico's hosting of the competition",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1974_FIFA_World_Cup",
+            "quote": "1970 in Mexico",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1986_FIFA_World_Cup",
+            "quote": "after previously hosting the 1970 edition",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1986_FIFA_World_Cup",
+            "quote": "as it had hosted the 1970 FIFA World Cup",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1994_FIFA_World_Cup",
+            "quote": "twice by Mexico in 1970 and 1986",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "1970 FIFA World Cup – Host country: Mexico",
+            "from": "corpus v1.1 structured line",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2026_FIFA_World_Cup",
+            "quote": "Mexico became the first country to host the World Cup three times, having hosted the 1970 and 1986 tournaments",
+            "from": "corpus v1.1 wording of a reviewed v1 quote",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2026_FIFA_World_Cup",
+            "quote": "With its past hosting of the 1970 and 1986 tournaments, Mexico",
+            "from": "restored after review: corpus v1 wording",
+            "found_in": [
+              "v1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_008": [
+      {
+        "fact": "Which country hosted the 1994 FIFA World Cup? → United States",
+        "quotes": [
+          {
+            "doc_id": "1994_FIFA_World_Cup",
+            "quote": "It was hosted by the United States",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1994_FIFA_World_Cup",
+            "quote": "seed the host (United States)",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1994_FIFA_World_Cup",
+            "quote": "for the United States as the host",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1994_FIFA_World_Cup",
+            "quote": "The host nation United States",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1994_FIFA_World_Cup",
+            "quote": "ahead of the United States on goal difference, although the hosts qualified",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1994_FIFA_World_Cup",
+            "quote": "the United States became the first host in the Americas",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "1994 host United States",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2026_FIFA_World_Cup",
+            "quote": "the 1994 FIFA World Cup, also hosted in the United States",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1994_FIFA_World_Cup",
+            "quote": "1994 FIFA World Cup – Host country: United States",
+            "from": "corpus v1.1 structured line",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2026_FIFA_World_Cup",
+            "quote": "The United States previously hosted the World Cup in 1994",
+            "from": "corpus v1.1 wording of a reviewed v1 quote",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2026_FIFA_World_Cup",
+            "quote": "The United States previously hosted the World Cup in 1994.",
+            "from": "restored after review: corpus v1 wording",
+            "found_in": [
+              "v1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_009": [
+      {
+        "fact": "Which country hosted the 2010 FIFA World Cup? → South Africa",
+        "quotes": [
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "It took place in South Africa",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "Host nation South Africa",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "South Africa, which had narrowly failed to win the right to host the 2006 event, was thus awarded the right to host the tournament.",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "the selection of South Africa as the host nation for the 2010 World Cup",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "As the host nation, South Africa qualified automatically",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "joined hosts South Africa",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "South Africa became the first host nation",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2014_FIFA_World_Cup",
+            "quote": "With the 2010 FIFA World Cup hosted in South Africa",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "2010 FIFA World Cup – Host country: South Africa",
+            "from": "corpus v1.1 structured line",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_010": [
+      {
+        "fact": "Which country hosted the 2022 FIFA World Cup? → Qatar",
+        "quotes": [
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "It took place in Qatar",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "The choice to host the World Cup in Qatar",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "The decision to host the 2022 World Cup in Qatar",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "when Qatar were announced as hosts",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "The Qatari national team, as hosts, qualified automatically",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "becoming the first hosts to make their tournament debut",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "Pot 1 contained host Qatar",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "the host Qatar",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "between hosts Qatar and Ecuador",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "Qatar became the first host nation to lose their opening match",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "the World Cup 2022 being held in Qatar",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "Qatar was the smallest nation by area ever to have been awarded a FIFA World Cup",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "the suitability of Qatar to host the event",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "hosting the tournament in Qatar",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "Qatar's successful bid to host the 2022 World Cup",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "Qatar's elaborate and extensive espionage operation to secure the World Cup hosting rights",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "after being selected to host the event",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "when Qatar was selected to host the 2022 FIFA World Cup",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "the 2022 World Cup hosted by Qatar",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "Italy in 1934 and Qatar in 2022",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2018_FIFA_World_Cup",
+            "quote": "the 2022 World Cup in Qatar",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2026_FIFA_World_Cup",
+            "quote": "the 2022 World Cup in Qatar",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2026_FIFA_World_Cup",
+            "quote": "its only previous appearance was as host in 2022",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "2022 FIFA World Cup – Host country: Qatar",
+            "from": "corpus v1.1 structured line",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "giving Qatar hosting rights",
+            "from": "restored after review: corpus v1 wording",
+            "found_in": [
+              "v1"
+            ]
+          },
+          {
+            "doc_id": "2026_FIFA_World_Cup",
+            "quote": "the selection of Russia and Qatar in 2018 and 2022 respectively",
+            "from": "restored after review: corpus v1 wording",
+            "found_in": [
+              "v1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_011": [
+      {
+        "fact": "Where was the 1930 FIFA World Cup final played? → Estadio Centenario",
+        "quotes": [
+          {
+            "doc_id": "1930_FIFA_World_Cup",
+            "quote": "The final was played at the Estadio Centenario on 30 July.",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1930_FIFA_World_Cup",
+            "quote": "1930 FIFA World Cup – Final match on 30 July 1930: Uruguay 4–2 Argentina. Goals – Uruguay: Dorado 12'; Cea 57'; Iriarte 68'; Castro 89'; Argentina: Peucelle 20'; Stábile 37'. Winner: Uruguay. Venue: Estadio Centenario, Montevideo. Attendance: 68,346. Referee: John Langenus (Belgium).",
+            "from": "corpus v1.1 structured line",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_012": [
+      {
+        "fact": "Where was the 1974 FIFA World Cup final played? → Olympiastadion, Munich",
+        "quotes": [
+          {
+            "doc_id": "1974_FIFA_World_Cup",
+            "quote": "The final was held on 7 July 1974 at Olympiastadion, Munich.",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1974_FIFA_World_Cup",
+            "quote": "in the final at the Olympiastadion in Munich",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2006_FIFA_World_Cup",
+            "quote": "Olympiastadion in Munich (69,250), the venue for the 1974 final match",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1974_FIFA_World_Cup",
+            "quote": "1974 FIFA World Cup – Final match on 7 July 1974: Netherlands 1–2 West Germany. Goals – Netherlands: Neeskens 2' (pen.); West Germany: Breitner 25' (pen.); Müller 43'. Winner: West Germany. Venue: Olympiastadion, Munich. Attendance: 78,200. Referee: Jack Taylor (England).",
+            "from": "corpus v1.1 structured line",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_013": [
+      {
+        "fact": "Where was the 1998 FIFA World Cup final played? → Stade de France, Saint-Denis",
+        "quotes": [
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "The final was held on 12 July 1998 at the Stade de France, Saint-Denis.",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "1998 FIFA World Cup – Final match on 12 July 1998: Brazil 0–3 France. Goals – Brazil: none; France: Zidane 27', 45+1'; Petit 90+3'. Winner: France. Venue: Stade de France, Saint-Denis. Attendance: 80,000. Referee: Said Belqola (Morocco).",
+            "from": "corpus v1.1 structured line",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "with the opening match and final staged at the newly built Stade de France in the Parisian commune of Saint-Denis",
+            "from": "restored after review: corpus v1 wording",
+            "found_in": [
+              "v1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_014": [
+      {
+        "fact": "Where was the 2002 FIFA World Cup final played? → International Stadium in Yokohama",
+        "quotes": [
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "its final match hosted by Japan at International Stadium in Yokohama",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "Yokohama, Japan, hosted the final",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "In the final match held in Yokohama, Japan",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "2002 FIFA World Cup – Final match on 30 June 2002: Germany 0–2 Brazil. Goals – Germany: none; Brazil: Ronaldo 67', 79'. Winner: Brazil. Venue: International Stadium, Yokohama. Attendance: 69,029. Referee: Pierluigi Collina (Italy).",
+            "from": "corpus v1.1 structured line",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_015": [
+      {
+        "fact": "Where was the 2010 FIFA World Cup final played? → Soccer City, Johannesburg",
+        "quotes": [
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "The final was held on 11 July 2010 at Soccer City, Johannesburg.",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "the opening and final played at the Soccer City stadium in South Africa's largest city, Johannesburg",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "2010 FIFA World Cup – Final match on 11 July 2010: Netherlands 0–1 (a.e.t.) Spain. Goals – Netherlands: none; Spain: Iniesta 116'. Winner: Spain. Venue: Soccer City, Johannesburg. Attendance: 84,490. Referee: Howard Webb (England).",
+            "from": "corpus v1.1 structured line",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_016": [
+      {
+        "fact": "What was the score in the 1966 FIFA World Cup final? → England 4–2 West Germany",
+        "quotes": [
+          {
+            "doc_id": "1966_FIFA_World_Cup",
+            "quote": "England defeated West Germany 4–2 in the final",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1966_FIFA_World_Cup",
+            "quote": "1966 FIFA World Cup – Final match on 30 July 1966: England 4–2 (a.e.t.) West Germany. Goals – England: Hurst 18', 101', 120'; Peters 78'; West Germany: Haller 12'; Weber 89'. Winner: England. Venue: Wembley Stadium, London. Attendance: 96,924. Referee: Gottfried Dienst (Switzerland).",
+            "from": "corpus v1.1 structured line",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_017": [
+      {
+        "fact": "What was the score in the 1970 FIFA World Cup final? → Brazil 4–1 Italy",
+        "quotes": [
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "secured a 4–1 victory",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "In the tournament final, Brazil won 4–1 against Italy",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "1970 FIFA World Cup – Final match on 21 June 1970: Brazil 4–1 Italy. Goals – Brazil: Pelé 18'; Gérson 66'; Jairzinho 71'; Carlos Alberto 86'; Italy: Boninsegna 37'. Winner: Brazil. Venue: Estadio Azteca, Mexico City. Attendance: 107,412. Referee: Rudi Glöckner (East Germany).",
+            "from": "corpus v1.1 structured line",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_018": [
+      {
+        "fact": "What was the score in the 1998 FIFA World Cup final? → France 3–0 Brazil",
+        "quotes": [
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "France defeated holders Brazil 3–0",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "who beat defending champions Brazil 3–0 in the final",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "1998 FIFA World Cup – Final match on 12 July 1998: Brazil 0–3 France. Goals – Brazil: none; France: Zidane 27', 45+1'; Petit 90+3'. Winner: France. Venue: Stade de France, Saint-Denis. Attendance: 80,000. Referee: Said Belqola (Morocco).",
+            "from": "corpus v1.1 structured line",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_019": [
+      {
+        "fact": "What was the score in the 2010 FIFA World Cup final? → Spain 1–0 Netherlands",
+        "quotes": [
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "Spain defeated the Netherlands 1–0",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "beat third-time losing finalists the Netherlands 1–0 after extra time",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "2010 FIFA World Cup – Final match on 11 July 2010: Netherlands 0–1 (a.e.t.) Spain. Goals – Netherlands: none; Spain: Iniesta 116'. Winner: Spain. Venue: Soccer City, Johannesburg. Attendance: 84,490. Referee: Howard Webb (England).",
+            "from": "corpus v1.1 structured line",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_020": [
+      {
+        "fact": "What was the result of the 2022 FIFA World Cup final? → Argentina drew 3–3 with France and won 4–2 on penalties",
+        "quotes": [
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "winning the final against the title holder France 4–2 on penalties following a 3–3 draw after extra time",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "2022 FIFA World Cup – Final match on 18 December 2022: Argentina 3–3 (a.e.t.) France. Goals – Argentina: Messi 23' (pen.), 108'; Di María 36'; France: Mbappé 80' (pen.), 81', 118' (pen.). Penalties: Argentina 4–2 France (takers – Argentina: Messi; Dybala; Paredes; Montiel; France: Mbappé; Coman; Tchouaméni; Kolo Muani). Winner: Argentina (4–2 on penalties). Venue: Lusail Stadium, Lusail. Attendance: 88,966. Referee: Szymon Marciniak (Poland).",
+            "from": "corpus v1.1 structured line",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "With the score tied at 3–3, the match was determined via a penalty shootout.",
+            "from": "restored after review: corpus v1 wording",
+            "found_in": [
+              "v1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_021": [
+      {
+        "fact": "Who won the Golden Boot at the 1966 FIFA World Cup? → Eusébio",
+        "quotes": [
+          {
+            "doc_id": "1966_FIFA_World_Cup",
+            "quote": "earning him the golden boot award",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_022": [
+      {
+        "fact": "Who won the Golden Boot at the 1970 FIFA World Cup? → Gerd Müller",
+        "quotes": [
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "Golden Boot: Gerd Müller (West Germany)",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "the eventual Golden Boot winner Müller",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "Golden Boot: Gerd Müller",
+            "from": "corpus v1.1 structured line",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_023": [
+      {
+        "fact": "Who won the Golden Glove at the 2010 FIFA World Cup? → Iker Casillas",
+        "quotes": [
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "Golden Glove: Iker Casillas",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_024": [
+      {
+        "fact": "Who won the Golden Ball at the 2018 FIFA World Cup? → Luka Modrić",
+        "quotes": [
+          {
+            "doc_id": "2018_FIFA_World_Cup",
+            "quote": "player Luka Modrić was voted the tournament's best player and awarded the Golden Ball",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2018_FIFA_World_Cup",
+            "quote": "Croatian player Luka Modrić was voted the tournament's best player and awarded the Golden Ball",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2018_FIFA_World_Cup",
+            "quote": "Golden Ball: Luka Modrić",
+            "from": "corpus v1.1 structured line",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_025": [
+      {
+        "fact": "Who won the Golden Ball at the 2022 FIFA World Cup? → Lionel Messi",
+        "quotes": [
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "Lionel Messi was voted the tournament's best player, winning his second Golden Ball",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "Golden Ball: Lionel Messi",
+            "from": "corpus v1.1 structured line",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_026": [
+      {
+        "fact": "What was the total attendance at the 1994 FIFA World Cup? → 3,587,538",
+        "quotes": [
+          {
+            "doc_id": "1994_FIFA_World_Cup",
+            "quote": "a total attendance of 3,587,538",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2026_FIFA_World_Cup",
+            "quote": "the previous record of 3,587,538, which had been held for 32 years by the 1994 FIFA World Cup",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1994_FIFA_World_Cup",
+            "quote": "1994 FIFA World Cup – Attendance: 3,587,538",
+            "from": "corpus v1.1 structured line",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_027": [
+      {
+        "fact": "Which team was the only undefeated team at the 2010 FIFA World Cup? → New Zealand",
+        "quotes": [
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "New Zealand, with their three draws, were the only undefeated team in the tournament",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "ending the tournament as the only undefeated team",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_028": [
+      {
+        "fact": "How many goals were scored at the 2022 FIFA World Cup? → 172",
+        "quotes": [
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "There were 172 goals scored in 64 matches",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "With 172 goals, the tournament set a record",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "2022 FIFA World Cup – Goals scored: 172",
+            "from": "corpus v1.1 structured line",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_029": [
+      {
+        "fact": "What was the fastest goal in FIFA World Cup history according to the 2002 tournament summary? → 10.8 seconds after kick-off",
+        "quotes": [
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "scored the fastest goal in the FIFA World Cup history (10.8 seconds after kick-off)",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "in 10.8 seconds, the fastest ever goal in World Cup history",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v1_030": [
+      {
+        "fact": "What was the official attendance for the smallest-crowd match at the 1930 FIFA World Cup? → 2,459",
+        "quotes": [
+          {
+            "doc_id": "1930_FIFA_World_Cup",
+            "quote": "This match had the smallest crowd of any in World Cup history. The official attendance was 2,459",
+            "from": "v1_acceptable_passages",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "review_notes": "Reviewed against corpus v1.1 chunks; removed quotes absent from the indexed text and expanded incomplete structured-line quotes. Follow-up check (2026-11-17): quotes removed only because they were absent from v1.1 were restored, since they exist verbatim in corpus v1 and are needed to resolve gold on v1; expanded structured-line quotes kept.",
+  "reviewed_on": "2026-11-17"
+}

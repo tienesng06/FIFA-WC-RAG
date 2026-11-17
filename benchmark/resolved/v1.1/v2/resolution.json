@@ -1,0 +1,126 @@
+{
+  "corpus_version": "v1.1",
+  "benchmark": "benchmark/v2/questions.json",
+  "evidence": "benchmark/annotations/gold_evidence/v2.json",
+  "benchmark_sha256": "0a8d1ccc3879441e02914f5315f51e912ec0bdf5f0318430b9a0c4f728a46d21",
+  "evidence_sha256": "5a46a310178dd2500094fa11e310095fa3b0528b5a9ff1dc83c453ca5289aba1",
+  "chunks_sha256": "8dc776a4587b41b068051dfe92fc9008e2be4569912d06920fd2828dfd69da5f",
+  "evidence_review_status": "reviewed",
+  "unresolved_facts": {},
+  "quotes_not_found": {
+    "v2_004": [
+      "2026_FIFA_World_Cup: 'With its past hosting of the 1970 and 1986 tournaments, Mexico'"
+    ],
+    "v2_007": [
+      "2002_FIFA_World_Cup: 'winning the final against Germany 2–0'"
+    ],
+    "v2_012": [
+      "2002_FIFA_World_Cup: 'winning the final against Germany 2–0'"
+    ],
+    "v2_014": [
+      "2026_FIFA_World_Cup: 'With its past hosting of the 1970 and 1986 tournaments, Mexico'"
+    ],
+    "v2_016": [
+      "2026_FIFA_World_Cup: 'Argentina is the defending champion, having won its third World Cup in 2022'"
+    ],
+    "v2_020": [
+      "2026_FIFA_World_Cup: 'With its past hosting of the 1970 and 1986 tournaments, Mexico'"
+    ]
+  },
+  "group_sizes": {
+    "v2_001": [
+      3,
+      3
+    ],
+    "v2_002": [
+      4,
+      6
+    ],
+    "v2_003": [
+      3,
+      3
+    ],
+    "v2_004": [
+      5,
+      2
+    ],
+    "v2_005": [
+      2,
+      2
+    ],
+    "v2_006": [
+      3,
+      3
+    ],
+    "v2_007": [
+      2,
+      3
+    ],
+    "v2_008": [
+      2,
+      2
+    ],
+    "v2_009": [
+      2,
+      3
+    ],
+    "v2_010": [
+      2,
+      3
+    ],
+    "v2_011": [
+      6,
+      3
+    ],
+    "v2_012": [
+      3,
+      3,
+      3
+    ],
+    "v2_013": [
+      2,
+      2,
+      2
+    ],
+    "v2_014": [
+      5,
+      2
+    ],
+    "v2_015": [
+      2,
+      4
+    ],
+    "v2_016": [
+      3,
+      6,
+      3,
+      2,
+      2,
+      2,
+      3
+    ],
+    "v2_017": [
+      2,
+      3,
+      3,
+      3,
+      4
+    ],
+    "v2_018": [
+      3,
+      3,
+      3
+    ],
+    "v2_019": [
+      1,
+      2,
+      2
+    ],
+    "v2_020": [
+      5,
+      2,
+      3,
+      3
+    ]
+  }
+}
