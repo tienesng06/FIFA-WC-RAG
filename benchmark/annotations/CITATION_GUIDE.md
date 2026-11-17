@@ -104,3 +104,19 @@ fully), `unsupported` (all pairs 0), `uncited` (claims but no citations),
    annotators split claims differently. Resolve segmentation first, then labels.
 4. Record resolved rules here, then annotate the remaining items. Set
    `review_status` to `reviewed` once a human has checked every item.
+
+## V2 rules (benchmark V2, proposed 2026-11-17 by B; A to confirm)
+
+Annotations for V2-benchmark runs live in `benchmark/annotations/citations/v2/`.
+
+- **Derived claims.** A count, sum, difference or comparison that the answer
+  computes from cited facts ("three of the four", "a difference of two goals",
+  "Mbappé scored more") is not a separate claim. The underlying facts are the
+  claims; whether the computation is right is judged only in `answer_label`.
+  Reason: no single passage states a derived value, so as a claim it could
+  never be fully supported, even when every fact behind it is.
+- **Partial counts are incorrect.** An aggregation answer that commits to a
+  wrong number because some evidence was missing ("two" when gold is 3) is
+  `incorrect`, not `partial`.
+- **Chunk boundaries.** If a cited chunk starts mid-sentence and the claim's
+  subject is only in the previous chunk, label the pair `1`.

@@ -1,0 +1,859 @@
+{
+  "schema_version": "answer-labels-1",
+  "purpose": "Answer-correctness labels for the repeated runs used to measure run-to-run variation. Same answer_label definitions as CITATION_GUIDE.md; claims and citations are not annotated.",
+  "benchmark": "benchmark/v2/questions.json",
+  "runs": [
+    "20261117-080814_v1-on-v2_hybrid_k5",
+    "20261117-080854_v1-on-v2_hybrid_k5",
+    "20261117-080814_v1-on-v2_hybrid_k10",
+    "20261117-080901_v1-on-v2_hybrid_k10",
+    "20261117-080814_v2-on-v2_hybrid_k5",
+    "20261117-080935_v2-on-v2_hybrid_k5"
+  ],
+  "annotator": "claude-draft, reviewed by B",
+  "review_status": "reviewed",
+  "annotated_on": "2026-11-17",
+  "items": [
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k5",
+      "question_id": "v2_001",
+      "answer": "The 2002 FIFA World Cup was hosted by South Korea and Japan [2002_FIFA_World_Cup_chunk_001]. The 2014 FIFA World Cup took place in Brazil [2014_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k5",
+      "question_id": "v2_002",
+      "answer": "France won the 1998 FIFA World Cup [2002_FIFA_World_Cup_chunk_005], and Spain won the 2010 FIFA World Cup [2014_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k5",
+      "question_id": "v2_003",
+      "answer": "The 1998 final was staged at the Stade de France in the Parisian commune of Saint-Denis, France [1998_FIFA_World_Cup_chunk_001]. The 2010 final was played at the Soccer City stadium in Johannesburg, South Africa [2010_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k5",
+      "question_id": "v2_004",
+      "answer": "The 1970 FIFA World Cup was held in Mexico [1970_FIFA_World_Cup_chunk_001]. The 1994 FIFA World Cup was hosted by the United States [1994_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k5",
+      "question_id": "v2_005",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k5",
+      "question_id": "v2_006",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k5",
+      "question_id": "v2_007",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k5",
+      "question_id": "v2_008",
+      "answer": "Kylian Mbappé in 2022 scored more goals as Golden Boot winner than Harry Kane in 2018: Mbappé scored eight goals [2022_FIFA_World_Cup_chunk_002], while Kane scored six [2018_FIFA_World_Cup_chunk_002], so Mbappé scored two more [2022_FIFA_World_Cup_chunk_002][2018_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k5",
+      "question_id": "v2_009",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k5",
+      "question_id": "v2_010",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k5",
+      "question_id": "v2_011",
+      "answer": "Spain won the 2010 World Cup, beating the Netherlands 1–0 after extra time in the final. The final was played at the Soccer City stadium in Johannesburg.",
+      "answer_label": "correct",
+      "notes": "Correct, but the answer has no inline citations."
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k5",
+      "question_id": "v2_012",
+      "answer": "Brazil won the final [2002_FIFA_World_Cup_chunk_001], which was hosted in Yokohama, Japan [2002_FIFA_World_Cup_chunk_015].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k5",
+      "question_id": "v2_013",
+      "answer": "Luka Modrić won the 2018 Golden Ball [2018_FIFA_World_Cup_chunk_002], and Lionel Messi won the same award in 2022 [2022_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k5",
+      "question_id": "v2_014",
+      "answer": "Argentina won the 1986 FIFA World Cup, beating West Germany 3–2 in the final [1986_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k5",
+      "question_id": "v2_015",
+      "answer": "France hosted the tournament [1998_FIFA_World_Cup_chunk_001], and Brazil lost the final [1998_FIFA_World_Cup_chunk_029].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k5",
+      "question_id": "v2_016",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k5",
+      "question_id": "v2_017",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k5",
+      "question_id": "v2_018",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k5",
+      "question_id": "v2_019",
+      "answer": "2 — the 2018 Golden Glove winner was explicitly identified as Thibaut Courtois [2018_FIFA_World_Cup_chunk_002], and the 2022 Golden Glove winner was explicitly identified as Emiliano Martínez [2022_FIFA_World_Cup_chunk_002].",
+      "answer_label": "incorrect",
+      "notes": "Counts two Golden Glove winners; gold is 3 (2010 winner in a chunk that was not retrieved)."
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k5",
+      "question_id": "v2_020",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080854_v1-on-v2_hybrid_k5",
+      "question_id": "v2_001",
+      "answer": "The 2002 FIFA World Cup was hosted by South Korea and Japan [2002_FIFA_World_Cup_chunk_001]. The 2014 FIFA World Cup was hosted by Brazil [2014_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": "Same text as a frozen-run answer; label reused."
+    },
+    {
+      "run_id": "20261117-080854_v1-on-v2_hybrid_k5",
+      "question_id": "v2_002",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080854_v1-on-v2_hybrid_k5",
+      "question_id": "v2_003",
+      "answer": "The 1998 final was staged at the Stade de France in the Parisian commune of Saint-Denis [1998_FIFA_World_Cup_chunk_001]. The 2010 final was played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": "Same text as a frozen-run answer; label reused."
+    },
+    {
+      "run_id": "20261117-080854_v1-on-v2_hybrid_k5",
+      "question_id": "v2_004",
+      "answer": "The 1970 FIFA World Cup was held in Mexico [1970_FIFA_World_Cup_chunk_001], and the 1994 FIFA World Cup was hosted by the United States [1994_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080854_v1-on-v2_hybrid_k5",
+      "question_id": "v2_005",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080854_v1-on-v2_hybrid_k5",
+      "question_id": "v2_006",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080854_v1-on-v2_hybrid_k5",
+      "question_id": "v2_007",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080854_v1-on-v2_hybrid_k5",
+      "question_id": "v2_008",
+      "answer": "Kylian Mbappé scored more: he scored eight goals in 2022 [2022_FIFA_World_Cup_chunk_002], while Harry Kane scored six in 2018 [2018_FIFA_World_Cup_chunk_002], so Mbappé scored two more.",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080854_v1-on-v2_hybrid_k5",
+      "question_id": "v2_009",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080854_v1-on-v2_hybrid_k5",
+      "question_id": "v2_010",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080854_v1-on-v2_hybrid_k5",
+      "question_id": "v2_011",
+      "answer": "Spain won the 2010 tournament, beating the Netherlands 1–0 after extra time in the final [2010_FIFA_World_Cup_chunk_001]. The final was played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080854_v1-on-v2_hybrid_k5",
+      "question_id": "v2_012",
+      "answer": "Brazil won the final held in Japan, defeating Germany 2–0 [2002_FIFA_World_Cup_chunk_001]; the final was hosted in Yokohama, Japan [2002_FIFA_World_Cup_chunk_015].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080854_v1-on-v2_hybrid_k5",
+      "question_id": "v2_013",
+      "answer": "The 2018 Golden Ball winner was Luka Modrić [2018_FIFA_World_Cup_chunk_002]. The 2022 Golden Ball winner was Lionel Messi [2022_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": "Same text as a frozen-run answer; label reused."
+    },
+    {
+      "run_id": "20261117-080854_v1-on-v2_hybrid_k5",
+      "question_id": "v2_014",
+      "answer": "Argentina won the 1986 FIFA World Cup [1986_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": "Same text as a frozen-run answer; label reused."
+    },
+    {
+      "run_id": "20261117-080854_v1-on-v2_hybrid_k5",
+      "question_id": "v2_015",
+      "answer": "France hosted the tournament [1998_FIFA_World_Cup_chunk_001], and Brazil lost the final [1998_FIFA_World_Cup_chunk_029].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080854_v1-on-v2_hybrid_k5",
+      "question_id": "v2_016",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080854_v1-on-v2_hybrid_k5",
+      "question_id": "v2_017",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080854_v1-on-v2_hybrid_k5",
+      "question_id": "v2_018",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080854_v1-on-v2_hybrid_k5",
+      "question_id": "v2_019",
+      "answer": "Based on the supplied evidence, 2: 2018 (Thibaut Courtois) [2018_FIFA_World_Cup_chunk_002] and 2022 (Emiliano Martínez) [2022_FIFA_World_Cup_chunk_002].",
+      "answer_label": "incorrect",
+      "notes": "Counts two Golden Glove winners; gold is 3 (2010 winner in a chunk that was not retrieved)."
+    },
+    {
+      "run_id": "20261117-080854_v1-on-v2_hybrid_k5",
+      "question_id": "v2_020",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k10",
+      "question_id": "v2_001",
+      "answer": "The 2002 FIFA World Cup was held in South Korea and Japan [2002_FIFA_World_Cup_chunk_001]. The 2014 FIFA World Cup took place in Brazil [2014_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k10",
+      "question_id": "v2_002",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k10",
+      "question_id": "v2_003",
+      "answer": "The 1998 FIFA World Cup final was staged at the Stade de France in the Parisian commune of Saint-Denis [1998_FIFA_World_Cup_chunk_001]. The 2010 FIFA World Cup final was played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k10",
+      "question_id": "v2_004",
+      "answer": "The 1970 FIFA World Cup was hosted by Mexico; it was the first World Cup staged in North America and the first held outside Europe and South America [1970_FIFA_World_Cup_chunk_001][1970_FIFA_World_Cup_chunk_003]. The 1994 FIFA World Cup was hosted by the United States, taking place from June 17 to July 17, 1994, at nine venues across the country [1994_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k10",
+      "question_id": "v2_005",
+      "answer": "Luka Modrić won the Golden Ball at the 2018 FIFA World Cup [2018_FIFA_World_Cup_chunk_001], and Lionel Messi won the Golden Ball at the 2022 FIFA World Cup [2022_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k10",
+      "question_id": "v2_006",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k10",
+      "question_id": "v2_007",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k10",
+      "question_id": "v2_008",
+      "answer": "Kylian Mbappé scored more: he had eight goals in 2022 [2022_FIFA_World_Cup_chunk_002], compared with Harry Kane's six goals in 2018 [2018_FIFA_World_Cup_chunk_002], a difference of two goals.",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k10",
+      "question_id": "v2_009",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k10",
+      "question_id": "v2_010",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k10",
+      "question_id": "v2_011",
+      "answer": "Spain won the 2010 World Cup, defeating the Netherlands 1–0 after extra time [2010_FIFA_World_Cup_chunk_001]. The final was played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k10",
+      "question_id": "v2_012",
+      "answer": "Brazil won the final, defeating Germany 2–0 [2002_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k10",
+      "question_id": "v2_013",
+      "answer": "The 2018 Golden Ball winner was Luka Modrić [2018_FIFA_World_Cup_chunk_002]. The 2022 Golden Ball winner was Lionel Messi [2022_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": "Same text as a frozen-run answer; label reused."
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k10",
+      "question_id": "v2_014",
+      "answer": "Argentina won the 1986 FIFA World Cup, their second title after winning in 1978 [1986_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k10",
+      "question_id": "v2_015",
+      "answer": "France hosted the 1998 tournament [1998_FIFA_World_Cup_chunk_001], and Brazil lost the final [1998_FIFA_World_Cup_chunk_029].",
+      "answer_label": "correct",
+      "notes": "Same text as a frozen-run answer; label reused."
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k10",
+      "question_id": "v2_016",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k10",
+      "question_id": "v2_017",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k10",
+      "question_id": "v2_018",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k10",
+      "question_id": "v2_019",
+      "answer": "Two: the 2018 Golden Glove winner is explicitly identified as Thibaut Courtois [2018_FIFA_World_Cup_chunk_002], and the 2022 Golden Glove winner is explicitly identified as Emiliano Martínez [2022_FIFA_World_Cup_chunk_002].",
+      "answer_label": "incorrect",
+      "notes": "Same text as a frozen-run answer; label reused."
+    },
+    {
+      "run_id": "20261117-080814_v1-on-v2_hybrid_k10",
+      "question_id": "v2_020",
+      "answer": "Four different host countries are represented: Mexico hosted the 1970 World Cup [2026_FIFA_World_Cup_chunk_001], France hosted the 1998 World Cup [1998_FIFA_World_Cup_chunk_001], South Africa hosted the 2010 World Cup [2010_FIFA_World_Cup_chunk_001], and Qatar hosted the 2022 World Cup [2026_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080901_v1-on-v2_hybrid_k10",
+      "question_id": "v2_001",
+      "answer": "The 2002 FIFA World Cup was held in South Korea and Japan [2002_FIFA_World_Cup_chunk_001]. The 2014 FIFA World Cup took place in Brazil [2014_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080901_v1-on-v2_hybrid_k10",
+      "question_id": "v2_002",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080901_v1-on-v2_hybrid_k10",
+      "question_id": "v2_003",
+      "answer": "The 1998 final was staged at the newly built Stade de France in the Parisian commune of Saint-Denis [1998_FIFA_World_Cup_chunk_001], and the 2010 final was played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080901_v1-on-v2_hybrid_k10",
+      "question_id": "v2_004",
+      "answer": "Mexico hosted the 1970 FIFA World Cup [1970_FIFA_World_Cup_chunk_001], and the United States hosted the 1994 FIFA World Cup [1994_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080901_v1-on-v2_hybrid_k10",
+      "question_id": "v2_005",
+      "answer": "Luka Modrić won the Golden Ball at the 2018 FIFA World Cup [2018_FIFA_World_Cup_chunk_001]. Lionel Messi won the Golden Ball at the 2022 FIFA World Cup [2022_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080901_v1-on-v2_hybrid_k10",
+      "question_id": "v2_006",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080901_v1-on-v2_hybrid_k10",
+      "question_id": "v2_007",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080901_v1-on-v2_hybrid_k10",
+      "question_id": "v2_008",
+      "answer": "Kylian Mbappé scored more: he scored eight goals in 2022 [2022_FIFA_World_Cup_chunk_002], while Harry Kane scored six in 2018 [2018_FIFA_World_Cup_chunk_002], so Mbappé scored two more.",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080901_v1-on-v2_hybrid_k10",
+      "question_id": "v2_009",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080901_v1-on-v2_hybrid_k10",
+      "question_id": "v2_010",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080901_v1-on-v2_hybrid_k10",
+      "question_id": "v2_011",
+      "answer": "Spain won the 2010 World Cup, beating the Netherlands 1–0 after extra time [2010_FIFA_World_Cup_chunk_001]. The final was played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": "Same text as a frozen-run answer; label reused."
+    },
+    {
+      "run_id": "20261117-080901_v1-on-v2_hybrid_k10",
+      "question_id": "v2_012",
+      "answer": "Brazil won the final held in Japan, defeating Germany 2–0 [2002_FIFA_World_Cup_chunk_001]; the final was hosted in Yokohama, Japan [2002_FIFA_World_Cup_chunk_015].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080901_v1-on-v2_hybrid_k10",
+      "question_id": "v2_013",
+      "answer": "The 2018 Golden Ball winner was Luka Modrić [2018_FIFA_World_Cup_chunk_002], in the tournament hosted by Russia [2018_FIFA_World_Cup_chunk_001]. In 2022, Lionel Messi won the Golden Ball as the tournament's best player [2022_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080901_v1-on-v2_hybrid_k10",
+      "question_id": "v2_014",
+      "answer": "Argentina won the 1986 FIFA World Cup, beating West Germany 3–2 in the final [1986_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080901_v1-on-v2_hybrid_k10",
+      "question_id": "v2_015",
+      "answer": "France hosted the 1998 tournament [1998_FIFA_World_Cup_chunk_001], and Brazil lost the final to France 3–0 [1998_FIFA_World_Cup_chunk_029].",
+      "answer_label": "correct",
+      "notes": "Same text as a frozen-run answer; label reused."
+    },
+    {
+      "run_id": "20261117-080901_v1-on-v2_hybrid_k10",
+      "question_id": "v2_016",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080901_v1-on-v2_hybrid_k10",
+      "question_id": "v2_017",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080901_v1-on-v2_hybrid_k10",
+      "question_id": "v2_018",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080901_v1-on-v2_hybrid_k10",
+      "question_id": "v2_019",
+      "answer": "The evidence explicitly identifies Golden Glove winners for 2018 (Thibaut Courtois) [2018_FIFA_World_Cup_chunk_002] and 2022 (Emiliano Martínez) [2022_FIFA_World_Cup_chunk_002], so the count is 2.",
+      "answer_label": "incorrect",
+      "notes": "Counts two Golden Glove winners; gold is 3 (2010 winner in a chunk that was not retrieved)."
+    },
+    {
+      "run_id": "20261117-080901_v1-on-v2_hybrid_k10",
+      "question_id": "v2_020",
+      "answer": "The 1970 World Cup was hosted by Mexico [2026_FIFA_World_Cup_chunk_001]; the 1998 World Cup was held in France [1998_FIFA_World_Cup_chunk_001]; the 2010 World Cup took place in South Africa [2010_FIFA_World_Cup_chunk_001]; and the 2022 World Cup was in Qatar [2026_FIFA_World_Cup_chunk_001]. Therefore, four different host countries are represented.",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v2-on-v2_hybrid_k5",
+      "question_id": "v2_001",
+      "answer": "The 2002 FIFA World Cup was hosted by South Korea and Japan [2002_FIFA_World_Cup_chunk_001]. The 2014 FIFA World Cup was hosted by Brazil [2014_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": "Same text as a frozen-run answer; label reused."
+    },
+    {
+      "run_id": "20261117-080814_v2-on-v2_hybrid_k5",
+      "question_id": "v2_002",
+      "answer": "France won the 1998 FIFA World Cup, beating Brazil 3–0 in the final [1998_FIFA_World_Cup_chunk_001]. Spain won the 2010 FIFA World Cup, beating the Netherlands 1–0 after extra time [2010_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v2-on-v2_hybrid_k5",
+      "question_id": "v2_003",
+      "answer": "The 1998 final was staged at the Stade de France in the Parisian commune of Saint-Denis [1998_FIFA_World_Cup_chunk_001]. The 2010 final was played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": "Same text as a frozen-run answer; label reused."
+    },
+    {
+      "run_id": "20261117-080814_v2-on-v2_hybrid_k5",
+      "question_id": "v2_004",
+      "answer": "Mexico hosted the 1970 FIFA World Cup [1970_FIFA_World_Cup_chunk_001], and the United States hosted the 1994 FIFA World Cup [1994_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v2-on-v2_hybrid_k5",
+      "question_id": "v2_005",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v2-on-v2_hybrid_k5",
+      "question_id": "v2_006",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v2-on-v2_hybrid_k5",
+      "question_id": "v2_007",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v2-on-v2_hybrid_k5",
+      "question_id": "v2_008",
+      "answer": "Kylian Mbappé in 2022 scored more goals as Golden Boot winner, with eight goals [2022_FIFA_World_Cup_chunk_002], compared to Harry Kane’s six goals in 2018 [2018_FIFA_World_Cup_chunk_002]; Mbappé scored two more.",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v2-on-v2_hybrid_k5",
+      "question_id": "v2_009",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v2-on-v2_hybrid_k5",
+      "question_id": "v2_010",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v2-on-v2_hybrid_k5",
+      "question_id": "v2_011",
+      "answer": "Spain won the 2010 tournament [2010_FIFA_World_Cup_chunk_001]. The final was played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v2-on-v2_hybrid_k5",
+      "question_id": "v2_012",
+      "answer": "Brazil won the final, which was held in Yokohama, Japan, defeating Germany 2–0 [2002_FIFA_World_Cup_chunk_020].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v2-on-v2_hybrid_k5",
+      "question_id": "v2_013",
+      "answer": "Luka Modrić won the Golden Ball in 2018 [2018_FIFA_World_Cup_chunk_002]. Lionel Messi won the Golden Ball in 2022 [2022_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v2-on-v2_hybrid_k5",
+      "question_id": "v2_014",
+      "answer": "Argentina won the 1986 FIFA World Cup [1986_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": "Same text as a frozen-run answer; label reused."
+    },
+    {
+      "run_id": "20261117-080814_v2-on-v2_hybrid_k5",
+      "question_id": "v2_015",
+      "answer": "France hosted the 1998 tournament [1998_FIFA_World_Cup_chunk_001], and Brazil lost the final [1998_FIFA_World_Cup_chunk_029].",
+      "answer_label": "correct",
+      "notes": "Same text as a frozen-run answer; label reused."
+    },
+    {
+      "run_id": "20261117-080814_v2-on-v2_hybrid_k5",
+      "question_id": "v2_016",
+      "answer": "Three: the 2010, 2018, and 2022 World Cups were won by teams other than the host nation. The 1998 World Cup was won by host France [1998_FIFA_World_Cup_chunk_001]; the 2010 World Cup was won by Spain, while South Africa was host [2010_FIFA_World_Cup_chunk_001]; the 2018 World Cup was won by France, while Russia was host [2018_FIFA_World_Cup_chunk_001]; the 2022 World Cup was won by Argentina, while Qatar was host [2022_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v2-on-v2_hybrid_k5",
+      "question_id": "v2_017",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v2-on-v2_hybrid_k5",
+      "question_id": "v2_018",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v2-on-v2_hybrid_k5",
+      "question_id": "v2_019",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080814_v2-on-v2_hybrid_k5",
+      "question_id": "v2_020",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080935_v2-on-v2_hybrid_k5",
+      "question_id": "v2_001",
+      "answer": "The 2002 FIFA World Cup was hosted by South Korea and Japan [2002_FIFA_World_Cup_chunk_001], while the 2014 FIFA World Cup was hosted by Brazil [2014_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080935_v2-on-v2_hybrid_k5",
+      "question_id": "v2_002",
+      "answer": "France won the 1998 FIFA World Cup, beating defending champions Brazil 3–0 in the final to win their first title [1998_FIFA_World_Cup_chunk_001]. Spain won the 2010 FIFA World Cup, beating the Netherlands 1–0 after extra time in the final to win their first world title [2010_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080935_v2-on-v2_hybrid_k5",
+      "question_id": "v2_003",
+      "answer": "The 1998 final was staged at the newly built Stade de France in the Parisian commune of Saint-Denis [1998_FIFA_World_Cup_chunk_001]. The 2010 final was played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080935_v2-on-v2_hybrid_k5",
+      "question_id": "v2_004",
+      "answer": "The 1970 FIFA World Cup was hosted by Mexico [1970_FIFA_World_Cup_chunk_001], and the 1994 FIFA World Cup was hosted by the United States [1994_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": "Same text as a frozen-run answer; label reused."
+    },
+    {
+      "run_id": "20261117-080935_v2-on-v2_hybrid_k5",
+      "question_id": "v2_005",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080935_v2-on-v2_hybrid_k5",
+      "question_id": "v2_006",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080935_v2-on-v2_hybrid_k5",
+      "question_id": "v2_007",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080935_v2-on-v2_hybrid_k5",
+      "question_id": "v2_008",
+      "answer": "Kylian Mbappé scored more: he scored eight goals in 2022 [2022_FIFA_World_Cup_chunk_002], while Harry Kane scored six in 2018 [2018_FIFA_World_Cup_chunk_002], so Mbappé scored 2 more goals.",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080935_v2-on-v2_hybrid_k5",
+      "question_id": "v2_009",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080935_v2-on-v2_hybrid_k5",
+      "question_id": "v2_010",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080935_v2-on-v2_hybrid_k5",
+      "question_id": "v2_011",
+      "answer": "Spain won the 2010 World Cup, beating the Netherlands 1–0 after extra time in the final [2010_FIFA_World_Cup_chunk_001]. The final was played at the Soccer City stadium in Johannesburg [2010_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080935_v2-on-v2_hybrid_k5",
+      "question_id": "v2_012",
+      "answer": "Brazil won the final held in Japan, defeating Germany 2–0 [2002_FIFA_World_Cup_chunk_001][2002_FIFA_World_Cup_chunk_020].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080935_v2-on-v2_hybrid_k5",
+      "question_id": "v2_013",
+      "answer": "Luka Modrić won the 2018 Golden Ball [2018_FIFA_World_Cup_chunk_002], and Lionel Messi won the same award in 2022 [2022_FIFA_World_Cup_chunk_002].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080935_v2-on-v2_hybrid_k5",
+      "question_id": "v2_014",
+      "answer": "Argentina won the 1986 FIFA World Cup [1986_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": "Same text as a frozen-run answer; label reused."
+    },
+    {
+      "run_id": "20261117-080935_v2-on-v2_hybrid_k5",
+      "question_id": "v2_015",
+      "answer": "France hosted the 1998 tournament [1998_FIFA_World_Cup_chunk_001]. Brazil lost the final to France 3–0 [1998_FIFA_World_Cup_chunk_029].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080935_v2-on-v2_hybrid_k5",
+      "question_id": "v2_016",
+      "answer": "Three. The 1998 World Cup was won by host France [1998_FIFA_World_Cup_chunk_001]; the 2010 World Cup was won by Spain, not host South Africa [2010_FIFA_World_Cup_chunk_001]; the 2018 World Cup was won by France, not host Russia [2018_FIFA_World_Cup_chunk_001]; and the 2022 World Cup was won by Argentina, not host Qatar [2026_FIFA_World_Cup_chunk_001][2018_FIFA_World_Cup_chunk_001].",
+      "answer_label": "correct",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080935_v2-on-v2_hybrid_k5",
+      "question_id": "v2_017",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080935_v2-on-v2_hybrid_k5",
+      "question_id": "v2_018",
+      "answer": "Cannot be determined from the given evidence.",
+      "answer_label": "abstained",
+      "notes": ""
+    },
+    {
+      "run_id": "20261117-080935_v2-on-v2_hybrid_k5",
+      "question_id": "v2_019",
+      "answer": "Two of the three: 2018 had Thibaut Courtois as Golden Glove winner [2018_FIFA_World_Cup_chunk_002], and 2022 had Emiliano Martínez as Golden Glove winner [2022_FIFA_World_Cup_chunk_002]; the evidence does not explicitly identify a 2010 Golden Glove winner.",
+      "answer_label": "incorrect",
+      "notes": "Counts two Golden Glove winners; gold is 3 (2010 winner in a chunk that was not retrieved)."
+    },
+    {
+      "run_id": "20261117-080935_v2-on-v2_hybrid_k5",
+      "question_id": "v2_020",
+      "answer": "The 1970 World Cup was hosted by Mexico [1970_FIFA_World_Cup_chunk_001], the 1998 World Cup by France [1998_FIFA_World_Cup_chunk_001], the 2010 World Cup by South Africa [2010_FIFA_World_Cup_chunk_001], and the 2022 World Cup by Qatar [2022_FIFA_World_Cup_chunk_001]. Therefore, four different host countries are represented.",
+      "answer_label": "correct",
+      "notes": ""
+    }
+  ],
+  "reviewed_on": "2026-11-17"
+}

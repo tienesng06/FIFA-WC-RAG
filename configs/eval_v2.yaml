@@ -1,0 +1,58 @@
+# V2 evaluation (PLAN Week 7, Phase 8): python -m scripts.evaluate_v2
+#
+# Frozen inputs. All three runs share benchmark v2, corpus v1, retriever hybrid
+# (RRF rrf_k=60, candidate_k=50), generator dsv4flash / deepseek-v4-flash at
+# temperature 0.0 and prompt rag-v1-001. They differ only in pipeline / top_k:
+#   v1_k5   V1-on-V2 baseline (same k as V1-on-V1)
+#   v1_k10  passage-budget control (about the V2 mean evidence size)
+#   v2      RAG V2: decomposition, per-query top_k = 5, merged + deduplicated,
+#           max_evidence = null (configs/rag_v2.yaml)
+# The two V1 runs were made at 5a50bba and V2 at 89a092e; the only code change
+# between them is the decomposer (prompt fix), which V1 does not use.
+
+corpus_version: v1
+benchmark: benchmark/v2/questions.json
+benchmark_revision: v2
+benchmark_file_sha256: 0a8d1ccc3879441e02914f5315f51e912ec0bdf5f0318430b9a0c4f728a46d21
+
+# V2 relevance: gold_passages are all required (all-support); a single hit is
+# not success. Cutoffs read the evidence ranking (V2: merged round-robin order).
+relevance: gold_passages
+retrieval_cutoffs: [5, 10]
+answer_normalization: lowercase, strip punctuation and articles, collapse whitespace
+
+# Prediction directories are gitignored; share them out of band with this file.
+prediction_runs:
+  - label: v1_k5
+    pipeline: v1
+    predictions: outputs/predictions/20261115-115313_v1-on-v2_hybrid_k5
+    citations: benchmark/annotations/citations/v2/20261115-115313_v1-on-v2_hybrid_k5.json
+  - label: v1_k10
+    pipeline: v1
+    predictions: outputs/predictions/20261115-115417_v1-on-v2_hybrid_k10
+    citations: benchmark/annotations/citations/v2/20261115-115417_v1-on-v2_hybrid_k10.json
+  - label: v2
+    pipeline: v2
+    predictions: outputs/predictions/20261117-075731_v2-on-v2_hybrid_k5
+    citations: benchmark/annotations/citations/v2/20261117-075731_v2-on-v2_hybrid_k5.json
+
+error_analysis:
+  error_labels: benchmark/annotations/v2_error_analysis.json
+
+output_dir: outputs/results/week7_v2
+
+# Run-to-run variation (python -m scripts.evaluate_v2 --repeats): each
+# configuration rerun twice more with identical settings at 89a092e. Only
+# answer correctness is labelled for these runs (no claim-level citations).
+repeats:
+  answer_labels: benchmark/annotations/v2_repeat_answer_labels.json
+  runs:
+    v1_k5:
+      - outputs/predictions/20261117-080814_v1-on-v2_hybrid_k5
+      - outputs/predictions/20261117-080854_v1-on-v2_hybrid_k5
+    v1_k10:
+      - outputs/predictions/20261117-080814_v1-on-v2_hybrid_k10
+      - outputs/predictions/20261117-080901_v1-on-v2_hybrid_k10
+    v2:
+      - outputs/predictions/20261117-080814_v2-on-v2_hybrid_k5
+      - outputs/predictions/20261117-080935_v2-on-v2_hybrid_k5
