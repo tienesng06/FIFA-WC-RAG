@@ -1,0 +1,831 @@
+{
+  "corpus_version": "v1.1",
+  "benchmark": "benchmark/synthetic/questions.json",
+  "evidence": "benchmark/synthetic/gold_evidence.json",
+  "benchmark_sha256": "895dec6ed2655f04c076b500d26febaac62c93492e4cbfbb116b783f14f0f175",
+  "evidence_sha256": "e8308c0ec740482dcfdbd6458a77ed81213332925f85a6e6b5ae94b1cf428176",
+  "chunks_sha256": "8dc776a4587b41b068051dfe92fc9008e2be4569912d06920fd2828dfd69da5f",
+  "evidence_review_status": "reviewed",
+  "unresolved_facts": {},
+  "quotes_not_found": {
+    "syn_champion_1930": [
+      "1930_FIFA_World_Cup: 'According to this source, Yugoslavia was placed third because of the semifinal loss to the eventual champions, Uruguay'"
+    ],
+    "syn_champion_1954": [
+      "1954_FIFA_World_Cup: \"West Germany's 1954 victory remains the only time that a team has won the World Cup without playing any team from outside its own continent; South Korea was in the same group, but with both team unseeded, they were not matched against each other\"",
+      "1954_FIFA_World_Cup: 'West Germany also became the first team to win the World Cup after having lost a match at the finals, losing 8–3 after pitting the backups against Hungary in the group stage with the intention of getting an additional play-off game'",
+      "1954_FIFA_World_Cup: \"West Germany's victory in the final is considered one of the greatest upsets of all time and one of the finest achievements in German sporting history\"",
+      "1954_FIFA_World_Cup: 'most average goals conceded per game, champions (West Germany, 2.33)'",
+      "1954_FIFA_World_Cup: 'most average goals scored per game, champions (West Germany, 4.17)'",
+      "1954_FIFA_World_Cup: 'most goals conceded, champions (West Germany, 14)'",
+      "1954_FIFA_World_Cup: 'most goals scored, champions (West Germany, 25)'"
+    ],
+    "syn_champion_1962": [
+      "1954_FIFA_World_Cup: 'Despite not winning the 1954 tournament, their fourth-place finish and their two previous World Cup titles made Uruguay the most successful World Cup nation for eight years, until Brazil won their second title in 1962'"
+    ],
+    "syn_champion_1966": [
+      "1966_FIFA_World_Cup: 'England defeated West Germany 4–2 in the final to win their first, and only, World Cup title'"
+    ],
+    "syn_champion_1978": [
+      "1978_FIFA_World_Cup: 'The Cup was won by the host nation, Argentina, who defeated the Netherlands 3–1 in the final, after extra time'"
+    ],
+    "syn_champion_1982": [
+      "1982_FIFA_World_Cup: \"Italy became the first team to advance from the first round without winning a game, drawing all three (while Cameroon were eliminated in the same way by virtue of having only one goal scored against Italy's two), and also the first of two World Cup winners to draw or lose three matches at the Finals (Argentina matched this by drawing two games and losing one in 2022)\""
+    ],
+    "syn_champion_1998": [
+      "2010_FIFA_World_Cup: 'They also had the fewest goals conceded for a champion (2), equal with Italy (2006) and France (1998)'"
+    ],
+    "syn_champion_2002": [
+      "2002_FIFA_World_Cup: 'However, the most potent team at the tournament, Brazil, prevailed, winning the final against Germany 2–0, making them the first and only country to have won the World Cup five times'"
+    ],
+    "syn_champion_2006": [
+      "2010_FIFA_World_Cup: 'They also had the fewest goals conceded for a champion (2), equal with Italy (2006) and France (1998)'",
+      "2018_FIFA_World_Cup: 'France won the match 4–2, claiming their second World Cup and becoming the fourth consecutive title won by a European team, after Italy in 2006, Spain in 2010, and Germany in 2014 - a winning streak for the teams representing the same continent that extended the record broken four years earlier'"
+    ],
+    "syn_champion_2010": [
+      "2018_FIFA_World_Cup: 'France won the match 4–2, claiming their second World Cup and becoming the fourth consecutive title won by a European team, after Italy in 2006, Spain in 2010, and Germany in 2014 - a winning streak for the teams representing the same continent that extended the record broken four years earlier'"
+    ],
+    "syn_champion_2014": [
+      "1958_FIFA_World_Cup: 'It also marks the first and only World Cup hosted in Europe not won by a European team, a feat mirrored in 2014 where a World Cup hosted in the Americas was not won by a team from the Americas for the first time, with Germany beating Argentina 1–0 at the final'",
+      "2018_FIFA_World_Cup: 'France won the match 4–2, claiming their second World Cup and becoming the fourth consecutive title won by a European team, after Italy in 2006, Spain in 2010, and Germany in 2014 - a winning streak for the teams representing the same continent that extended the record broken four years earlier'"
+    ],
+    "syn_champion_2018": [
+      "2018_FIFA_World_Cup: 'France won the match 4–2, claiming their second World Cup and becoming the fourth consecutive title won by a European team, after Italy in 2006, Spain in 2010, and Germany in 2014 - a winning streak for the teams representing the same continent that extended the record broken four years earlier'"
+    ],
+    "syn_champion_2022": [
+      "2026_FIFA_World_Cup: 'Argentina is the defending champion, having won its third World Cup in 2022'"
+    ],
+    "syn_host_1930": [
+      "1934_FIFA_World_Cup: 'Reigning World Cup holders Uruguay declined to participate, in protest at the refusal of several European countries to travel to South America for the previous World Cup, which Uruguay had hosted in 1930'"
+    ],
+    "syn_host_1934": [
+      "1934_FIFA_World_Cup: 'Hosts and favourites Italy won handsomely, defeating the USA 7–1; The New York Times correspondent wrote that \"only the fine goal-tending of Julius Hjulian of Chicago kept the score as low as it was\"'",
+      "1934_FIFA_World_Cup: 'Despite their role as hosts, Italy were still required to qualify, the only time the host needed to do so'"
+    ],
+    "syn_host_1938": [
+      "1958_FIFA_World_Cup: 'France, even as hosts in 1938, did not secure notable achievements; Yugoslavia failed to match their 1930 semi-final run, and both Paraguay and Scotland entered the tournament as underdogs'"
+    ],
+    "syn_host_1950": [
+      "1950_FIFA_World_Cup: 'Six venues in six cities around Brazil hosted the 22 matches played for this tournament'"
+    ],
+    "syn_host_1954": [
+      "1954_FIFA_World_Cup: 'The highest scoring match of a men’s World Cup happened in the quarterfinals of this tournament, when Austria defeated hosts Switzerland 7–5'"
+    ],
+    "syn_host_1966": [
+      "1966_FIFA_World_Cup: 'England was chosen as host nation for the 1966 World Cup in Rome, Italy, on 22 August 1960, over rival bids from West Germany and Spain'"
+    ],
+    "syn_host_1970": [
+      "2026_FIFA_World_Cup: 'With its past hosting of the 1970 and 1986 tournaments, Mexico became the first country to host or co-host the World Cup three times'"
+    ],
+    "syn_host_1974": [
+      "1966_FIFA_World_Cup: 'In 2008, Brazilian FIFA president from 1974 til 1998, João Havelange, accused this competition, along with the 1974 FIFA World Cup in West Germany for being fixed to benefit the host country'",
+      "2026_FIFA_World_Cup: 'Mexico City is the only capital of the three host nations chosen as a venue site; Ottawa and Washington, D.C., joined Bonn (West Germany, 1974) and Tokyo (Japan, 2002) as the only capital cities not selected to host World Cup matches'"
+    ],
+    "syn_host_1978": [
+      "1978_FIFA_World_Cup: 'The Cup was won by the host nation, Argentina, who defeated the Netherlands 3–1 in the final, after extra time'"
+    ],
+    "syn_host_1982": [
+      "1982_FIFA_World_Cup: \"The decision to host the World Cup in Spain was controversial: At the time of Spain being selected, the country was still under the dictatorship of Francisco Franco's regime, However, the regime of Francoist Spain had ended by 1975 with the death of Franco\""
+    ],
+    "syn_host_1986": [
+      "2026_FIFA_World_Cup: 'With its past hosting of the 1970 and 1986 tournaments, Mexico became the first country to host or co-host the World Cup three times'"
+    ],
+    "syn_host_2006": [
+      "2006_FIFA_World_Cup: 'Germany and Argentina ended 1–1 after extra time; the hosts edged out the Argentinians 4–2 on penalties to go through to the semi-finals (this was the first time Argentina had lost a World Cup penalty shootout: up until this match, Argentina and Germany had each participated in three penalty shootouts, winning all of them)'"
+    ],
+    "syn_host_2014": [
+      "2014_FIFA_World_Cup: \"Overall, Brazil conceded 14 goals in the tournament; this was the most by a team at any single World Cup since 1986, and the most by a host nation in history, although their fourth-place finish still represented Brazil's best result in a World Cup since their last win in 2002\""
+    ],
+    "syn_host_2018": [
+      "2018_FIFA_World_Cup: 'Between 2010 (when Russia were announced as hosts) and 2018, nine of the twelve stadiums were built (some in place of older, outdated venues) and the other three were renovated for the tournament'",
+      "2026_FIFA_World_Cup: 'In March 2017, FIFA president Gianni Infantino confirmed that \"Europe (UEFA) and Asia (AFC) are excluded from the bidding following the selection of Russia and Qatar in 2018 and 2022 respectively.\" Therefore, the 2026 World Cup could be hosted by one of the remaining four confederations: CONCACAF (North America; last hosted in 1994), CAF (Africa; last hosted in 2010), CONMEBOL (South America; last hosted in 2014), or OFC (Oceania, never hosted before), or potentially by AFC or UEFA in case no bid from the others met the requirements'"
+    ],
+    "syn_host_2022": [
+      "2022_FIFA_World_Cup: \"The choice to host the World Cup in Qatar attracted significant criticism, with concerns raised over the country's treatment of migrant workers, women, and members of the LGBTQ+ community, as well as Qatar's climate, lack of a strong football culture, scheduling changes, and allegations of bribery for hosting rights and wider FIFA corruption\"",
+      "2022_FIFA_World_Cup: 'Boycotts of the event were declared by several countries, clubs, and individual players, with former FIFA president Sepp Blatter twice stating that giving Qatar hosting rights was a \"mistake\"'",
+      "2026_FIFA_World_Cup: 'In March 2017, FIFA president Gianni Infantino confirmed that \"Europe (UEFA) and Asia (AFC) are excluded from the bidding following the selection of Russia and Qatar in 2018 and 2022 respectively.\" Therefore, the 2026 World Cup could be hosted by one of the remaining four confederations: CONCACAF (North America; last hosted in 1994), CAF (Africa; last hosted in 2010), CONMEBOL (South America; last hosted in 2014), or OFC (Oceania, never hosted before), or potentially by AFC or UEFA in case no bid from the others met the requirements'"
+    ],
+    "syn_runner_up_1958": [
+      "1958_FIFA_World_Cup: 'Defending champions West Germany were eliminated by runners-up Sweden and would lose to France in the match for third place'"
+    ],
+    "syn_runner_up_1966": [
+      "1966_FIFA_World_Cup: 'England defeated West Germany 4–2 in the final to win their first, and only, World Cup title'"
+    ],
+    "syn_runner_up_1978": [
+      "1978_FIFA_World_Cup: 'The Cup was won by the host nation, Argentina, who defeated the Netherlands 3–1 in the final, after extra time'"
+    ],
+    "syn_runner_up_2002": [
+      "2002_FIFA_World_Cup: 'However, the most potent team at the tournament, Brazil, prevailed, winning the final against Germany 2–0, making them the first and only country to have won the World Cup five times'"
+    ],
+    "syn_runner_up_2014": [
+      "1958_FIFA_World_Cup: 'It also marks the first and only World Cup hosted in Europe not won by a European team, a feat mirrored in 2014 where a World Cup hosted in the Americas was not won by a team from the Americas for the first time, with Germany beating Argentina 1–0 at the final'"
+    ],
+    "syn_final_score_1966": [
+      "1966_FIFA_World_Cup: 'England defeated West Germany 4–2 in the final to win their first, and only, World Cup title'"
+    ],
+    "syn_final_score_1978": [
+      "1978_FIFA_World_Cup: 'The Cup was won by the host nation, Argentina, who defeated the Netherlands 3–1 in the final, after extra time'"
+    ],
+    "syn_final_score_2002": [
+      "2002_FIFA_World_Cup: 'However, the most potent team at the tournament, Brazil, prevailed, winning the final against Germany 2–0, making them the first and only country to have won the World Cup five times'"
+    ],
+    "syn_final_score_2014": [
+      "1958_FIFA_World_Cup: 'It also marks the first and only World Cup hosted in Europe not won by a European team, a feat mirrored in 2014 where a World Cup hosted in the Americas was not won by a team from the Americas for the first time, with Germany beating Argentina 1–0 at the final'"
+    ],
+    "syn_final_score_2018": [
+      "2018_FIFA_World_Cup: 'France won the match 4–2, claiming their second World Cup and becoming the fourth consecutive title won by a European team, after Italy in 2006, Spain in 2010, and Germany in 2014 - a winning streak for the teams representing the same continent that extended the record broken four years earlier'"
+    ],
+    "syn_total_goals_1934": [
+      "1934_FIFA_World_Cup: 'In total, 70 goals were scored by 45 players, with none of them credited as an own goal'"
+    ],
+    "syn_top_scorer_1934": [
+      "1934_FIFA_World_Cup: 'With five goals, Oldřich Nejedlý was the top scorer in the tournament'"
+    ],
+    "syn_top_scorer_1966": [
+      "1966_FIFA_World_Cup: \"Portuguese striker Eusébio was the tournament's top scorer, with nine goals earning him the golden boot award with three goals more than second placed Helmut Haller\""
+    ],
+    "syn_md_champion_1958_1966": [
+      "1966_FIFA_World_Cup: 'England defeated West Germany 4–2 in the final to win their first, and only, World Cup title'"
+    ],
+    "syn_md_champion_1938_1954": [
+      "1954_FIFA_World_Cup: \"West Germany's 1954 victory remains the only time that a team has won the World Cup without playing any team from outside its own continent; South Korea was in the same group, but with both team unseeded, they were not matched against each other\"",
+      "1954_FIFA_World_Cup: 'West Germany also became the first team to win the World Cup after having lost a match at the finals, losing 8–3 after pitting the backups against Hungary in the group stage with the intention of getting an additional play-off game'",
+      "1954_FIFA_World_Cup: \"West Germany's victory in the final is considered one of the greatest upsets of all time and one of the finest achievements in German sporting history\"",
+      "1954_FIFA_World_Cup: 'most average goals conceded per game, champions (West Germany, 2.33)'",
+      "1954_FIFA_World_Cup: 'most average goals scored per game, champions (West Germany, 4.17)'",
+      "1954_FIFA_World_Cup: 'most goals conceded, champions (West Germany, 14)'",
+      "1954_FIFA_World_Cup: 'most goals scored, champions (West Germany, 25)'"
+    ],
+    "syn_md_champion_1930_2014": [
+      "1930_FIFA_World_Cup: 'According to this source, Yugoslavia was placed third because of the semifinal loss to the eventual champions, Uruguay'",
+      "1958_FIFA_World_Cup: 'It also marks the first and only World Cup hosted in Europe not won by a European team, a feat mirrored in 2014 where a World Cup hosted in the Americas was not won by a team from the Americas for the first time, with Germany beating Argentina 1–0 at the final'",
+      "2018_FIFA_World_Cup: 'France won the match 4–2, claiming their second World Cup and becoming the fourth consecutive title won by a European team, after Italy in 2006, Spain in 2010, and Germany in 2014 - a winning streak for the teams representing the same continent that extended the record broken four years earlier'"
+    ],
+    "syn_md_host_1962_1982": [
+      "1982_FIFA_World_Cup: \"The decision to host the World Cup in Spain was controversial: At the time of Spain being selected, the country was still under the dictatorship of Francisco Franco's regime, However, the regime of Francoist Spain had ended by 1975 with the death of Franco\""
+    ],
+    "syn_md_host_1958_1974": [
+      "1966_FIFA_World_Cup: 'In 2008, Brazilian FIFA president from 1974 til 1998, João Havelange, accused this competition, along with the 1974 FIFA World Cup in West Germany for being fixed to benefit the host country'",
+      "2026_FIFA_World_Cup: 'Mexico City is the only capital of the three host nations chosen as a venue site; Ottawa and Washington, D.C., joined Bonn (West Germany, 1974) and Tokyo (Japan, 2002) as the only capital cities not selected to host World Cup matches'"
+    ],
+    "syn_md_runner_up_1994_2002": [
+      "2002_FIFA_World_Cup: 'However, the most potent team at the tournament, Brazil, prevailed, winning the final against Germany 2–0, making them the first and only country to have won the World Cup five times'"
+    ],
+    "syn_md_final_score_1962_1966": [
+      "1966_FIFA_World_Cup: 'England defeated West Germany 4–2 in the final to win their first, and only, World Cup title'"
+    ],
+    "syn_md_total_goals_1934_1990": [
+      "1934_FIFA_World_Cup: 'In total, 70 goals were scored by 45 players, with none of them credited as an own goal'"
+    ],
+    "syn_mf_champion_runner_up_1930": [
+      "1930_FIFA_World_Cup: 'According to this source, Yugoslavia was placed third because of the semifinal loss to the eventual champions, Uruguay'"
+    ],
+    "syn_mf_total_goals_top_scorer_1934": [
+      "1934_FIFA_World_Cup: 'In total, 70 goals were scored by 45 players, with none of them credited as an own goal'",
+      "1934_FIFA_World_Cup: 'With five goals, Oldřich Nejedlý was the top scorer in the tournament'"
+    ],
+    "syn_mf_host_champion_1954": [
+      "1954_FIFA_World_Cup: 'The highest scoring match of a men’s World Cup happened in the quarterfinals of this tournament, when Austria defeated hosts Switzerland 7–5'",
+      "1954_FIFA_World_Cup: \"West Germany's 1954 victory remains the only time that a team has won the World Cup without playing any team from outside its own continent; South Korea was in the same group, but with both team unseeded, they were not matched against each other\"",
+      "1954_FIFA_World_Cup: 'West Germany also became the first team to win the World Cup after having lost a match at the finals, losing 8–3 after pitting the backups against Hungary in the group stage with the intention of getting an additional play-off game'",
+      "1954_FIFA_World_Cup: \"West Germany's victory in the final is considered one of the greatest upsets of all time and one of the finest achievements in German sporting history\"",
+      "1954_FIFA_World_Cup: 'most average goals conceded per game, champions (West Germany, 2.33)'",
+      "1954_FIFA_World_Cup: 'most average goals scored per game, champions (West Germany, 4.17)'",
+      "1954_FIFA_World_Cup: 'most goals conceded, champions (West Germany, 14)'",
+      "1954_FIFA_World_Cup: 'most goals scored, champions (West Germany, 25)'"
+    ],
+    "syn_mf_champion_final_score_1978": [
+      "1978_FIFA_World_Cup: 'The Cup was won by the host nation, Argentina, who defeated the Netherlands 3–1 in the final, after extra time'",
+      "1978_FIFA_World_Cup: 'The Cup was won by the host nation, Argentina, who defeated the Netherlands 3–1 in the final, after extra time'"
+    ],
+    "syn_mf_champion_runner_up_1982": [
+      "1982_FIFA_World_Cup: \"Italy became the first team to advance from the first round without winning a game, drawing all three (while Cameroon were eliminated in the same way by virtue of having only one goal scored against Italy's two), and also the first of two World Cup winners to draw or lose three matches at the Finals (Argentina matched this by drawing two games and losing one in 2022)\""
+    ],
+    "syn_mf_champion_final_score_1998": [
+      "2010_FIFA_World_Cup: 'They also had the fewest goals conceded for a champion (2), equal with Italy (2006) and France (1998)'"
+    ],
+    "syn_mf_champion_golden_ball_2002": [
+      "2002_FIFA_World_Cup: 'However, the most potent team at the tournament, Brazil, prevailed, winning the final against Germany 2–0, making them the first and only country to have won the World Cup five times'"
+    ],
+    "syn_mf_host_champion_2010": [
+      "2018_FIFA_World_Cup: 'France won the match 4–2, claiming their second World Cup and becoming the fourth consecutive title won by a European team, after Italy in 2006, Spain in 2010, and Germany in 2014 - a winning streak for the teams representing the same continent that extended the record broken four years earlier'"
+    ],
+    "syn_mf_champion_final_score_2014": [
+      "1958_FIFA_World_Cup: 'It also marks the first and only World Cup hosted in Europe not won by a European team, a feat mirrored in 2014 where a World Cup hosted in the Americas was not won by a team from the Americas for the first time, with Germany beating Argentina 1–0 at the final'",
+      "2018_FIFA_World_Cup: 'France won the match 4–2, claiming their second World Cup and becoming the fourth consecutive title won by a European team, after Italy in 2006, Spain in 2010, and Germany in 2014 - a winning streak for the teams representing the same continent that extended the record broken four years earlier'",
+      "1958_FIFA_World_Cup: 'It also marks the first and only World Cup hosted in Europe not won by a European team, a feat mirrored in 2014 where a World Cup hosted in the Americas was not won by a team from the Americas for the first time, with Germany beating Argentina 1–0 at the final'"
+    ],
+    "syn_mf_host_champion_2022": [
+      "2022_FIFA_World_Cup: \"The choice to host the World Cup in Qatar attracted significant criticism, with concerns raised over the country's treatment of migrant workers, women, and members of the LGBTQ+ community, as well as Qatar's climate, lack of a strong football culture, scheduling changes, and allegations of bribery for hosting rights and wider FIFA corruption\"",
+      "2022_FIFA_World_Cup: 'Boycotts of the event were declared by several countries, clubs, and individual players, with former FIFA president Sepp Blatter twice stating that giving Qatar hosting rights was a \"mistake\"'",
+      "2026_FIFA_World_Cup: 'In March 2017, FIFA president Gianni Infantino confirmed that \"Europe (UEFA) and Asia (AFC) are excluded from the bidding following the selection of Russia and Qatar in 2018 and 2022 respectively.\" Therefore, the 2026 World Cup could be hosted by one of the remaining four confederations: CONCACAF (North America; last hosted in 1994), CAF (Africa; last hosted in 2010), CONMEBOL (South America; last hosted in 2014), or OFC (Oceania, never hosted before), or potentially by AFC or UEFA in case no bid from the others met the requirements'",
+      "2026_FIFA_World_Cup: 'Argentina is the defending champion, having won its third World Cup in 2022'"
+    ]
+  },
+  "group_sizes": {
+    "syn_champion_1930": [
+      9
+    ],
+    "syn_champion_1934": [
+      8
+    ],
+    "syn_champion_1938": [
+      8
+    ],
+    "syn_champion_1950": [
+      6
+    ],
+    "syn_champion_1954": [
+      6
+    ],
+    "syn_champion_1958": [
+      5
+    ],
+    "syn_champion_1962": [
+      6
+    ],
+    "syn_champion_1966": [
+      7
+    ],
+    "syn_champion_1970": [
+      7
+    ],
+    "syn_champion_1974": [
+      9
+    ],
+    "syn_champion_1978": [
+      7
+    ],
+    "syn_champion_1982": [
+      9
+    ],
+    "syn_champion_1986": [
+      10
+    ],
+    "syn_champion_1990": [
+      5
+    ],
+    "syn_champion_1994": [
+      7
+    ],
+    "syn_champion_1998": [
+      9
+    ],
+    "syn_champion_2002": [
+      5
+    ],
+    "syn_champion_2006": [
+      8
+    ],
+    "syn_champion_2010": [
+      15
+    ],
+    "syn_champion_2014": [
+      8
+    ],
+    "syn_champion_2018": [
+      4
+    ],
+    "syn_champion_2022": [
+      6
+    ],
+    "syn_host_1930": [
+      7
+    ],
+    "syn_host_1934": [
+      10
+    ],
+    "syn_host_1938": [
+      8
+    ],
+    "syn_host_1950": [
+      9
+    ],
+    "syn_host_1954": [
+      7
+    ],
+    "syn_host_1958": [
+      9
+    ],
+    "syn_host_1962": [
+      7
+    ],
+    "syn_host_1966": [
+      8
+    ],
+    "syn_host_1970": [
+      16
+    ],
+    "syn_host_1974": [
+      12
+    ],
+    "syn_host_1978": [
+      8
+    ],
+    "syn_host_1982": [
+      6
+    ],
+    "syn_host_1986": [
+      13
+    ],
+    "syn_host_1990": [
+      15
+    ],
+    "syn_host_1994": [
+      14
+    ],
+    "syn_host_1998": [
+      12
+    ],
+    "syn_host_2002": [
+      9
+    ],
+    "syn_host_2006": [
+      9
+    ],
+    "syn_host_2010": [
+      10
+    ],
+    "syn_host_2014": [
+      9
+    ],
+    "syn_host_2018": [
+      12
+    ],
+    "syn_host_2022": [
+      23
+    ],
+    "syn_runner_up_1930": [
+      4
+    ],
+    "syn_runner_up_1934": [
+      4
+    ],
+    "syn_runner_up_1938": [
+      4
+    ],
+    "syn_runner_up_1950": [
+      3
+    ],
+    "syn_runner_up_1954": [
+      5
+    ],
+    "syn_runner_up_1958": [
+      4
+    ],
+    "syn_runner_up_1962": [
+      4
+    ],
+    "syn_runner_up_1966": [
+      5
+    ],
+    "syn_runner_up_1970": [
+      4
+    ],
+    "syn_runner_up_1974": [
+      5
+    ],
+    "syn_runner_up_1978": [
+      4
+    ],
+    "syn_runner_up_1982": [
+      8
+    ],
+    "syn_runner_up_1986": [
+      5
+    ],
+    "syn_runner_up_1990": [
+      5
+    ],
+    "syn_runner_up_1994": [
+      4
+    ],
+    "syn_runner_up_1998": [
+      4
+    ],
+    "syn_runner_up_2002": [
+      4
+    ],
+    "syn_runner_up_2006": [
+      4
+    ],
+    "syn_runner_up_2010": [
+      5
+    ],
+    "syn_runner_up_2014": [
+      5
+    ],
+    "syn_runner_up_2018": [
+      3
+    ],
+    "syn_runner_up_2022": [
+      4
+    ],
+    "syn_final_score_1930": [
+      2
+    ],
+    "syn_final_score_1934": [
+      2
+    ],
+    "syn_final_score_1938": [
+      3
+    ],
+    "syn_final_score_1954": [
+      2
+    ],
+    "syn_final_score_1958": [
+      2
+    ],
+    "syn_final_score_1962": [
+      3
+    ],
+    "syn_final_score_1966": [
+      2
+    ],
+    "syn_final_score_1970": [
+      3
+    ],
+    "syn_final_score_1974": [
+      2
+    ],
+    "syn_final_score_1978": [
+      3
+    ],
+    "syn_final_score_1982": [
+      3
+    ],
+    "syn_final_score_1986": [
+      2
+    ],
+    "syn_final_score_1990": [
+      3
+    ],
+    "syn_final_score_1994": [
+      2
+    ],
+    "syn_final_score_1998": [
+      2
+    ],
+    "syn_final_score_2002": [
+      2
+    ],
+    "syn_final_score_2006": [
+      2
+    ],
+    "syn_final_score_2010": [
+      2
+    ],
+    "syn_final_score_2014": [
+      3
+    ],
+    "syn_final_score_2018": [
+      2
+    ],
+    "syn_final_score_2022": [
+      2
+    ],
+    "syn_total_goals_1930": [
+      2
+    ],
+    "syn_total_goals_1934": [
+      2
+    ],
+    "syn_total_goals_1938": [
+      2
+    ],
+    "syn_total_goals_1950": [
+      2
+    ],
+    "syn_total_goals_1954": [
+      2
+    ],
+    "syn_total_goals_1958": [
+      2
+    ],
+    "syn_total_goals_1962": [
+      2
+    ],
+    "syn_total_goals_1966": [
+      2
+    ],
+    "syn_total_goals_1970": [
+      2
+    ],
+    "syn_total_goals_1974": [
+      2
+    ],
+    "syn_total_goals_1978": [
+      2
+    ],
+    "syn_total_goals_1982": [
+      2
+    ],
+    "syn_total_goals_1986": [
+      2
+    ],
+    "syn_total_goals_1990": [
+      4
+    ],
+    "syn_total_goals_1994": [
+      2
+    ],
+    "syn_total_goals_1998": [
+      3
+    ],
+    "syn_total_goals_2002": [
+      3
+    ],
+    "syn_total_goals_2006": [
+      2
+    ],
+    "syn_total_goals_2010": [
+      2
+    ],
+    "syn_total_goals_2014": [
+      2
+    ],
+    "syn_total_goals_2018": [
+      2
+    ],
+    "syn_total_goals_2022": [
+      3
+    ],
+    "syn_golden_ball_1982": [
+      1
+    ],
+    "syn_golden_ball_1986": [
+      2
+    ],
+    "syn_golden_ball_1990": [
+      1
+    ],
+    "syn_golden_ball_1994": [
+      2
+    ],
+    "syn_golden_ball_1998": [
+      1
+    ],
+    "syn_golden_ball_2002": [
+      1
+    ],
+    "syn_golden_ball_2006": [
+      1
+    ],
+    "syn_golden_ball_2010": [
+      1
+    ],
+    "syn_golden_ball_2018": [
+      2
+    ],
+    "syn_golden_ball_2022": [
+      2
+    ],
+    "syn_golden_boot_1982": [
+      2
+    ],
+    "syn_golden_boot_1986": [
+      3
+    ],
+    "syn_golden_boot_1990": [
+      3
+    ],
+    "syn_golden_boot_1994": [
+      3
+    ],
+    "syn_golden_boot_1998": [
+      2
+    ],
+    "syn_golden_boot_2002": [
+      3
+    ],
+    "syn_golden_boot_2006": [
+      3
+    ],
+    "syn_golden_boot_2010": [
+      2
+    ],
+    "syn_golden_boot_2014": [
+      1
+    ],
+    "syn_golden_boot_2018": [
+      2
+    ],
+    "syn_golden_boot_2022": [
+      2
+    ],
+    "syn_top_scorer_1930": [
+      2
+    ],
+    "syn_top_scorer_1934": [
+      2
+    ],
+    "syn_top_scorer_1938": [
+      2
+    ],
+    "syn_top_scorer_1950": [
+      2
+    ],
+    "syn_top_scorer_1954": [
+      2
+    ],
+    "syn_top_scorer_1958": [
+      2
+    ],
+    "syn_top_scorer_1966": [
+      4
+    ],
+    "syn_top_scorer_1970": [
+      4
+    ],
+    "syn_top_scorer_1974": [
+      2
+    ],
+    "syn_top_scorer_1978": [
+      3
+    ],
+    "syn_golden_glove_1994": [
+      1
+    ],
+    "syn_golden_glove_1998": [
+      1
+    ],
+    "syn_golden_glove_2002": [
+      1
+    ],
+    "syn_golden_glove_2006": [
+      1
+    ],
+    "syn_golden_glove_2010": [
+      1
+    ],
+    "syn_golden_glove_2014": [
+      1
+    ],
+    "syn_golden_glove_2018": [
+      2
+    ],
+    "syn_golden_glove_2022": [
+      2
+    ],
+    "syn_md_champion_1958_1966": [
+      5,
+      7
+    ],
+    "syn_md_champion_1938_1954": [
+      8,
+      6
+    ],
+    "syn_md_champion_1930_2014": [
+      9,
+      8
+    ],
+    "syn_md_host_1962_1982": [
+      7,
+      6
+    ],
+    "syn_md_host_1990_2002": [
+      15,
+      9
+    ],
+    "syn_md_host_1958_1974": [
+      9,
+      12
+    ],
+    "syn_md_runner_up_1954_1970": [
+      5,
+      4
+    ],
+    "syn_md_runner_up_1994_2002": [
+      4,
+      4
+    ],
+    "syn_md_final_score_1962_1966": [
+      3,
+      2
+    ],
+    "syn_md_final_score_1962_1994": [
+      3,
+      2
+    ],
+    "syn_md_final_score_1930_1954": [
+      2,
+      2
+    ],
+    "syn_md_total_goals_1938_1958": [
+      2,
+      2
+    ],
+    "syn_md_total_goals_1950_1982": [
+      2,
+      2
+    ],
+    "syn_md_total_goals_1934_1990": [
+      2,
+      4
+    ],
+    "syn_md_golden_ball_1986_2018": [
+      2,
+      2
+    ],
+    "syn_md_golden_ball_1990_2018": [
+      1,
+      2
+    ],
+    "syn_md_golden_boot_1986_1994": [
+      3,
+      3
+    ],
+    "syn_md_golden_boot_1986_2010": [
+      3,
+      2
+    ],
+    "syn_md_top_scorer_1974_1978": [
+      2,
+      3
+    ],
+    "syn_md_golden_glove_2006_2022": [
+      1,
+      2
+    ],
+    "syn_mf_champion_runner_up_1930": [
+      9,
+      4
+    ],
+    "syn_mf_total_goals_top_scorer_1934": [
+      2,
+      2
+    ],
+    "syn_mf_total_goals_top_scorer_1938": [
+      2,
+      2
+    ],
+    "syn_mf_champion_runner_up_1950": [
+      6,
+      3
+    ],
+    "syn_mf_host_champion_1954": [
+      7,
+      6
+    ],
+    "syn_mf_champion_final_score_1958": [
+      5,
+      2
+    ],
+    "syn_mf_champion_runner_up_1970": [
+      7,
+      4
+    ],
+    "syn_mf_champion_runner_up_1974": [
+      9,
+      5
+    ],
+    "syn_mf_champion_final_score_1978": [
+      7,
+      3
+    ],
+    "syn_mf_champion_runner_up_1982": [
+      9,
+      8
+    ],
+    "syn_mf_champion_golden_ball_1986": [
+      10,
+      2
+    ],
+    "syn_mf_champion_final_score_1990": [
+      5,
+      3
+    ],
+    "syn_mf_champion_golden_ball_1994": [
+      7,
+      2
+    ],
+    "syn_mf_champion_final_score_1998": [
+      9,
+      2
+    ],
+    "syn_mf_champion_golden_ball_2002": [
+      5,
+      1
+    ],
+    "syn_mf_total_goals_golden_boot_2006": [
+      2,
+      3
+    ],
+    "syn_mf_host_champion_2010": [
+      10,
+      15
+    ],
+    "syn_mf_champion_final_score_2014": [
+      8,
+      3
+    ],
+    "syn_mf_total_goals_golden_boot_2018": [
+      2,
+      2
+    ],
+    "syn_mf_host_champion_2022": [
+      23,
+      6
+    ]
+  }
+}
