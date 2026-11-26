@@ -1,0 +1,1744 @@
+{
+  "schema_version": "gold-evidence-2",
+  "benchmark": "benchmark/v2/questions.json",
+  "criterion": "Same as benchmark/annotations/gold_evidence/v1.json: a quote must explicitly state the fact for the asked tournament, in that tournament's article, or in another article only when the sentence names the year. Final scores count from a sentence about the final or from the final's match line (either team order). Infobox host/champion lines and labelled award lines (Golden Ball/Boot/Glove) count; 'Best player' / 'Top scorer' / 'Best goalkeeper' infobox lines do not.",
+  "semantics": "Each item is one needed fact (all-support): a question is fully supported when every fact has at least one satisfying chunk in the evidence. A chunk satisfies a fact when it belongs to a quote's doc_id and contains the quote after whitespace normalisation and case folding. Quotes may exist in only one corpus (found_in lists v1 and/or v1.1, recomputed by the maintainer); a quote absent from one corpus is not an error, and every fact must resolve in every corpus that is compared.",
+  "procedure": "Facts follow gold_answer and notes of benchmark V2 (one per gold passage need). Quotes were chosen from candidate sentences found in corpora v1 and v1.1 by fact patterns (benchmark/annotations/v2_answer_facts.json), not from predictions. Deviation from the original gold: for the 2002 final score, 2002 chunk_020 ('two goals from Ronaldo ... victory over Germany') is not accepted because it does not state the score; it stays accepted for 'final won by Brazil' (v2_012). v2_016: 2018 chunk_002 (award list) and 2022 chunk_037 (match report cut before the result) state none of the needed facts and are not accepted. v2_012 keeps the original annotation's co-host fact (2002 hosted by South Korea and Japan).",
+  "annotator": "claude-draft, reviewed by B",
+  "review_status": "reviewed",
+  "annotated_on": "2026-11-17",
+  "items": {
+    "v2_001": [
+      {
+        "fact": "2002 hosts: South Korea and Japan",
+        "quotes": [
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "at sites in South Korea and Japan",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "South Korea and Japan were selected as hosts by FIFA",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "South Korea and Japan were chosen unanimously as co-hosts",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "2002 FIFA World Cup – Host countries: South Korea; Japan.",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "2014 host: Brazil",
+        "quotes": [
+          {
+            "doc_id": "2014_FIFA_World_Cup",
+            "quote": "It took place in Brazil from 12 June to 13 July 2014",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2014_FIFA_World_Cup",
+            "quote": "Brazil was officially elected as host nation",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2014_FIFA_World_Cup",
+            "quote": "2014 FIFA World Cup – Host country: Brazil.",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v2_002": [
+      {
+        "fact": "1998 winner: France",
+        "quotes": [
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "The tournament was won by host country France",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "The win gave France their first World Cup title",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "France defeated holders Brazil 3–0",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "1998 FIFA World Cup – Champions: France",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1986_FIFA_World_Cup",
+            "quote": "France (who won the 1998 tournament)",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "2010 winner: Spain",
+        "quotes": [
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "the Netherlands 1–0 after extra time to win their first world title",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "The win gave Spain their first World Cup title",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "Spain defeated the Netherlands 1–0",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "2010 FIFA World Cup – Champions: Spain",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1986_FIFA_World_Cup",
+            "quote": "Spain (who won the 2010 tournament)",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "Spain (who won the 2010 tournament)",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1974_FIFA_World_Cup",
+            "quote": "defeated the Netherlands in the 2010 FIFA World Cup final",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v2_003": [
+      {
+        "fact": "1998 final venue: Stade de France, Saint-Denis",
+        "quotes": [
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "The final was held on 12 July 1998 at the Stade de France",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "opening match and final staged at the newly built Stade de France",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "1998 FIFA World Cup – Final match on 12 July 1998: Brazil 0–3 France. Goals – Brazil: none; France: Zidane 27', 45+1'; Petit 90+3'. Winner: France. Venue: Stade de France, Saint-Denis. Attendance: 80,000. Referee: Said Belqola (Morocco).",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "2010 final venue: Soccer City, Johannesburg",
+        "quotes": [
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "The final was held on 11 July 2010 at Soccer City",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "with the opening and final played at the Soccer City stadium",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "2010 FIFA World Cup – Final match on 11 July 2010: Netherlands 0–1 (a.e.t.) Spain. Goals – Netherlands: none; Spain: Iniesta 116'. Winner: Spain. Venue: Soccer City, Johannesburg. Attendance: 84,490. Referee: Howard Webb (England).",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v2_004": [
+      {
+        "fact": "1970 host: Mexico",
+        "quotes": [
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "Held from 31 May to 21 June in Mexico",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "join host nation Mexico",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "Mexico was chosen as the host nation",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "1970 FIFA World Cup – Host country: Mexico.",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2026_FIFA_World_Cup",
+            "quote": "Mexico became the first country to host the World Cup three times, having hosted the 1970 and 1986 tournaments",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1986_FIFA_World_Cup",
+            "quote": "after previously hosting the 1970 edition",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2026_FIFA_World_Cup",
+            "quote": "With its past hosting of the 1970 and 1986 tournaments, Mexico",
+            "from": "restored after review: corpus v1 wording",
+            "found_in": [
+              "v1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "1994 host: United States",
+        "quotes": [
+          {
+            "doc_id": "1994_FIFA_World_Cup",
+            "quote": "It was hosted by the United States and took place",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1994_FIFA_World_Cup",
+            "quote": "The United States was chosen as the host by FIFA",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1994_FIFA_World_Cup",
+            "quote": "1994 FIFA World Cup – Host country: United States.",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v2_005": [
+      {
+        "fact": "2018 Golden Ball: Luka Modrić",
+        "quotes": [
+          {
+            "doc_id": "2018_FIFA_World_Cup",
+            "quote": "Luka Modrić was voted the tournament's best player and awarded the Golden Ball",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2018_FIFA_World_Cup",
+            "quote": "Golden Ball: Luka Modrić",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "2022 Golden Ball: Lionel Messi",
+        "quotes": [
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "Lionel Messi was voted the tournament's best player, winning his second Golden Ball",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "Golden Ball: Lionel Messi",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v2_006": [
+      {
+        "fact": "1970 final: Brazil 4–1 Italy",
+        "quotes": [
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "In the tournament final, Brazil won 4–1 against Italy",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "secured a 4–1 victory and a record third World Cup triumph",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "1970 FIFA World Cup – Final match on 21 June 1970: Brazil 4–1 Italy. Goals – Brazil: Pelé 18'; Gérson 66'; Jairzinho 71'; Carlos Alberto 86'; Italy: Boninsegna 37'. Winner: Brazil. Venue: Estadio Azteca, Mexico City. Attendance: 107,412. Referee: Rudi Glöckner (East Germany).",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "1998 final: France 3–0 Brazil",
+        "quotes": [
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "beat defending champions Brazil 3–0 in the final",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "France defeated holders Brazil 3–0",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "1998 FIFA World Cup – Final match on 12 July 1998: Brazil 0–3 France. Goals – Brazil: none; France: Zidane 27', 45+1'; Petit 90+3'. Winner: France. Venue: Stade de France, Saint-Denis. Attendance: 80,000. Referee: Said Belqola (Morocco).",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v2_007": [
+      {
+        "fact": "2002 final: Brazil 2–0 Germany",
+        "quotes": [
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "Brazil ultimately defeated Germany 2–0 in the finals",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "2002 FIFA World Cup – Final match on 30 June 2002: Germany 0–2 Brazil. Goals – Germany: none; Brazil: Ronaldo 67', 79'. Winner: Brazil. Venue: International Stadium, Yokohama. Attendance: 69,029. Referee: Pierluigi Collina (Italy).",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "winning the final against Germany 2–0",
+            "from": "restored after review: corpus v1 wording",
+            "found_in": [
+              "v1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "2010 final: Spain 1–0 Netherlands (a.e.t.)",
+        "quotes": [
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "beat third-time losing finalists the Netherlands 1–0",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "Spain defeated the Netherlands 1–0",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "2010 FIFA World Cup – Final match on 11 July 2010: Netherlands 0–1 (a.e.t.) Spain. Goals – Netherlands: none; Spain: Iniesta 116'. Winner: Spain. Venue: Soccer City, Johannesburg. Attendance: 84,490. Referee: Howard Webb (England).",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v2_008": [
+      {
+        "fact": "2018: Harry Kane scored 6 goals (Golden Boot)",
+        "quotes": [
+          {
+            "doc_id": "2018_FIFA_World_Cup",
+            "quote": "Harry Kane won the Golden Boot after scoring the most goals during the tournament with six",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2018_FIFA_World_Cup",
+            "quote": "Golden Boot: Harry Kane; (6 goals",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "2022: Kylian Mbappé scored 8 goals (Golden Boot)",
+        "quotes": [
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "won the Golden Boot as he scored the most goals (eight)",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "Boot as he scored the most goals (eight)",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "Golden Boot: Kylian Mbappé 8 goals",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v2_009": [
+      {
+        "fact": "1966 final: England 4–2 West Germany",
+        "quotes": [
+          {
+            "doc_id": "1966_FIFA_World_Cup",
+            "quote": "England defeated West Germany 4–2 in the final",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1966_FIFA_World_Cup",
+            "quote": "1966 FIFA World Cup – Final match on 30 July 1966: England 4–2 (a.e.t.) West Germany. Goals – England: Hurst 18', 101', 120'; Peters 78'; West Germany: Haller 12'; Weber 89'. Winner: England. Venue: Wembley Stadium, London. Attendance: 96,924. Referee: Gottfried Dienst (Switzerland).",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "2010 final: Spain 1–0 Netherlands (a.e.t.)",
+        "quotes": [
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "beat third-time losing finalists the Netherlands 1–0",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "Spain defeated the Netherlands 1–0",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "2010 FIFA World Cup – Final match on 11 July 2010: Netherlands 0–1 (a.e.t.) Spain. Goals – Netherlands: none; Spain: Iniesta 116'. Winner: Spain. Venue: Soccer City, Johannesburg. Attendance: 84,490. Referee: Howard Webb (England).",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v2_010": [
+      {
+        "fact": "1982 total goals: 146",
+        "quotes": [
+          {
+            "doc_id": "1982_FIFA_World_Cup",
+            "quote": "146 goals were scored by 100 players",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1982_FIFA_World_Cup",
+            "quote": "1982 FIFA World Cup – Goals scored: 146",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "2022 total goals: 172",
+        "quotes": [
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "There were 172 goals scored in 64 matches",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "With 172 goals, the tournament set a record",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "2022 FIFA World Cup – Goals scored: 172",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v2_011": [
+      {
+        "fact": "2010 winner: Spain",
+        "quotes": [
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "the Netherlands 1–0 after extra time to win their first world title",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "The win gave Spain their first World Cup title",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "Spain defeated the Netherlands 1–0",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "2010 FIFA World Cup – Champions: Spain",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1986_FIFA_World_Cup",
+            "quote": "Spain (who won the 2010 tournament)",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "Spain (who won the 2010 tournament)",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1974_FIFA_World_Cup",
+            "quote": "defeated the Netherlands in the 2010 FIFA World Cup final",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "2010 final venue: Soccer City, Johannesburg",
+        "quotes": [
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "The final was held on 11 July 2010 at Soccer City",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "with the opening and final played at the Soccer City stadium",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "2010 FIFA World Cup – Final match on 11 July 2010: Netherlands 0–1 (a.e.t.) Spain. Goals – Netherlands: none; Spain: Iniesta 116'. Winner: Spain. Venue: Soccer City, Johannesburg. Attendance: 84,490. Referee: Howard Webb (England).",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v2_012": [
+      {
+        "fact": "2002 hosts: South Korea and Japan",
+        "quotes": [
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "at sites in South Korea and Japan",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "South Korea and Japan were selected as hosts by FIFA",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "South Korea and Japan were chosen unanimously as co-hosts",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "2002 FIFA World Cup – Host countries: South Korea; Japan.",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "2002 final held in Yokohama, Japan",
+        "quotes": [
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "final match hosted by Japan at International Stadium in Yokohama",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "Yokohama, Japan, hosted the final",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "In the final match held in Yokohama, Japan",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "2002 FIFA World Cup – Final match on 30 June 2002: Germany 0–2 Brazil. Goals – Germany: none; Brazil: Ronaldo 67', 79'. Winner: Brazil. Venue: International Stadium, Yokohama. Attendance: 69,029. Referee: Pierluigi Collina (Italy).",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "2002 final won by Brazil",
+        "quotes": [
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "two goals from Ronaldo secured the World Cup for Brazil",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "Brazil ultimately defeated Germany 2–0 in the finals",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "2002 FIFA World Cup – Final match on 30 June 2002: Germany 0–2 Brazil. Goals – Germany: none; Brazil: Ronaldo 67', 79'. Winner: Brazil. Venue: International Stadium, Yokohama. Attendance: 69,029. Referee: Pierluigi Collina (Italy).",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "2002 FIFA World Cup – Champions: Brazil",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "winning the final against Germany 2–0",
+            "from": "restored after review: corpus v1 wording",
+            "found_in": [
+              "v1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v2_013": [
+      {
+        "fact": "2018 tournament hosted by Russia",
+        "quotes": [
+          {
+            "doc_id": "2018_FIFA_World_Cup",
+            "quote": "It took place in Russia from 14 June to 15 July 2018",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2018_FIFA_World_Cup",
+            "quote": "the host nation Russia qualified automatically",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2018_FIFA_World_Cup",
+            "quote": "2018 FIFA World Cup – Host country: Russia.",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "2018 Golden Ball: Luka Modrić",
+        "quotes": [
+          {
+            "doc_id": "2018_FIFA_World_Cup",
+            "quote": "Luka Modrić was voted the tournament's best player and awarded the Golden Ball",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2018_FIFA_World_Cup",
+            "quote": "Golden Ball: Luka Modrić",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "2022 Golden Ball: Lionel Messi",
+        "quotes": [
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "Lionel Messi was voted the tournament's best player, winning his second Golden Ball",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "Golden Ball: Lionel Messi",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v2_014": [
+      {
+        "fact": "1970 host: Mexico",
+        "quotes": [
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "Held from 31 May to 21 June in Mexico",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "join host nation Mexico",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "Mexico was chosen as the host nation",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "1970 FIFA World Cup – Host country: Mexico.",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2026_FIFA_World_Cup",
+            "quote": "Mexico became the first country to host the World Cup three times, having hosted the 1970 and 1986 tournaments",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1986_FIFA_World_Cup",
+            "quote": "after previously hosting the 1970 edition",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2026_FIFA_World_Cup",
+            "quote": "With its past hosting of the 1970 and 1986 tournaments, Mexico",
+            "from": "restored after review: corpus v1 wording",
+            "found_in": [
+              "v1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "1986 winner: Argentina",
+        "quotes": [
+          {
+            "doc_id": "1986_FIFA_World_Cup",
+            "quote": "The World Cup was won by Argentina",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1986_FIFA_World_Cup",
+            "quote": "Argentina beat West Germany 3–2 in the final",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1986_FIFA_World_Cup",
+            "quote": "1986 FIFA World Cup – Champions: Argentina",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v2_015": [
+      {
+        "fact": "1998 host: France",
+        "quotes": [
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "The finals tournament was held in France",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "The tournament was won by host country France",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "1998 FIFA World Cup – Host country: France.",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "1998 final lost by Brazil",
+        "quotes": [
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "beat defending champions Brazil 3–0 in the final",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "France defeated holders Brazil 3–0",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "1998 FIFA World Cup – Runners-up: Brazil",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "1998 FIFA World Cup – Final match on 12 July 1998: Brazil 0–3 France. Goals – Brazil: none; France: Zidane 27', 45+1'; Petit 90+3'. Winner: France. Venue: Stade de France, Saint-Denis. Attendance: 80,000. Referee: Said Belqola (Morocco).",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v2_016": [
+      {
+        "fact": "1998 won by host France",
+        "quotes": [
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "The tournament was won by host country France",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "to win the tournament on their home soil",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "1998 FIFA World Cup – Champions: France",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "2010 winner: Spain",
+        "quotes": [
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "the Netherlands 1–0 after extra time to win their first world title",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "The win gave Spain their first World Cup title",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "Spain defeated the Netherlands 1–0",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "2010 FIFA World Cup – Champions: Spain",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1986_FIFA_World_Cup",
+            "quote": "Spain (who won the 2010 tournament)",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2002_FIFA_World_Cup",
+            "quote": "Spain (who won the 2010 tournament)",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1974_FIFA_World_Cup",
+            "quote": "defeated the Netherlands in the 2010 FIFA World Cup final",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "2010 host: South Africa",
+        "quotes": [
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "It took place in South Africa from 11 June to 11 July 2010",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "Host nation South Africa",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "2010 FIFA World Cup – Host country: South Africa.",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "2018 winner: France",
+        "quotes": [
+          {
+            "doc_id": "2018_FIFA_World_Cup",
+            "quote": "France won the match 4–2, claiming their second World Cup",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2018_FIFA_World_Cup",
+            "quote": "2018 FIFA World Cup – Champions: France",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "2018 host: Russia",
+        "quotes": [
+          {
+            "doc_id": "2018_FIFA_World_Cup",
+            "quote": "It took place in Russia from 14 June to 15 July 2018",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2018_FIFA_World_Cup",
+            "quote": "Host nation Russia",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2018_FIFA_World_Cup",
+            "quote": "2018 FIFA World Cup – Host country: Russia.",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "2022 winner: Argentina",
+        "quotes": [
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "Argentina were crowned the champions",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "It was Argentina's third title",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "2022 FIFA World Cup – Champions: Argentina",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2026_FIFA_World_Cup",
+            "quote": "Argentina is the defending champion, having won its third World Cup in 2022",
+            "from": "restored after review: corpus v1 wording",
+            "found_in": [
+              "v1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "2022 host: Qatar",
+        "quotes": [
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "It took place in Qatar from 20 November to 18 December 2022",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "automatically as the host's national team",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "2022 FIFA World Cup – Host country: Qatar.",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2026_FIFA_World_Cup",
+            "quote": "after the 2022 World Cup in Qatar",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v2_017": [
+      {
+        "fact": "1966 final: England 4–2 West Germany",
+        "quotes": [
+          {
+            "doc_id": "1966_FIFA_World_Cup",
+            "quote": "England defeated West Germany 4–2 in the final",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1966_FIFA_World_Cup",
+            "quote": "1966 FIFA World Cup – Final match on 30 July 1966: England 4–2 (a.e.t.) West Germany. Goals – England: Hurst 18', 101', 120'; Peters 78'; West Germany: Haller 12'; Weber 89'. Winner: England. Venue: Wembley Stadium, London. Attendance: 96,924. Referee: Gottfried Dienst (Switzerland).",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "1970 final: Brazil 4–1 Italy",
+        "quotes": [
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "In the tournament final, Brazil won 4–1 against Italy",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "secured a 4–1 victory and a record third World Cup triumph",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "1970 FIFA World Cup – Final match on 21 June 1970: Brazil 4–1 Italy. Goals – Brazil: Pelé 18'; Gérson 66'; Jairzinho 71'; Carlos Alberto 86'; Italy: Boninsegna 37'. Winner: Brazil. Venue: Estadio Azteca, Mexico City. Attendance: 107,412. Referee: Rudi Glöckner (East Germany).",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "1998 final: France 3–0 Brazil",
+        "quotes": [
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "beat defending champions Brazil 3–0 in the final",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "France defeated holders Brazil 3–0",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "1998 FIFA World Cup – Final match on 12 July 1998: Brazil 0–3 France. Goals – Brazil: none; France: Zidane 27', 45+1'; Petit 90+3'. Winner: France. Venue: Stade de France, Saint-Denis. Attendance: 80,000. Referee: Said Belqola (Morocco).",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "2010 final: Spain 1–0 Netherlands (a.e.t.)",
+        "quotes": [
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "beat third-time losing finalists the Netherlands 1–0",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "Spain defeated the Netherlands 1–0",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "2010 FIFA World Cup – Final match on 11 July 2010: Netherlands 0–1 (a.e.t.) Spain. Goals – Netherlands: none; Spain: Iniesta 116'. Winner: Spain. Venue: Soccer City, Johannesburg. Attendance: 84,490. Referee: Howard Webb (England).",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "2022 final decided by a penalty shoot-out (4–2 after 3–3)",
+        "quotes": [
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "winning the final against the title holder France 4–2 on penalties",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "Argentina won the final after scoring all of their penalties",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "Penalties: Argentina 4–2 France",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1994_FIFA_World_Cup",
+            "quote": "followed by the 2006 and 2022 finals",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v2_018": [
+      {
+        "fact": "1970 final: Brazil 4–1 Italy",
+        "quotes": [
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "In the tournament final, Brazil won 4–1 against Italy",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "secured a 4–1 victory and a record third World Cup triumph",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "1970 FIFA World Cup – Final match on 21 June 1970: Brazil 4–1 Italy. Goals – Brazil: Pelé 18'; Gérson 66'; Jairzinho 71'; Carlos Alberto 86'; Italy: Boninsegna 37'. Winner: Brazil. Venue: Estadio Azteca, Mexico City. Attendance: 107,412. Referee: Rudi Glöckner (East Germany).",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "1998 final: France 3–0 Brazil",
+        "quotes": [
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "beat defending champions Brazil 3–0 in the final",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "France defeated holders Brazil 3–0",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "1998 FIFA World Cup – Final match on 12 July 1998: Brazil 0–3 France. Goals – Brazil: none; France: Zidane 27', 45+1'; Petit 90+3'. Winner: France. Venue: Stade de France, Saint-Denis. Attendance: 80,000. Referee: Said Belqola (Morocco).",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "2010 final: Spain 1–0 Netherlands (a.e.t.)",
+        "quotes": [
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "beat third-time losing finalists the Netherlands 1–0",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "Spain defeated the Netherlands 1–0",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "2010 FIFA World Cup – Final match on 11 July 2010: Netherlands 0–1 (a.e.t.) Spain. Goals – Netherlands: none; Spain: Iniesta 116'. Winner: Spain. Venue: Soccer City, Johannesburg. Attendance: 84,490. Referee: Howard Webb (England).",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v2_019": [
+      {
+        "fact": "2010 Golden Glove: Iker Casillas",
+        "quotes": [
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "Golden Glove: Iker Casillas",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "2018 Golden Glove: Thibaut Courtois",
+        "quotes": [
+          {
+            "doc_id": "2018_FIFA_World_Cup",
+            "quote": "Thibaut Courtois won the Golden Glove",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2018_FIFA_World_Cup",
+            "quote": "Golden Glove: Thibaut Courtois",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "2022 Golden Glove: Emiliano Martínez",
+        "quotes": [
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "Emiliano Martínez and Enzo Fernández won the Golden Glove",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "Golden Glove: Emiliano Martínez",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ],
+    "v2_020": [
+      {
+        "fact": "1970 host: Mexico",
+        "quotes": [
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "Held from 31 May to 21 June in Mexico",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "join host nation Mexico",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "Mexico was chosen as the host nation",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1970_FIFA_World_Cup",
+            "quote": "1970 FIFA World Cup – Host country: Mexico.",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2026_FIFA_World_Cup",
+            "quote": "Mexico became the first country to host the World Cup three times, having hosted the 1970 and 1986 tournaments",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1986_FIFA_World_Cup",
+            "quote": "after previously hosting the 1970 edition",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2026_FIFA_World_Cup",
+            "quote": "With its past hosting of the 1970 and 1986 tournaments, Mexico",
+            "from": "restored after review: corpus v1 wording",
+            "found_in": [
+              "v1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "1998 host: France",
+        "quotes": [
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "The finals tournament was held in France",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "The tournament was won by host country France",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "1998_FIFA_World_Cup",
+            "quote": "1998 FIFA World Cup – Host country: France.",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "2010 host: South Africa",
+        "quotes": [
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "It took place in South Africa from 11 June to 11 July 2010",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "Host nation South Africa",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2010_FIFA_World_Cup",
+            "quote": "2010 FIFA World Cup – Host country: South Africa.",
+            "found_in": [
+              "v1.1"
+            ]
+          }
+        ]
+      },
+      {
+        "fact": "2022 host: Qatar",
+        "quotes": [
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "It took place in Qatar from 20 November to 18 December 2022",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "automatically as the host's national team",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2022_FIFA_World_Cup",
+            "quote": "2022 FIFA World Cup – Host country: Qatar.",
+            "found_in": [
+              "v1.1"
+            ]
+          },
+          {
+            "doc_id": "2026_FIFA_World_Cup",
+            "quote": "after the 2022 World Cup in Qatar",
+            "found_in": [
+              "v1",
+              "v1.1"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "review_notes": "Reviewed against corpus v1.1 chunks; removed quotes absent from the indexed text and expanded incomplete structured-line quotes. Follow-up check (2026-11-17): quotes removed only because they were absent from v1.1 were restored, since they exist verbatim in corpus v1 and are needed to resolve gold on v1; expanded structured-line quotes kept.",
+  "reviewed_on": "2026-11-17"
+}

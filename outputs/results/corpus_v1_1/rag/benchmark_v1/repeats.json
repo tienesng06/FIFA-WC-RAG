@@ -1,0 +1,963 @@
+{
+  "metric_version": "week7-v2-001",
+  "benchmark_sha256": "42ab5cec303f709ec0a5ef39642455861d43244dfacbf18e3fd8bed0648d3244",
+  "answer_label_review_status": "reviewed",
+  "configs": {
+    "V1 k5 @v1": {
+      "runs": [
+        "20261107-155839_v1_hybrid_k5",
+        "20261117-101026_v1_hybrid_k5",
+        "20261117-101118_v1_hybrid_k5"
+      ],
+      "correct": {
+        "mean": 23.0,
+        "min": 23,
+        "max": 23,
+        "values": [
+          23,
+          23,
+          23
+        ]
+      },
+      "abstained": {
+        "mean": 6.0,
+        "min": 6,
+        "max": 6,
+        "values": [
+          6,
+          6,
+          6
+        ]
+      },
+      "incorrect": {
+        "mean": 1.0,
+        "min": 1,
+        "max": 1,
+        "values": [
+          1,
+          1,
+          1
+        ]
+      },
+      "gold_passage_coverage": {
+        "mean": 0.7666666666666667,
+        "min": 0.7666666666666667,
+        "max": 0.7666666666666667,
+        "values": [
+          0.7666666666666667,
+          0.7666666666666667,
+          0.7666666666666667
+        ]
+      },
+      "all_gold_passages": {
+        "mean": 0.7666666666666667,
+        "min": 0.7666666666666667,
+        "max": 0.7666666666666667,
+        "values": [
+          0.7666666666666667,
+          0.7666666666666667,
+          0.7666666666666667
+        ]
+      },
+      "gold_document_coverage": {
+        "mean": 0.9,
+        "min": 0.9,
+        "max": 0.9,
+        "values": [
+          0.9,
+          0.9,
+          0.9
+        ]
+      },
+      "n_evidence": {
+        "mean": 5.0,
+        "min": 5.0,
+        "max": 5.0,
+        "values": [
+          5.0,
+          5.0,
+          5.0
+        ]
+      },
+      "unstable_questions": [],
+      "per_type_correct": {
+        "champion": 5.0,
+        "host": 5.0,
+        "venue": 4.0,
+        "score": 3.0,
+        "award": 2.0,
+        "statistic": 4.0
+      },
+      "per_question": {
+        "v1_001": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_002": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_003": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_004": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_005": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_006": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_007": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_008": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_009": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_010": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_011": {
+          "answer_labels": [
+            "partial",
+            "partial",
+            "partial"
+          ],
+          "n_correct": 0,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_012": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_013": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_014": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_015": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_016": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_017": {
+          "answer_labels": [
+            "abstained",
+            "abstained",
+            "abstained"
+          ],
+          "n_correct": 0,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_018": {
+          "answer_labels": [
+            "abstained",
+            "abstained",
+            "abstained"
+          ],
+          "n_correct": 0,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_019": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_020": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_021": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_022": {
+          "answer_labels": [
+            "abstained",
+            "abstained",
+            "abstained"
+          ],
+          "n_correct": 0,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_023": {
+          "answer_labels": [
+            "abstained",
+            "abstained",
+            "abstained"
+          ],
+          "n_correct": 0,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_024": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_025": {
+          "answer_labels": [
+            "abstained",
+            "abstained",
+            "abstained"
+          ],
+          "n_correct": 0,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_026": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_027": {
+          "answer_labels": [
+            "abstained",
+            "abstained",
+            "abstained"
+          ],
+          "n_correct": 0,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_028": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_029": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_030": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        }
+      }
+    },
+    "V1 k5 @v1.1": {
+      "runs": [
+        "20261117-100758_v1_hybrid_k5",
+        "20261117-100846_v1_hybrid_k5",
+        "20261117-100934_v1_hybrid_k5"
+      ],
+      "correct": {
+        "mean": 28.0,
+        "min": 28,
+        "max": 28,
+        "values": [
+          28,
+          28,
+          28
+        ]
+      },
+      "abstained": {
+        "mean": 1.0,
+        "min": 1,
+        "max": 1,
+        "values": [
+          1,
+          1,
+          1
+        ]
+      },
+      "incorrect": {
+        "mean": 1.0,
+        "min": 1,
+        "max": 1,
+        "values": [
+          1,
+          1,
+          1
+        ]
+      },
+      "gold_passage_coverage": {
+        "mean": 0.9333333333333332,
+        "min": 0.9333333333333333,
+        "max": 0.9333333333333333,
+        "values": [
+          0.9333333333333333,
+          0.9333333333333333,
+          0.9333333333333333
+        ]
+      },
+      "all_gold_passages": {
+        "mean": 0.9333333333333332,
+        "min": 0.9333333333333333,
+        "max": 0.9333333333333333,
+        "values": [
+          0.9333333333333333,
+          0.9333333333333333,
+          0.9333333333333333
+        ]
+      },
+      "gold_document_coverage": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "n_evidence": {
+        "mean": 5.0,
+        "min": 5.0,
+        "max": 5.0,
+        "values": [
+          5.0,
+          5.0,
+          5.0
+        ]
+      },
+      "unstable_questions": [],
+      "per_type_correct": {
+        "champion": 5.0,
+        "host": 5.0,
+        "venue": 4.0,
+        "score": 4.0,
+        "award": 5.0,
+        "statistic": 5.0
+      },
+      "per_question": {
+        "v1_001": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_002": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_003": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_004": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_005": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_006": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_007": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_008": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_009": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_010": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_011": {
+          "answer_labels": [
+            "partial",
+            "partial",
+            "partial"
+          ],
+          "n_correct": 0,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_012": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_013": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_014": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_015": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_016": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_017": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_018": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_019": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_020": {
+          "answer_labels": [
+            "abstained",
+            "abstained",
+            "abstained"
+          ],
+          "n_correct": 0,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_021": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_022": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_023": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_024": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_025": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_026": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_027": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_028": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_029": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        },
+        "v1_030": {
+          "answer_labels": [
+            "correct",
+            "correct",
+            "correct"
+          ],
+          "n_correct": 3,
+          "sub_questions": [
+            null,
+            null,
+            null
+          ]
+        }
+      }
+    }
+  }
+}

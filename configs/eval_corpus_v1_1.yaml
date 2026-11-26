@@ -1,0 +1,44 @@
+# Corpus v1 vs v1.1 on benchmark V2 (local experiment):
+#   python -m scripts.evaluate_v2 --config configs/eval_corpus_v1_1.yaml --repeats
+#
+# Same benchmark, retriever (hybrid RRF), generator (dsv4flash, temperature 0.0),
+# prompt rag-v1-001 and pipelines as Week 7; only the corpus differs. Each run is
+# scored against the gold resolved for its own corpus (scripts/resolve_gold.py
+# --evidence; benchmark/annotations/gold_evidence/v2.json), so both corpora use
+# the same fact-level gold. Three runs per configuration; answer labels only.
+title: "Corpus v1 vs v1.1 on benchmark V2"
+corpus_version: v1.1
+benchmark: benchmark/v2/questions.json
+benchmark_file_sha256: 0a8d1ccc3879441e02914f5315f51e912ec0bdf5f0318430b9a0c4f728a46d21
+retrieval_cutoffs: [5, 10]
+output_dir: outputs/results/corpus_v1_1/rag
+
+prediction_runs:
+  - {label: "V1 k5 @v1", pipeline: v1, corpus: v1, gold: benchmark/resolved/v1/v2/questions.json,
+     predictions: outputs/predictions/20261115-115313_v1-on-v2_hybrid_k5,
+     citations: benchmark/annotations/citations/v2/20261115-115313_v1-on-v2_hybrid_k5.json}
+  - {label: "V1 k5 @v1.1", pipeline: v1, corpus: v1.1, gold: benchmark/resolved/v1.1/v2/questions.json,
+     predictions: outputs/predictions/20261117-100758_v1-on-v2_hybrid_k5}
+  - {label: "V1 k10 @v1", pipeline: v1, corpus: v1, gold: benchmark/resolved/v1/v2/questions.json,
+     predictions: outputs/predictions/20261115-115417_v1-on-v2_hybrid_k10,
+     citations: benchmark/annotations/citations/v2/20261115-115417_v1-on-v2_hybrid_k10.json}
+  - {label: "V1 k10 @v1.1", pipeline: v1, corpus: v1.1, gold: benchmark/resolved/v1.1/v2/questions.json,
+     predictions: outputs/predictions/20261117-100841_v1-on-v2_hybrid_k10}
+  - {label: "V2 @v1", pipeline: v2, corpus: v1, gold: benchmark/resolved/v1/v2/questions.json,
+     predictions: outputs/predictions/20261117-075731_v2-on-v2_hybrid_k5,
+     citations: benchmark/annotations/citations/v2/20261117-075731_v2-on-v2_hybrid_k5.json}
+  - {label: "V2 @v1.1", pipeline: v2, corpus: v1.1, gold: benchmark/resolved/v1.1/v2/questions.json,
+     predictions: outputs/predictions/20261117-100926_v2-on-v2_hybrid_k5}
+
+repeats:
+  output_dir: outputs/results/corpus_v1_1/rag/benchmark_v2
+  answer_labels:
+    - benchmark/annotations/v2_repeat_answer_labels.json
+    - benchmark/annotations/v1_1_answer_labels.json
+  runs:
+    "V1 k5 @v1": [outputs/predictions/20261117-080814_v1-on-v2_hybrid_k5, outputs/predictions/20261117-080854_v1-on-v2_hybrid_k5]
+    "V1 k5 @v1.1": [outputs/predictions/20261117-101049_v1-on-v2_hybrid_k5, outputs/predictions/20261117-101349_v1-on-v2_hybrid_k5]
+    "V1 k10 @v1": [outputs/predictions/20261117-080814_v1-on-v2_hybrid_k10, outputs/predictions/20261117-080901_v1-on-v2_hybrid_k10]
+    "V1 k10 @v1.1": [outputs/predictions/20261117-101131_v1-on-v2_hybrid_k10, outputs/predictions/20261117-101435_v1-on-v2_hybrid_k10]
+    "V2 @v1": [outputs/predictions/20261117-080814_v2-on-v2_hybrid_k5, outputs/predictions/20261117-080935_v2-on-v2_hybrid_k5]
+    "V2 @v1.1": [outputs/predictions/20261117-101222_v2-on-v2_hybrid_k5, outputs/predictions/20261117-101520_v2-on-v2_hybrid_k5]

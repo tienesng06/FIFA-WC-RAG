@@ -1,0 +1,177 @@
+{
+  "corpus_version": "v1",
+  "benchmark": "benchmark/v1/questions.json",
+  "evidence": "benchmark/annotations/gold_evidence/v1.json",
+  "benchmark_sha256": "42ab5cec303f709ec0a5ef39642455861d43244dfacbf18e3fd8bed0648d3244",
+  "evidence_sha256": "381cb9a8f9815220d71cd51b23312d2504215ff0287ab6094e8153e7492dc0dd",
+  "chunks_sha256": "809ca7299ef02ca5ec30abcf3cf958d7648408d8aa1ec73fd017e6bd25e0d217",
+  "evidence_review_status": "reviewed",
+  "unresolved_facts": {},
+  "quotes_not_found": {
+    "v1_001": [
+      "1930_FIFA_World_Cup: '1930 FIFA World Cup – Champions: Uruguay'"
+    ],
+    "v1_002": [
+      "1970_FIFA_World_Cup: '1970 FIFA World Cup – Champions: Brazil'"
+    ],
+    "v1_003": [
+      "1998_FIFA_World_Cup: '1998 FIFA World Cup – Champions: France'"
+    ],
+    "v1_004": [
+      "2010_FIFA_World_Cup: '2010 FIFA World Cup – Champions: Spain'"
+    ],
+    "v1_005": [
+      "2022_FIFA_World_Cup: '2022 FIFA World Cup – Champions: Argentina'"
+    ],
+    "v1_006": [
+      "1930_FIFA_World_Cup: '1930 FIFA World Cup – Host country: Uruguay'"
+    ],
+    "v1_007": [
+      "1970_FIFA_World_Cup: '1970 FIFA World Cup – Host country: Mexico'",
+      "2026_FIFA_World_Cup: 'Mexico became the first country to host the World Cup three times, having hosted the 1970 and 1986 tournaments'"
+    ],
+    "v1_008": [
+      "1994_FIFA_World_Cup: '1994 FIFA World Cup – Host country: United States'"
+    ],
+    "v1_009": [
+      "2010_FIFA_World_Cup: '2010 FIFA World Cup – Host country: South Africa'"
+    ],
+    "v1_010": [
+      "2022_FIFA_World_Cup: '2022 FIFA World Cup – Host country: Qatar'"
+    ],
+    "v1_011": [
+      "1930_FIFA_World_Cup: \"1930 FIFA World Cup – Final match on 30 July 1930: Uruguay 4–2 Argentina. Goals – Uruguay: Dorado 12'; Cea 57'; Iriarte 68'; Castro 89'; Argentina: Peucelle 20'; Stábile 37'. Winner: Uruguay. Venue: Estadio Centenario, Montevideo. Attendance: 68,346. Referee: John Langenus (Belgium).\""
+    ],
+    "v1_012": [
+      "1974_FIFA_World_Cup: \"1974 FIFA World Cup – Final match on 7 July 1974: Netherlands 1–2 West Germany. Goals – Netherlands: Neeskens 2' (pen.); West Germany: Breitner 25' (pen.); Müller 43'. Winner: West Germany. Venue: Olympiastadion, Munich. Attendance: 78,200. Referee: Jack Taylor (England).\""
+    ],
+    "v1_013": [
+      "1998_FIFA_World_Cup: \"1998 FIFA World Cup – Final match on 12 July 1998: Brazil 0–3 France. Goals – Brazil: none; France: Zidane 27', 45+1'; Petit 90+3'. Winner: France. Venue: Stade de France, Saint-Denis. Attendance: 80,000. Referee: Said Belqola (Morocco).\""
+    ],
+    "v1_014": [
+      "2002_FIFA_World_Cup: \"2002 FIFA World Cup – Final match on 30 June 2002: Germany 0–2 Brazil. Goals – Germany: none; Brazil: Ronaldo 67', 79'. Winner: Brazil. Venue: International Stadium, Yokohama. Attendance: 69,029. Referee: Pierluigi Collina (Italy).\""
+    ],
+    "v1_015": [
+      "2010_FIFA_World_Cup: \"2010 FIFA World Cup – Final match on 11 July 2010: Netherlands 0–1 (a.e.t.) Spain. Goals – Netherlands: none; Spain: Iniesta 116'. Winner: Spain. Venue: Soccer City, Johannesburg. Attendance: 84,490. Referee: Howard Webb (England).\""
+    ],
+    "v1_016": [
+      "1966_FIFA_World_Cup: \"1966 FIFA World Cup – Final match on 30 July 1966: England 4–2 (a.e.t.) West Germany. Goals – England: Hurst 18', 101', 120'; Peters 78'; West Germany: Haller 12'; Weber 89'. Winner: England. Venue: Wembley Stadium, London. Attendance: 96,924. Referee: Gottfried Dienst (Switzerland).\""
+    ],
+    "v1_017": [
+      "1970_FIFA_World_Cup: \"1970 FIFA World Cup – Final match on 21 June 1970: Brazil 4–1 Italy. Goals – Brazil: Pelé 18'; Gérson 66'; Jairzinho 71'; Carlos Alberto 86'; Italy: Boninsegna 37'. Winner: Brazil. Venue: Estadio Azteca, Mexico City. Attendance: 107,412. Referee: Rudi Glöckner (East Germany).\""
+    ],
+    "v1_018": [
+      "1998_FIFA_World_Cup: \"1998 FIFA World Cup – Final match on 12 July 1998: Brazil 0–3 France. Goals – Brazil: none; France: Zidane 27', 45+1'; Petit 90+3'. Winner: France. Venue: Stade de France, Saint-Denis. Attendance: 80,000. Referee: Said Belqola (Morocco).\""
+    ],
+    "v1_019": [
+      "2010_FIFA_World_Cup: \"2010 FIFA World Cup – Final match on 11 July 2010: Netherlands 0–1 (a.e.t.) Spain. Goals – Netherlands: none; Spain: Iniesta 116'. Winner: Spain. Venue: Soccer City, Johannesburg. Attendance: 84,490. Referee: Howard Webb (England).\""
+    ],
+    "v1_020": [
+      "2022_FIFA_World_Cup: \"2022 FIFA World Cup – Final match on 18 December 2022: Argentina 3–3 (a.e.t.) France. Goals – Argentina: Messi 23' (pen.), 108'; Di María 36'; France: Mbappé 80' (pen.), 81', 118' (pen.). Penalties: Argentina 4–2 France (takers – Argentina: Messi; Dybala; Paredes; Montiel; France: Mbappé; Coman; Tchouaméni; Kolo Muani). Winner: Argentina (4–2 on penalties). Venue: Lusail Stadium, Lusail. Attendance: 88,966. Referee: Szymon Marciniak (Poland).\""
+    ],
+    "v1_024": [
+      "2018_FIFA_World_Cup: 'Golden Ball: Luka Modrić'"
+    ],
+    "v1_025": [
+      "2022_FIFA_World_Cup: 'Golden Ball: Lionel Messi'"
+    ],
+    "v1_026": [
+      "1994_FIFA_World_Cup: '1994 FIFA World Cup – Attendance: 3,587,538'"
+    ],
+    "v1_028": [
+      "2022_FIFA_World_Cup: '2022 FIFA World Cup – Goals scored: 172'"
+    ]
+  },
+  "group_sizes": {
+    "v1_001": [
+      6
+    ],
+    "v1_002": [
+      4
+    ],
+    "v1_003": [
+      4
+    ],
+    "v1_004": [
+      13
+    ],
+    "v1_005": [
+      4
+    ],
+    "v1_006": [
+      5
+    ],
+    "v1_007": [
+      13
+    ],
+    "v1_008": [
+      9
+    ],
+    "v1_009": [
+      8
+    ],
+    "v1_010": [
+      25
+    ],
+    "v1_011": [
+      1
+    ],
+    "v1_012": [
+      3
+    ],
+    "v1_013": [
+      2
+    ],
+    "v1_014": [
+      3
+    ],
+    "v1_015": [
+      2
+    ],
+    "v1_016": [
+      1
+    ],
+    "v1_017": [
+      2
+    ],
+    "v1_018": [
+      2
+    ],
+    "v1_019": [
+      2
+    ],
+    "v1_020": [
+      2
+    ],
+    "v1_021": [
+      1
+    ],
+    "v1_022": [
+      2
+    ],
+    "v1_023": [
+      1
+    ],
+    "v1_024": [
+      2
+    ],
+    "v1_025": [
+      1
+    ],
+    "v1_026": [
+      2
+    ],
+    "v1_027": [
+      2
+    ],
+    "v1_028": [
+      2
+    ],
+    "v1_029": [
+      2
+    ],
+    "v1_030": [
+      1
+    ]
+  }
+}

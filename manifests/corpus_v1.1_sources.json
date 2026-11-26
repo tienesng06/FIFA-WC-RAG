@@ -1,0 +1,123 @@
+{
+  "corpus_version": "v1.1",
+  "snapshot": "data/raw/wikipedia/2026-11-17",
+  "api": "parse",
+  "note": "Wikipedia revisions used for corpus v1.1. data/ is gitignored; refetch these exact revisions (oldid) or share the snapshot folder to rebuild.",
+  "pages": [
+    {
+      "doc_id": "1930_FIFA_World_Cup",
+      "revision_id": 1379114380,
+      "content_sha256": "4f2bc74abc541fcfcfc15f4e2866557b907e74f0acd9445b6b3c214c609b278e"
+    },
+    {
+      "doc_id": "1934_FIFA_World_Cup",
+      "revision_id": 1385678565,
+      "content_sha256": "29886bcd517b9e2b3dffc5039704d3904717a7886041078726b4aea6d9f622d2"
+    },
+    {
+      "doc_id": "1938_FIFA_World_Cup",
+      "revision_id": 1381211465,
+      "content_sha256": "66d14d8190f0c3a7c51960ca108cad7b801c057179c3c16a7221cebad32dd6d2"
+    },
+    {
+      "doc_id": "1950_FIFA_World_Cup",
+      "revision_id": 1380551114,
+      "content_sha256": "4b706927f272c5ee57f2b3664c2caa06beee2a5ca1d6adab0b5592f034b2a78b"
+    },
+    {
+      "doc_id": "1954_FIFA_World_Cup",
+      "revision_id": 1386056604,
+      "content_sha256": "ea37e50be479b93ea8639a3166974c55a075d3e5723b7fe2f156d100c399ae22"
+    },
+    {
+      "doc_id": "1958_FIFA_World_Cup",
+      "revision_id": 1384836727,
+      "content_sha256": "85cb49fb8794b3cd321b8d36bcf377e8fef8f57d0041f7d6981a7dbd6aa42591"
+    },
+    {
+      "doc_id": "1962_FIFA_World_Cup",
+      "revision_id": 1383581364,
+      "content_sha256": "608d1e0da20ab2647f2860427f89149a6bd111c21376ac82afa16e41f2846e72"
+    },
+    {
+      "doc_id": "1966_FIFA_World_Cup",
+      "revision_id": 1381218843,
+      "content_sha256": "7ead643070e23e2e338266da835b89b82cc88f62be8d1693e8a2d45ad7497587"
+    },
+    {
+      "doc_id": "1970_FIFA_World_Cup",
+      "revision_id": 1383465430,
+      "content_sha256": "082d26a1130875df239c34984556dbd21159adf85e506d2ee6525720f75fdb1e"
+    },
+    {
+      "doc_id": "1974_FIFA_World_Cup",
+      "revision_id": 1385693396,
+      "content_sha256": "4f073ec1d276c4a2a56cdb16c97fd22cdf24032584d5cc9e163375debe42e424"
+    },
+    {
+      "doc_id": "1978_FIFA_World_Cup",
+      "revision_id": 1384852514,
+      "content_sha256": "958e185ee667e1af68f308d13b07bf8516d24bc14b88023a379d608b99584f70"
+    },
+    {
+      "doc_id": "1982_FIFA_World_Cup",
+      "revision_id": 1385690161,
+      "content_sha256": "978f7aba6a9f8c1e82bd60cb0f58b1a822b5e438fc0d257112ed086bcfaaed9b"
+    },
+    {
+      "doc_id": "1986_FIFA_World_Cup",
+      "revision_id": 1385648214,
+      "content_sha256": "b86c374e9339e4fb2e0089dc1c4449ae684b0af81a09c72bab6f451a6a37ac78"
+    },
+    {
+      "doc_id": "1990_FIFA_World_Cup",
+      "revision_id": 1386024147,
+      "content_sha256": "27b25f4c7fabddbb9060f4b9635d29e48298ef3eaf7ba87991e1fc683d8ee399"
+    },
+    {
+      "doc_id": "1994_FIFA_World_Cup",
+      "revision_id": 1384868729,
+      "content_sha256": "a0dfcc2b479d958d6d5d2ff05259a8fab528ac4a81efa37a515f0d32ba72425e"
+    },
+    {
+      "doc_id": "1998_FIFA_World_Cup",
+      "revision_id": 1384278797,
+      "content_sha256": "a2180b10468aaf25cf6559f4f13c3356116a3a1a7258d5369ba41c1991eb4431"
+    },
+    {
+      "doc_id": "2002_FIFA_World_Cup",
+      "revision_id": 1384304556,
+      "content_sha256": "4016a20195b03e3798c55d6f031340961ba4ff79ef64a58fa0646d45f069a22b"
+    },
+    {
+      "doc_id": "2006_FIFA_World_Cup",
+      "revision_id": 1386056753,
+      "content_sha256": "3819d232d1c34ebd740849b158e26312fe7a925665bf944e781c4357ad822fd8"
+    },
+    {
+      "doc_id": "2010_FIFA_World_Cup",
+      "revision_id": 1383878982,
+      "content_sha256": "af4fd78a57ca5eb2b597b92a68d2403d0d6c1e0434e6cc32d965d2ed19c5bcae"
+    },
+    {
+      "doc_id": "2014_FIFA_World_Cup",
+      "revision_id": 1385985430,
+      "content_sha256": "7c54e4842b2b0a23ddd5be16f69a0e005b053592f8b561bebe911f87d4d809ef"
+    },
+    {
+      "doc_id": "2018_FIFA_World_Cup",
+      "revision_id": 1383879325,
+      "content_sha256": "1485212a6906e5a27891ad53678f7a47e111124328cac36e237f3a41b9b39f58"
+    },
+    {
+      "doc_id": "2022_FIFA_World_Cup",
+      "revision_id": 1385791503,
+      "content_sha256": "c9af85e57a450d226bbd829d6105c84c7bc3dd8fc59196621c1433c4c7438b75"
+    },
+    {
+      "doc_id": "2026_FIFA_World_Cup",
+      "revision_id": 1385790092,
+      "content_sha256": "220b0095414e8a3929c9b3f54788de2c27f02a797790398a92d40913ac1a08d6"
+    }
+  ]
+}

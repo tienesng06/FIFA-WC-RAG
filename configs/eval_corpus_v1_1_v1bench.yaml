@@ -1,0 +1,25 @@
+# Corpus v1 vs v1.1 on benchmark V1 (local experiment):
+#   python -m scripts.evaluate_v2 --config configs/eval_corpus_v1_1_v1bench.yaml --repeats
+# RAG V1, hybrid, k = 5, dsv4flash at temperature 0.0, prompt rag-v1-001; only the
+# corpus differs. The v1 configuration reuses the reviewed Hybrid run of Week 6
+# plus two new runs. Gold: benchmark/annotations/gold_evidence/v1.json resolved per corpus.
+title: "Corpus v1 vs v1.1 on benchmark V1"
+corpus_version: v1.1
+benchmark: benchmark/v1/questions.json
+benchmark_file_sha256: 42ab5cec303f709ec0a5ef39642455861d43244dfacbf18e3fd8bed0648d3244
+retrieval_cutoffs: [5]
+output_dir: outputs/results/corpus_v1_1/rag
+
+prediction_runs:
+  - {label: "V1 k5 @v1", pipeline: v1, corpus: v1, gold: benchmark/resolved/v1/v1/questions.json,
+     predictions: outputs/predictions/20261107-155839_v1_hybrid_k5,
+     citations: benchmark/annotations/citations/v1/20261107-155839_v1_hybrid_k5.json}
+  - {label: "V1 k5 @v1.1", pipeline: v1, corpus: v1.1, gold: benchmark/resolved/v1.1/v1/questions.json,
+     predictions: outputs/predictions/20261117-100758_v1_hybrid_k5}
+
+repeats:
+  output_dir: outputs/results/corpus_v1_1/rag/benchmark_v1
+  answer_labels: [benchmark/annotations/v1_1_answer_labels.json]
+  runs:
+    "V1 k5 @v1": [outputs/predictions/20261117-101026_v1_hybrid_k5, outputs/predictions/20261117-101118_v1_hybrid_k5]
+    "V1 k5 @v1.1": [outputs/predictions/20261117-100846_v1_hybrid_k5, outputs/predictions/20261117-100934_v1_hybrid_k5]

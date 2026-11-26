@@ -82,6 +82,12 @@
       "unstable_questions": [
         "v2_002"
       ],
+      "per_type_correct": {
+        "multi_document": 3.6666666666666665,
+        "comparison": 1.0,
+        "multi_hop": 5.0,
+        "aggregation": 0.0
+      },
       "per_question": {
         "v2_001": {
           "answer_labels": [
@@ -424,6 +430,12 @@
       "unstable_questions": [
         "v2_002"
       ],
+      "per_type_correct": {
+        "multi_document": 4.333333333333333,
+        "comparison": 1.0,
+        "multi_hop": 5.0,
+        "aggregation": 1.0
+      },
       "per_question": {
         "v2_001": {
           "answer_labels": [
@@ -766,6 +778,12 @@
       "unstable_questions": [
         "v2_020"
       ],
+      "per_type_correct": {
+        "multi_document": 4.0,
+        "comparison": 1.0,
+        "multi_hop": 5.0,
+        "aggregation": 1.3333333333333333
+      },
       "per_question": {
         "v2_001": {
           "answer_labels": [

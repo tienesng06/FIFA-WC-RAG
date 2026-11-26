@@ -1,0 +1,134 @@
+{
+  "corpus_version": "v1.1",
+  "benchmark": "benchmark/v1/questions.json",
+  "evidence": "benchmark/annotations/gold_evidence/v1.json",
+  "benchmark_sha256": "42ab5cec303f709ec0a5ef39642455861d43244dfacbf18e3fd8bed0648d3244",
+  "evidence_sha256": "381cb9a8f9815220d71cd51b23312d2504215ff0287ab6094e8153e7492dc0dd",
+  "chunks_sha256": "8dc776a4587b41b068051dfe92fc9008e2be4569912d06920fd2828dfd69da5f",
+  "evidence_review_status": "reviewed",
+  "unresolved_facts": {},
+  "quotes_not_found": {
+    "v1_001": [
+      "1930_FIFA_World_Cup: 'the semifinal loss to the eventual champions, Uruguay'"
+    ],
+    "v1_003": [
+      "2010_FIFA_World_Cup: 'the fewest goals conceded for a champion (2), equal with Italy (2006) and France (1998)'"
+    ],
+    "v1_004": [
+      "1954_FIFA_World_Cup: 'Spain in 2010, who all lost group matches 1–0 (coincidentally, all three teams won against the Netherlands in the final)'",
+      "2018_FIFA_World_Cup: 'fourth consecutive title won by a European team, after Italy in 2006, Spain in 2010, and Germany in 2014'"
+    ],
+    "v1_005": [
+      "2026_FIFA_World_Cup: 'Argentina is the defending champion, having won its third World Cup in 2022'",
+      "1982_FIFA_World_Cup: 'the first of two World Cup winners to draw or lose three matches at the Finals (Argentina matched this by drawing two games and losing one in 2022)'"
+    ],
+    "v1_007": [
+      "2026_FIFA_World_Cup: 'With its past hosting of the 1970 and 1986 tournaments, Mexico'"
+    ],
+    "v1_008": [
+      "2026_FIFA_World_Cup: 'The United States previously hosted the World Cup in 1994.'"
+    ],
+    "v1_010": [
+      "2022_FIFA_World_Cup: 'giving Qatar hosting rights'",
+      "2026_FIFA_World_Cup: 'the selection of Russia and Qatar in 2018 and 2022 respectively'"
+    ],
+    "v1_013": [
+      "1998_FIFA_World_Cup: 'with the opening match and final staged at the newly built Stade de France in the Parisian commune of Saint-Denis'"
+    ],
+    "v1_020": [
+      "2022_FIFA_World_Cup: 'With the score tied at 3–3, the match was determined via a penalty shootout.'"
+    ]
+  },
+  "group_sizes": {
+    "v1_001": [
+      6
+    ],
+    "v1_002": [
+      5
+    ],
+    "v1_003": [
+      4
+    ],
+    "v1_004": [
+      11
+    ],
+    "v1_005": [
+      3
+    ],
+    "v1_006": [
+      6
+    ],
+    "v1_007": [
+      14
+    ],
+    "v1_008": [
+      10
+    ],
+    "v1_009": [
+      9
+    ],
+    "v1_010": [
+      23
+    ],
+    "v1_011": [
+      2
+    ],
+    "v1_012": [
+      4
+    ],
+    "v1_013": [
+      2
+    ],
+    "v1_014": [
+      3
+    ],
+    "v1_015": [
+      3
+    ],
+    "v1_016": [
+      2
+    ],
+    "v1_017": [
+      3
+    ],
+    "v1_018": [
+      3
+    ],
+    "v1_019": [
+      3
+    ],
+    "v1_020": [
+      2
+    ],
+    "v1_021": [
+      1
+    ],
+    "v1_022": [
+      2
+    ],
+    "v1_023": [
+      1
+    ],
+    "v1_024": [
+      2
+    ],
+    "v1_025": [
+      2
+    ],
+    "v1_026": [
+      3
+    ],
+    "v1_027": [
+      2
+    ],
+    "v1_028": [
+      3
+    ],
+    "v1_029": [
+      2
+    ],
+    "v1_030": [
+      1
+    ]
+  }
+}

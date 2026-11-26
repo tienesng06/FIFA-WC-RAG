@@ -1,0 +1,383 @@
+{
+  "schema_version": "reference-facts-1",
+  "purpose": "Independent reference for scripts/audit_corpus.py: core results of each FIFA World Cup 1930–2022, compiled from general knowledge of the official records, not from either corpus. Final scores are winner first, after extra time where played; pens = shoot-out. 1950 had no final (final round). Golden Boot lists the official award or, before 1982, the tournament top scorer as named by FIFA; 1962 (six-way tie) is omitted. 2026 is not included (not independently verifiable).",
+  "compiled_by": "claude-draft",
+  "review_status": "reviewed",
+  "compiled_on": "2026-11-17",
+  "tournaments": {
+    "1930": {
+      "hosts": [
+        "Uruguay"
+      ],
+      "champion": "Uruguay",
+      "runner_up": "Argentina",
+      "goals": 70,
+      "final": {
+        "score": "4–2"
+      },
+      "Golden Boot": [
+        "Guillermo Stábile"
+      ]
+    },
+    "1934": {
+      "hosts": [
+        "Italy"
+      ],
+      "champion": "Italy",
+      "runner_up": "Czechoslovakia",
+      "goals": 70,
+      "final": {
+        "score": "2–1"
+      },
+      "Golden Boot": [
+        "Oldřich Nejedlý"
+      ]
+    },
+    "1938": {
+      "hosts": [
+        "France"
+      ],
+      "champion": "Italy",
+      "runner_up": "Hungary",
+      "goals": 84,
+      "final": {
+        "score": "4–2"
+      },
+      "Golden Boot": [
+        "Leônidas"
+      ]
+    },
+    "1950": {
+      "hosts": [
+        "Brazil"
+      ],
+      "champion": "Uruguay",
+      "runner_up": "Brazil",
+      "goals": 88,
+      "final": null,
+      "Golden Boot": [
+        "Ademir"
+      ]
+    },
+    "1954": {
+      "hosts": [
+        "Switzerland"
+      ],
+      "champion": "West Germany",
+      "runner_up": "Hungary",
+      "goals": 140,
+      "final": {
+        "score": "3–2"
+      },
+      "Golden Boot": [
+        "Sándor Kocsis"
+      ]
+    },
+    "1958": {
+      "hosts": [
+        "Sweden"
+      ],
+      "champion": "Brazil",
+      "runner_up": "Sweden",
+      "goals": 126,
+      "final": {
+        "score": "5–2"
+      },
+      "Golden Boot": [
+        "Just Fontaine"
+      ]
+    },
+    "1962": {
+      "hosts": [
+        "Chile"
+      ],
+      "champion": "Brazil",
+      "runner_up": "Czechoslovakia",
+      "goals": 89,
+      "final": {
+        "score": "3–1"
+      }
+    },
+    "1966": {
+      "hosts": [
+        "England"
+      ],
+      "champion": "England",
+      "runner_up": "West Germany",
+      "goals": 89,
+      "final": {
+        "score": "4–2"
+      },
+      "Golden Boot": [
+        "Eusébio"
+      ]
+    },
+    "1970": {
+      "hosts": [
+        "Mexico"
+      ],
+      "champion": "Brazil",
+      "runner_up": "Italy",
+      "goals": 95,
+      "final": {
+        "score": "4–1"
+      },
+      "Golden Boot": [
+        "Gerd Müller"
+      ]
+    },
+    "1974": {
+      "hosts": [
+        "West Germany"
+      ],
+      "champion": "West Germany",
+      "runner_up": "Netherlands",
+      "goals": 97,
+      "final": {
+        "score": "2–1"
+      },
+      "Golden Boot": [
+        "Grzegorz Lato"
+      ]
+    },
+    "1978": {
+      "hosts": [
+        "Argentina"
+      ],
+      "champion": "Argentina",
+      "runner_up": "Netherlands",
+      "goals": 102,
+      "final": {
+        "score": "3–1"
+      },
+      "Golden Boot": [
+        "Mario Kempes"
+      ]
+    },
+    "1982": {
+      "hosts": [
+        "Spain"
+      ],
+      "champion": "Italy",
+      "runner_up": "West Germany",
+      "goals": 146,
+      "final": {
+        "score": "3–1"
+      },
+      "Golden Ball": [
+        "Paolo Rossi"
+      ],
+      "Golden Boot": [
+        "Paolo Rossi"
+      ]
+    },
+    "1986": {
+      "hosts": [
+        "Mexico"
+      ],
+      "champion": "Argentina",
+      "runner_up": "West Germany",
+      "goals": 132,
+      "final": {
+        "score": "3–2"
+      },
+      "Golden Ball": [
+        "Diego Maradona"
+      ],
+      "Golden Boot": [
+        "Gary Lineker"
+      ]
+    },
+    "1990": {
+      "hosts": [
+        "Italy"
+      ],
+      "champion": "West Germany",
+      "runner_up": "Argentina",
+      "goals": 115,
+      "final": {
+        "score": "1–0"
+      },
+      "Golden Ball": [
+        "Salvatore Schillaci"
+      ],
+      "Golden Boot": [
+        "Salvatore Schillaci"
+      ]
+    },
+    "1994": {
+      "hosts": [
+        "United States"
+      ],
+      "champion": "Brazil",
+      "runner_up": "Italy",
+      "goals": 141,
+      "final": {
+        "score": "0–0",
+        "pens": "3–2"
+      },
+      "Golden Ball": [
+        "Romário"
+      ],
+      "Golden Boot": [
+        "Oleg Salenko",
+        "Hristo Stoichkov"
+      ],
+      "Golden Glove": [
+        "Michel Preud'homme"
+      ]
+    },
+    "1998": {
+      "hosts": [
+        "France"
+      ],
+      "champion": "France",
+      "runner_up": "Brazil",
+      "goals": 171,
+      "final": {
+        "score": "3–0"
+      },
+      "Golden Ball": [
+        "Ronaldo"
+      ],
+      "Golden Boot": [
+        "Davor Šuker"
+      ],
+      "Golden Glove": [
+        "Fabien Barthez"
+      ]
+    },
+    "2002": {
+      "hosts": [
+        "South Korea",
+        "Japan"
+      ],
+      "champion": "Brazil",
+      "runner_up": "Germany",
+      "goals": 161,
+      "final": {
+        "score": "2–0"
+      },
+      "Golden Ball": [
+        "Oliver Kahn"
+      ],
+      "Golden Boot": [
+        "Ronaldo"
+      ],
+      "Golden Glove": [
+        "Oliver Kahn"
+      ]
+    },
+    "2006": {
+      "hosts": [
+        "Germany"
+      ],
+      "champion": "Italy",
+      "runner_up": "France",
+      "goals": 147,
+      "final": {
+        "score": "1–1",
+        "pens": "5–3"
+      },
+      "Golden Ball": [
+        "Zinedine Zidane"
+      ],
+      "Golden Boot": [
+        "Miroslav Klose"
+      ],
+      "Golden Glove": [
+        "Gianluigi Buffon"
+      ]
+    },
+    "2010": {
+      "hosts": [
+        "South Africa"
+      ],
+      "champion": "Spain",
+      "runner_up": "Netherlands",
+      "goals": 145,
+      "final": {
+        "score": "1–0"
+      },
+      "Golden Ball": [
+        "Diego Forlán"
+      ],
+      "Golden Boot": [
+        "Thomas Müller"
+      ],
+      "Golden Glove": [
+        "Iker Casillas"
+      ]
+    },
+    "2014": {
+      "hosts": [
+        "Brazil"
+      ],
+      "champion": "Germany",
+      "runner_up": "Argentina",
+      "goals": 171,
+      "final": {
+        "score": "1–0"
+      },
+      "Golden Ball": [
+        "Lionel Messi"
+      ],
+      "Golden Boot": [
+        "James Rodríguez"
+      ],
+      "Golden Glove": [
+        "Manuel Neuer"
+      ]
+    },
+    "2018": {
+      "hosts": [
+        "Russia"
+      ],
+      "champion": "France",
+      "runner_up": "Croatia",
+      "goals": 169,
+      "final": {
+        "score": "4–2"
+      },
+      "Golden Ball": [
+        "Luka Modrić"
+      ],
+      "Golden Boot": [
+        "Harry Kane"
+      ],
+      "Golden Glove": [
+        "Thibaut Courtois"
+      ]
+    },
+    "2022": {
+      "hosts": [
+        "Qatar"
+      ],
+      "champion": "Argentina",
+      "runner_up": "France",
+      "goals": 172,
+      "final": {
+        "score": "3–3",
+        "pens": "4–2"
+      },
+      "Golden Ball": [
+        "Lionel Messi"
+      ],
+      "Golden Boot": [
+        "Kylian Mbappé"
+      ],
+      "Golden Glove": [
+        "Emiliano Martínez"
+      ]
+    }
+  },
+  "acknowledged": {
+    "1966: goal-scorer lines sum to 90": "Source inconsistency in Wikipedia: the 1966 scorer list credits Anatoliy Banishevskiy (Soviet Union) with 2 goals while the match boxes give him 1; the 32 match boxes sum to the official 89. Left as in the source.",
+    "'Lang Lang'": "Real name (pianist Lang Lang).",
+    "'Waka Waka'": "Real song title.",
+    "'Hayya Hayya'": "Real song title."
+  },
+  "reviewed_by": "B",
+  "reviewed_on": "2026-11-17",
+  "review_notes": "All 22 tournament records were checked against corpus v1.1 structured lines. The documented 1966 scorer-total source inconsistency and three literal-name acknowledgments were retained."
+}

@@ -1,0 +1,15 @@
+{
+  "corpus_version": "v1.1",
+  "sha256": "8dc776a4587b41b068051dfe92fc9008e2be4569912d06920fd2828dfd69da5f",
+  "num_docs": 23,
+  "num_chunks": 1370,
+  "chunker_config": {
+    "max_tokens": 400,
+    "overlap": 50,
+    "tokenizer": "cl100k_base",
+    "strategy": "sentences",
+    "context_header": true
+  },
+  "source": "wikipedia-parse-html",
+  "created_at": "2026-11-17T02:47:21.297742+00:00"
+}

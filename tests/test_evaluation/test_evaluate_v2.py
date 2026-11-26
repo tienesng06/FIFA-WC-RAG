@@ -100,3 +100,13 @@ def test_repeats_use_labels_by_exact_answer_text(tmp_path, monkeypatch):
     config["repeats"]["runs"]["v1_k5"] = ["r3"]
     with pytest.raises(ValueError, match="no answer label"):
         ev.summarise_repeats(config, {"q1": Q})
+
+
+def test_evidence_scores_use_fact_groups_when_resolved():
+    question = {**Q, "gold_passage_groups": [["a_chunk_1", "a_chunk_9"], ["b_chunk_1", "c_chunk_4"]]}
+    row = evidence_scores(question, passages("a_chunk_9", "c_chunk_4"), [1, 2], depth=5)
+    assert row["all_gold_passages"] == 1.0 and row["gold_passage_coverage"] == 1.0
+    assert row["all_gold_passages@1"] == 0.0 and row["all_gold_passages@2"] == 1.0
+    assert row["all_gold_documents"] == 1.0  # documents of a fact's group are alternatives too
+    partial = evidence_scores(question, passages("x_chunk_1", "a_chunk_1"), [5], depth=5)
+    assert partial["gold_passage_coverage"] == 0.5 and partial["all_gold_passages"] == 0.0

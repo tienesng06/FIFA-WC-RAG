@@ -12,6 +12,15 @@ Answer labels: reviewed. Values are mean (min–max) over runs.
 | Gold document coverage | 0.68 (0.68–0.68) | 0.83 (0.83–0.83) | 0.84 (0.82–0.86) |
 | Evidence passages | 5.0 (5.0–5.0) | 10.0 (10.0–10.0) | 10.2 (9.8–10.5) |
 
+## Correct answers by question type (mean over runs)
+
+| Type | n | v1_k5 | v1_k10 | v2 |
+|---|---:|---:|---:|---:|
+| multi_document | 5 | 3.7 | 4.3 | 4.0 |
+| comparison | 5 | 1.0 | 1.0 | 1.0 |
+| multi_hop | 5 | 5.0 | 5.0 | 5.0 |
+| aggregation | 5 | 0.0 | 1.0 | 1.3 |
+
 ## Per question (correct runs out of 3)
 
 | Question | Type | v1_k5 | v1_k10 | v2 | V2 sub-questions |
