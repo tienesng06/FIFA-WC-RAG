@@ -201,6 +201,7 @@ def score(config: dict) -> dict:
         result["majority"] = {q: bool(v) for q, v in result["majority"].items()}
     return {"grader_version": GRADER_VERSION, "benchmark": benchmark, "benchmark_sha256": bench_sha,
             "scored_at": datetime.now(timezone.utc).isoformat(), "unregistered_run_groups": unknown,
+            "failed_runs": config.get("failed_runs", []),
             "fixed_settings": {k: sorted(v) for k, v in fixed_seen.items()},
             "configurations": results, "comparisons": comparisons}, per_question
 
@@ -243,6 +244,10 @@ def report(metrics: dict) -> str:
     for t in types:
         row = [metrics["configurations"][n]["by_type_both"].get(t, {}) for n in names]
         lines.append(f"| {t} (n={row[0].get('n', '')}) | " + " | ".join(fmt(r.get("accuracy_mean")) for r in row) + " |")
+    if metrics.get("failed_runs"):
+        lines += ["", "## Failed runs (excluded, kept under outputs/predictions/_failed_synthetic/)", "",
+                  "| Run | Configuration | Errors | Reason |", "|---|---|---:|---|"]
+        lines += [f"| {f['run']} | {f['config']} | {f['errors']} | {f['reason']} |" for f in metrics["failed_runs"]]
     if metrics["unregistered_run_groups"]:
         lines += ["", f"Runs not in the configuration list (ignored): {metrics['unregistered_run_groups']}"]
     return "\n".join(lines) + "\n"

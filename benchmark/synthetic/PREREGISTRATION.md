@@ -140,4 +140,17 @@ in more than half of its runs. Paired comparisons use the exact two-sided McNema
 
 ## Deviations
 
-None yet.
+1. **Second rerun for three configurations (2026-11-26).** The first launch (2026-11-25 16:36) ran all 10
+   configurations at once.
+   - **First launch:** 11 runs failed under the registered rule. The causes were DeepSeek 402 (insufficient
+     balance), 429 (more than 5 concurrent requests), and one run-ID collision between the two V2 configurations.
+   - **First reruns:** these were made once, as registered, with at most 4 processes.
+   - **What went wrong in the reruns:** the laptop went to sleep during them. Three reruns then exceeded 5%
+     errors: V2 @v1 (17), V2 @v1.1 (17) and Dense k5 @v1.1 (34), all `APIConnectionError`. One process hung,
+     so V1 k10 @v1, k3 @v1.1 and k15 @v1.1 never started.
+   - **Second reruns:** the three failed configurations were rerun a second time, and the three that never
+     started were run for the first time.
+   - **Bookkeeping:** every failed run is kept in `outputs/predictions/_failed_synthetic/` and listed under
+     `failed_runs` in `configs/eval_synthetic.yaml`.
+   - **Effect on results:** none. Retrieval is deterministic, and the failures came from the infrastructure,
+     not from the answers.

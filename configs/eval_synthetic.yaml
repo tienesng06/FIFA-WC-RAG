@@ -43,3 +43,23 @@ comparisons:
   - {name: "BM25 vs Hybrid", family: retriever, a: "V1 k5 @v1.1", b: "V1 BM25 k5 @v1.1", cells: [single/both, composite/both]}
   - {name: "Dense vs Hybrid", family: retriever, a: "V1 k5 @v1.1", b: "V1 Dense k5 @v1.1", cells: [single/both, composite/both]}
   - {name: "Dense vs BM25", family: retriever, a: "V1 BM25 k5 @v1.1", b: "V1 Dense k5 @v1.1", cells: [single/both, composite/both]}
+
+# Runs that failed the pre-registered rule (stopped early or > 5% errors). Kept under
+# outputs/predictions/_failed_synthetic/ (not discovered by the scorer) and rerun once.
+failed_runs:
+  - {run: 20261125-164344_v1-on-synthetic_bm25_k5, config: "V1 BM25 k5 @v1.1", errors: 12, reason: "API 429 (concurrency limit 5) and 402 (insufficient balance)"}
+  - {run: 20261125-164443_v2-on-synthetic_hybrid_k5, config: "V2 @v1.1", errors: 129, reason: "API 429 / 402"}
+  - {run: 20261125-164446_v2-on-synthetic_hybrid_k5, config: "V2 @v1", errors: 126, reason: "API 429 / 402"}
+  - {run: 20261125-164448_v1-on-synthetic_hybrid_k5, config: "V1 k5 @v1", errors: 72, reason: "API 429 / 402"}
+  - {run: 20261125-164450_v1-on-synthetic_hybrid_k3, config: "V1 k3 @v1.1", errors: 73, reason: "API 429 / 402"}
+  - {run: 20261125-164511_v1-on-synthetic_hybrid_k5, config: "V1 k5 @v1.1", errors: 90, reason: "API 429 / 402"}
+  - {run: 20261125-164530_v1-on-synthetic_dense_k5, config: "V1 Dense k5 @v1.1", errors: 109, reason: "API 429 / 402"}
+  - {run: 20261125-164530_v1-on-synthetic_hybrid_k10, config: "V1 k10 @v1", errors: 108, reason: "API 429 / 402"}
+  - {run: 20261125-164544_v1-on-synthetic_hybrid_k10, config: "V1 k10 @v1.1", errors: 118, reason: "API 429 / 402"}
+  - {run: 20261125-164621_v1-on-synthetic_hybrid_k15, config: "V1 k15 @v1.1", errors: 150, reason: "API 429 / 402"}
+  - {run: 20261125-165001_v2-on-synthetic_hybrid_k5, config: "V2 @v1", errors: 184, reason: "API 402; a second V2 run (@v1.1) started in the same second and crashed on the shared run ID"}
+  # Reruns of 2026-11-25 17:05 that failed because the laptop went to sleep (APIConnectionError);
+  # rerun a second time (deviation recorded in PREREGISTRATION.md).
+  - {run: 20261125-170511_v2-on-synthetic_hybrid_k5, config: "V2 @v1", errors: 17, reason: "rerun; APIConnectionError while the laptop slept"}
+  - {run: 20261125-170540_v2-on-synthetic_hybrid_k5, config: "V2 @v1.1", errors: 17, reason: "rerun; APIConnectionError while the laptop slept"}
+  - {run: 20261125-170914_v1-on-synthetic_dense_k5, config: "V1 Dense k5 @v1.1", errors: 34, reason: "rerun; APIConnectionError while the laptop slept"}
