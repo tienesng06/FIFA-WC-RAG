@@ -72,6 +72,15 @@ Recall@k = any needed fact in top k; AS@k = all needed facts in top k; MRR over 
 | synthetic | v1.1 | bm25 | multi_fact/v1.1-only | 2 | 0.50 | 0.50 | 0.50 | 0.50 | 0.50 | 0.50 | 0.50 | 0.50 | 0.50 |
 | synthetic | v1.1 | bm25 | single/both | 135 | 0.15 | 0.33 | 0.40 | 0.53 | 0.67 | 0.40 | 0.53 | 0.67 | 0.27 |
 | synthetic | v1.1 | bm25 | single/v1.1-only | 13 | 0.23 | 0.31 | 0.38 | 0.62 | 0.85 | 0.38 | 0.62 | 0.85 | 0.33 |
+| synthetic_v2 | v1.1 | bm25 | all | 448 | 0.23 | 0.40 | 0.49 | 0.63 | 0.77 | 0.21 | 0.31 | 0.44 | 0.35 |
+| synthetic_v2 | v1.1 | bm25 | multi_document/both | 84 | 0.26 | 0.42 | 0.52 | 0.65 | 0.75 | 0.18 | 0.27 | 0.45 | 0.38 |
+| synthetic_v2 | v1.1 | bm25 | multi_document/v1.1-only | 16 | 0.50 | 0.50 | 0.69 | 0.88 | 0.94 | 0.12 | 0.19 | 0.31 | 0.57 |
+| synthetic_v2 | v1.1 | bm25 | multi_fact/both | 92 | 0.28 | 0.51 | 0.60 | 0.74 | 0.83 | 0.22 | 0.35 | 0.46 | 0.43 |
+| synthetic_v2 | v1.1 | bm25 | multi_fact/v1.1-only | 8 | 0.25 | 0.38 | 0.38 | 0.50 | 0.88 | 0.00 | 0.00 | 0.12 | 0.33 |
+| synthetic_v2 | v1.1 | bm25 | multi_hop/both | 86 | 0.23 | 0.40 | 0.47 | 0.60 | 0.81 | 0.00 | 0.05 | 0.12 | 0.35 |
+| synthetic_v2 | v1.1 | bm25 | multi_hop/v1.1-only | 14 | 0.07 | 0.36 | 0.50 | 0.64 | 0.93 | 0.00 | 0.00 | 0.00 | 0.27 |
+| synthetic_v2 | v1.1 | bm25 | single/both | 135 | 0.15 | 0.33 | 0.40 | 0.53 | 0.67 | 0.40 | 0.53 | 0.67 | 0.27 |
+| synthetic_v2 | v1.1 | bm25 | single/v1.1-only | 13 | 0.23 | 0.31 | 0.38 | 0.62 | 0.85 | 0.38 | 0.62 | 0.85 | 0.33 |
 | v1 | v1.1 | dense | all | 30 | 0.57 | 0.67 | 0.80 | 0.97 | 1.00 | 0.80 | 0.97 | 1.00 | 0.67 |
 | v1 | v1.1 | dense | award | 5 | 0.80 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.90 |
 | v1 | v1.1 | dense | champion | 5 | 0.00 | 0.00 | 0.60 | 0.80 | 1.00 | 0.60 | 0.80 | 1.00 | 0.18 |
@@ -91,6 +100,15 @@ Recall@k = any needed fact in top k; AS@k = all needed facts in top k; MRR over 
 | synthetic | v1.1 | dense | multi_fact/v1.1-only | 2 | 0.50 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.75 |
 | synthetic | v1.1 | dense | single/both | 135 | 0.59 | 0.80 | 0.87 | 0.95 | 0.99 | 0.87 | 0.95 | 0.99 | 0.71 |
 | synthetic | v1.1 | dense | single/v1.1-only | 13 | 0.69 | 0.69 | 0.69 | 0.85 | 1.00 | 0.69 | 0.85 | 1.00 | 0.72 |
+| synthetic_v2 | v1.1 | dense | all | 448 | 0.55 | 0.77 | 0.85 | 0.94 | 0.98 | 0.57 | 0.67 | 0.79 | 0.68 |
+| synthetic_v2 | v1.1 | dense | multi_document/both | 84 | 0.49 | 0.79 | 0.90 | 0.95 | 0.99 | 0.36 | 0.56 | 0.76 | 0.66 |
+| synthetic_v2 | v1.1 | dense | multi_document/v1.1-only | 16 | 0.81 | 0.94 | 0.94 | 1.00 | 1.00 | 0.50 | 0.62 | 0.75 | 0.86 |
+| synthetic_v2 | v1.1 | dense | multi_fact/both | 92 | 0.73 | 0.92 | 0.96 | 1.00 | 1.00 | 0.91 | 0.99 | 0.99 | 0.83 |
+| synthetic_v2 | v1.1 | dense | multi_fact/v1.1-only | 8 | 0.50 | 0.88 | 0.88 | 1.00 | 1.00 | 0.25 | 0.62 | 1.00 | 0.68 |
+| synthetic_v2 | v1.1 | dense | multi_hop/both | 86 | 0.34 | 0.56 | 0.69 | 0.86 | 0.93 | 0.06 | 0.08 | 0.31 | 0.49 |
+| synthetic_v2 | v1.1 | dense | multi_hop/v1.1-only | 14 | 0.29 | 0.64 | 0.71 | 0.79 | 0.93 | 0.00 | 0.00 | 0.29 | 0.48 |
+| synthetic_v2 | v1.1 | dense | single/both | 135 | 0.59 | 0.80 | 0.87 | 0.95 | 0.99 | 0.87 | 0.95 | 0.99 | 0.71 |
+| synthetic_v2 | v1.1 | dense | single/v1.1-only | 13 | 0.69 | 0.69 | 0.69 | 0.85 | 1.00 | 0.69 | 0.85 | 1.00 | 0.72 |
 | v1 | v1.1 | hybrid | all | 30 | 0.60 | 0.87 | 0.93 | 1.00 | 1.00 | 0.93 | 1.00 | 1.00 | 0.74 |
 | v1 | v1.1 | hybrid | award | 5 | 0.80 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.90 |
 | v1 | v1.1 | hybrid | champion | 5 | 0.60 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.77 |
@@ -110,6 +128,15 @@ Recall@k = any needed fact in top k; AS@k = all needed facts in top k; MRR over 
 | synthetic | v1.1 | hybrid | multi_fact/v1.1-only | 2 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.50 | 0.50 | 1.00 | 1.00 |
 | synthetic | v1.1 | hybrid | single/both | 135 | 0.39 | 0.70 | 0.84 | 0.96 | 0.99 | 0.84 | 0.96 | 0.99 | 0.57 |
 | synthetic | v1.1 | hybrid | single/v1.1-only | 13 | 0.23 | 0.46 | 0.77 | 0.92 | 0.92 | 0.77 | 0.92 | 0.92 | 0.43 |
+| synthetic_v2 | v1.1 | hybrid | all | 448 | 0.44 | 0.71 | 0.84 | 0.94 | 0.98 | 0.53 | 0.69 | 0.78 | 0.61 |
+| synthetic_v2 | v1.1 | hybrid | multi_document/both | 84 | 0.49 | 0.74 | 0.86 | 0.96 | 1.00 | 0.31 | 0.56 | 0.73 | 0.64 |
+| synthetic_v2 | v1.1 | hybrid | multi_document/v1.1-only | 16 | 0.62 | 0.75 | 0.88 | 0.94 | 1.00 | 0.12 | 0.38 | 0.88 | 0.73 |
+| synthetic_v2 | v1.1 | hybrid | multi_fact/both | 92 | 0.59 | 0.86 | 0.95 | 0.98 | 1.00 | 0.82 | 0.93 | 0.99 | 0.74 |
+| synthetic_v2 | v1.1 | hybrid | multi_fact/v1.1-only | 8 | 0.38 | 0.62 | 0.88 | 1.00 | 1.00 | 0.25 | 0.50 | 0.88 | 0.57 |
+| synthetic_v2 | v1.1 | hybrid | multi_hop/both | 86 | 0.35 | 0.60 | 0.77 | 0.87 | 0.93 | 0.10 | 0.24 | 0.33 | 0.52 |
+| synthetic_v2 | v1.1 | hybrid | multi_hop/v1.1-only | 14 | 0.29 | 0.43 | 0.50 | 0.64 | 1.00 | 0.00 | 0.07 | 0.07 | 0.41 |
+| synthetic_v2 | v1.1 | hybrid | single/both | 135 | 0.39 | 0.70 | 0.84 | 0.96 | 0.99 | 0.84 | 0.96 | 0.99 | 0.57 |
+| synthetic_v2 | v1.1 | hybrid | single/v1.1-only | 13 | 0.23 | 0.46 | 0.77 | 0.92 | 0.92 | 0.77 | 0.92 | 0.92 | 0.43 |
 
 ## Paired retriever comparisons (All-support@5, exact McNemar, unadjusted)
 
@@ -220,3 +247,30 @@ Recall@k = any needed fact in top k; AS@k = all needed facts in top k; MRR over 
 | synthetic | v1.1 | dense vs hybrid | multi_fact/v1.1-only | 2 | 1 | 0 | 1 |
 | synthetic | v1.1 | dense vs hybrid | single/both | 135 | 20 | 15 | 0.5 |
 | synthetic | v1.1 | dense vs hybrid | single/v1.1-only | 13 | 0 | 1 | 1 |
+| synthetic_v2 | v1.1 | bm25 vs dense | all | 448 | 19 | 179 | 8.12e-34 |
+| synthetic_v2 | v1.1 | bm25 vs dense | multi_document/both | 84 | 9 | 24 | 0.0135 |
+| synthetic_v2 | v1.1 | bm25 vs dense | multi_document/v1.1-only | 16 | 1 | 7 | 0.0703 |
+| synthetic_v2 | v1.1 | bm25 vs dense | multi_fact/both | 92 | 2 | 66 | 1.59e-17 |
+| synthetic_v2 | v1.1 | bm25 vs dense | multi_fact/v1.1-only | 8 | 0 | 2 | 0.5 |
+| synthetic_v2 | v1.1 | bm25 vs dense | multi_hop/both | 86 | 0 | 5 | 0.0625 |
+| synthetic_v2 | v1.1 | bm25 vs dense | multi_hop/v1.1-only | 14 | 0 | 0 | 1 |
+| synthetic_v2 | v1.1 | bm25 vs dense | single/both | 135 | 5 | 69 | 1.83e-15 |
+| synthetic_v2 | v1.1 | bm25 vs dense | single/v1.1-only | 13 | 2 | 6 | 0.289 |
+| synthetic_v2 | v1.1 | bm25 vs hybrid | all | 448 | 10 | 151 | 1.77e-33 |
+| synthetic_v2 | v1.1 | bm25 vs hybrid | multi_document/both | 84 | 7 | 18 | 0.0433 |
+| synthetic_v2 | v1.1 | bm25 vs hybrid | multi_document/v1.1-only | 16 | 1 | 1 | 1 |
+| synthetic_v2 | v1.1 | bm25 vs hybrid | multi_fact/both | 92 | 0 | 55 | 5.55e-17 |
+| synthetic_v2 | v1.1 | bm25 vs hybrid | multi_fact/v1.1-only | 8 | 0 | 2 | 0.5 |
+| synthetic_v2 | v1.1 | bm25 vs hybrid | multi_hop/both | 86 | 0 | 9 | 0.00391 |
+| synthetic_v2 | v1.1 | bm25 vs hybrid | multi_hop/v1.1-only | 14 | 0 | 0 | 1 |
+| synthetic_v2 | v1.1 | bm25 vs hybrid | single/both | 135 | 1 | 60 | 5.38e-17 |
+| synthetic_v2 | v1.1 | bm25 vs hybrid | single/v1.1-only | 13 | 1 | 6 | 0.125 |
+| synthetic_v2 | v1.1 | dense vs hybrid | all | 448 | 67 | 48 | 0.0928 |
+| synthetic_v2 | v1.1 | dense vs hybrid | multi_document/both | 84 | 22 | 18 | 0.636 |
+| synthetic_v2 | v1.1 | dense vs hybrid | multi_document/v1.1-only | 16 | 6 | 0 | 0.0312 |
+| synthetic_v2 | v1.1 | dense vs hybrid | multi_fact/both | 92 | 15 | 6 | 0.0784 |
+| synthetic_v2 | v1.1 | dense vs hybrid | multi_fact/v1.1-only | 8 | 2 | 2 | 1 |
+| synthetic_v2 | v1.1 | dense vs hybrid | multi_hop/both | 86 | 2 | 6 | 0.289 |
+| synthetic_v2 | v1.1 | dense vs hybrid | multi_hop/v1.1-only | 14 | 0 | 0 | 1 |
+| synthetic_v2 | v1.1 | dense vs hybrid | single/both | 135 | 20 | 15 | 0.5 |
+| synthetic_v2 | v1.1 | dense vs hybrid | single/v1.1-only | 13 | 0 | 1 | 1 |

@@ -39,4 +39,10 @@ comparisons:
   - {name: "BM25 vs Hybrid", family: retriever, a: "V1 k5", b: "V1 BM25 k5", cells: [single/both, multi_document/both, multi_fact/both, multi_hop/both]}
   - {name: "Dense vs Hybrid", family: retriever, a: "V1 k5", b: "V1 Dense k5", cells: [single/both, multi_document/both, multi_fact/both, multi_hop/both]}
 
-failed_runs: []
+failed_runs:
+  - {run: 20261206-173731_v1-on-synthetic_v2_hybrid_k10, config: "V1 k10", errors: 26, reason: "API 402 (insufficient balance) x24, citation ValueError x2"}
+  - {run: 20261206-173726_v2-on-synthetic_v2_hybrid_k5, config: "V2", errors: 167, reason: "API 402 (insufficient balance)"}
+  - {run: 20261206-175005_v2-on-synthetic_v2_hybrid_k5, config: "V2", errors: 448, reason: "API 402 (insufficient balance)"}
+  - {run: 20261206-174319_v1-on-synthetic_v2_dense_k5, config: "V1 Dense k5", errors: 244, reason: "API 402 (insufficient balance)"}
+  - {run: 20261206-174907_v1-on-synthetic_v2_dense_k5, config: "V1 Dense k5", errors: 440, reason: "API 402 (insufficient balance)"}
+  - {run: 20261206-175315_v1-on-synthetic_v2_dense_k5, config: "V1 Dense k5", errors: 448, reason: "API 402 (insufficient balance)"}

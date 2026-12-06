@@ -22,7 +22,7 @@ from scripts.evaluate_synthetic import mcnemar_exact, wilson
 from scripts.run_rag import load_retriever
 from src.utils.io_utils import load_json, save_json
 
-BENCHMARKS = ("v1", "v2", "synthetic")
+BENCHMARKS = ("v1", "v2", "synthetic", "synthetic_v2")  # synthetic_v2 is resolved for v1.1 only
 CORPORA = ("v1", "v1.1")
 RETRIEVERS = ("bm25", "dense", "hybrid")
 CUTOFFS = (1, 3, 5, 10, 20)
@@ -31,7 +31,7 @@ DEPTH = max(CUTOFFS)
 
 def cell_of(benchmark: str, question: dict) -> str:
     """Synthetic: composition within stratum `both` (comparable across corpora); others: question type."""
-    if benchmark == "synthetic":
+    if benchmark.startswith("synthetic"):
         return f"{question['composition']}/{question['stratum']}"
     return question["question_type"]
 
@@ -63,8 +63,11 @@ def main(argv=None) -> int:
         for retriever_name in RETRIEVERS:
             retriever = load_retriever(retriever_name, retrieval_config, corpus)
             for benchmark in BENCHMARKS:
+                path = Path(f"benchmark/resolved/{corpus}/{benchmark}/questions.json")
+                if not path.is_file():
+                    continue
                 rows = {}
-                for q in load_json(f"benchmark/resolved/{corpus}/{benchmark}/questions.json"):
+                for q in load_json(path):
                     groups = q.get("gold_passage_groups") or []
                     if not groups or any(not g for g in groups):
                         continue  # fact not stated in this corpus (synthetic v1.1-only on v1)
@@ -84,6 +87,8 @@ def main(argv=None) -> int:
                             "n": len(sel), **{k: mean(sel, k) for k in keys},
                             "all_support@5_wilson": wilson(hits, len(sel))})
     for benchmark, corpus in itertools.product(BENCHMARKS, CORPORA):
+        if (benchmark, corpus, RETRIEVERS[0]) not in per_question:
+            continue
         for a, b in itertools.combinations(RETRIEVERS, 2):
             ra, rb = per_question[(benchmark, corpus, a)], per_question[(benchmark, corpus, b)]
             cells = sorted({r["cell"] for r in ra.values()})
