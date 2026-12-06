@@ -1,0 +1,48 @@
+# Synthetic benchmark v2, pre-registered with benchmark/synthetic_v2/PREREGISTRATION.md.
+#   python -m scripts.evaluate_synthetic --config configs/eval_synthetic_v2.yaml
+# Configuration key "<pipeline>|<retriever>|k<top_k>|<corpus_version>"; corpus v1.1 only.
+title: "Synthetic benchmark v2: single vs multi-document vs multi-hop"
+benchmark: benchmark/synthetic_v2/questions.json
+benchmark_file_sha256: 4fe5c27a8b3839eeda3a251afc645f5701c87808e8a18b9c0d05928dceb53812
+resolved_gold: "benchmark/resolved/{corpus}/synthetic_v2/questions.json"
+predictions_root: outputs/predictions
+output_dir: outputs/results/synthetic_v2
+
+configurations:
+  "V1 k5":       {key: "v1|hybrid|k5|v1.1"}
+  "V1 k10":      {key: "v1|hybrid|k10|v1.1"}
+  "V2":          {key: "v2|hybrid|k5|v1.1"}
+  "V1 BM25 k5":  {key: "v1|bm25|k5|v1.1"}
+  "V1 Dense k5": {key: "v1|dense|k5|v1.1"}
+
+comparisons:
+  # Primary (alpha 0.05, two-sided): the V2 multi-hop improvement at equal passage budget.
+  - {name: "V2 vs V1 k10", role: primary, family: primary, a: "V1 k10", b: "V2", cells: [multi_hop/both]}
+  # Gradient (unpaired, Fisher exact): single -> multi-document -> multi-hop within one system.
+  - {name: "single vs multi_document", family: gradient, test: fisher, config: "V1 k5", cells: [single/both, multi_document/both]}
+  - {name: "single vs multi_fact", family: gradient, test: fisher, config: "V1 k5", cells: [single/both, multi_fact/both]}
+  - {name: "single vs multi_hop", family: gradient, test: fisher, config: "V1 k5", cells: [single/both, multi_hop/both]}
+  - {name: "multi_document vs multi_hop", family: gradient, test: fisher, config: "V1 k5", cells: [multi_document/both, multi_hop/both]}
+  - {name: "single vs multi_document", family: gradient, test: fisher, config: "V1 k10", cells: [single/both, multi_document/both]}
+  - {name: "single vs multi_fact", family: gradient, test: fisher, config: "V1 k10", cells: [single/both, multi_fact/both]}
+  - {name: "single vs multi_hop", family: gradient, test: fisher, config: "V1 k10", cells: [single/both, multi_hop/both]}
+  - {name: "multi_document vs multi_hop", family: gradient, test: fisher, config: "V1 k10", cells: [multi_document/both, multi_hop/both]}
+  - {name: "single vs multi_document", family: gradient, test: fisher, config: "V2", cells: [single/both, multi_document/both]}
+  - {name: "single vs multi_fact", family: gradient, test: fisher, config: "V2", cells: [single/both, multi_fact/both]}
+  - {name: "single vs multi_hop", family: gradient, test: fisher, config: "V2", cells: [single/both, multi_hop/both]}
+  - {name: "multi_document vs multi_hop", family: gradient, test: fisher, config: "V2", cells: [multi_document/both, multi_hop/both]}
+  # Pipeline: V2 vs V1 k10 on the other compositions.
+  - {name: "V2 vs V1 k10", family: pipeline, a: "V1 k10", b: "V2", cells: [single/both, multi_document/both, multi_fact/both]}
+  # k: 10 vs 5.
+  - {name: "k10 vs k5", family: k, a: "V1 k5", b: "V1 k10", cells: [single/both, multi_document/both, multi_fact/both, multi_hop/both]}
+  # Retriever: each baseline against hybrid at k = 5.
+  - {name: "BM25 vs Hybrid", family: retriever, a: "V1 k5", b: "V1 BM25 k5", cells: [single/both, multi_document/both, multi_fact/both, multi_hop/both]}
+  - {name: "Dense vs Hybrid", family: retriever, a: "V1 k5", b: "V1 Dense k5", cells: [single/both, multi_document/both, multi_fact/both, multi_hop/both]}
+
+failed_runs:
+  - {run: 20261206-173731_v1-on-synthetic_v2_hybrid_k10, config: "V1 k10", errors: 26, reason: "API 402 (insufficient balance) x24, citation ValueError x2"}
+  - {run: 20261206-173726_v2-on-synthetic_v2_hybrid_k5, config: "V2", errors: 167, reason: "API 402 (insufficient balance)"}
+  - {run: 20261206-175005_v2-on-synthetic_v2_hybrid_k5, config: "V2", errors: 448, reason: "API 402 (insufficient balance)"}
+  - {run: 20261206-174319_v1-on-synthetic_v2_dense_k5, config: "V1 Dense k5", errors: 244, reason: "API 402 (insufficient balance)"}
+  - {run: 20261206-174907_v1-on-synthetic_v2_dense_k5, config: "V1 Dense k5", errors: 440, reason: "API 402 (insufficient balance)"}
+  - {run: 20261206-175315_v1-on-synthetic_v2_dense_k5, config: "V1 Dense k5", errors: 448, reason: "API 402 (insufficient balance)"}

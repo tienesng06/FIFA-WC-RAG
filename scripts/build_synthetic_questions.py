@@ -36,7 +36,6 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 SEED = 2026
-DESIGN_VERSION = "synthetic-questions-1"
 FORBIDDEN = ("champions", "runners-up", "host country", "goals scored", "top scorer",
              "best player", "best goalkeeper")
 
@@ -107,6 +106,40 @@ FACT_PAIRS = [
     ("champion", "golden_ball", "Which team won the {y} FIFA World Cup, and who received the Golden Ball?"),
 ]
 MULTI_FACT_COUNT = 20
+# Extra pair types for synthetic-questions-2 only (FACT_PAIRS alone give ~90 options, fewer than 100).
+FACT_PAIRS_V2_EXTRA = [
+    ("host", "runner_up", "Which country or countries hosted the {y} FIFA World Cup, and which team finished second?"),
+    ("host", "total_goals", "Which country or countries hosted the {y} FIFA World Cup, and how many goals were there in all of its matches?"),
+]
+
+# synthetic-questions-2 (benchmark/synthetic_v2): about 100 questions per composite type, plus multi_hop.
+DESIGNS = {
+    1: {"version": "synthetic-questions-1", "out_dir": "benchmark/synthetic", "md_scale": 1, "mf_count": 20,
+        "mh_count": 0},
+    2: {"version": "synthetic-questions-2", "out_dir": "benchmark/synthetic_v2", "md_scale": 5, "mf_count": 100,
+        "mh_count": 100},
+}
+# multi_hop: a country fact of tournament y1 (r1) names a team; the question asks about the only tournament of a
+# given decade at which that team has role r2, and about fact r3 of that tournament. Germany / West Germany are
+# never the bridge: FIFA counts their records together, so "the next tournament it won/hosted" is ambiguous.
+BRIDGE_ROLES = ("champion", "runner_up", "host")
+BRIDGE_BANNED = {"Germany", "West Germany"}
+BRIDGE_SUBJECT = {"champion": "the team that won the {y1} edition",
+                  "runner_up": "the team that finished second at the {y1} edition",
+                  "host": "the country that hosted the {y1} edition"}
+BRIDGE_ROLE = {"champion": "that was won by {s}", "runner_up": "at which {s} finished second",
+               "host": "that was hosted by {s}"}
+HOP_QUESTION = {
+    "champion": "Which team won {t}?",
+    "runner_up": "Which team finished second at {t}?",
+    "host": "Which country or countries hosted {t}?",
+    "final_score": "What was the score in the final of {t}?",
+    "total_goals": "How many goals were there in all matches of {t}?",
+    "golden_ball": "Who received the Golden Ball at {t}?",
+    "golden_boot": "Who received the Golden Boot at {t}?",
+    "top_scorer": "Which player scored the most goals at {t}?",
+    "golden_glove": "Which goalkeeper received the Golden Glove (formerly the Lev Yashin Award) at {t}?",
+}
 
 
 def _rng(key: str) -> random.Random:
@@ -130,7 +163,59 @@ def _gold_fields(facts: list[dict]) -> dict:
     }
 
 
-def build(facts_doc: dict) -> tuple[list[dict], dict]:
+def _multi_hop(usable: dict, count: int) -> list[dict]:
+    """One question per sampled bridge (r1, y1) -> team -> the only tournament of a decade with role r2 -> fact r3.
+
+    The decade makes y2 unique, so the three facts used are enough evidence: no "next / previous" wording, which
+    would need every tournament in between (a smoke test with that wording abstained on every question)."""
+    by_type: dict[str, dict[int, dict]] = {}
+    for fid, f in usable.items():
+        by_type.setdefault(f["type"], {})[f["year"]] = f | {"id": fid}
+    roles: dict[tuple[str, str], list[int]] = {}  # (role, team) -> sorted years
+    for role in BRIDGE_ROLES:
+        for year, f in by_type[role].items():
+            for part in f["answer_parts"]:
+                roles.setdefault((role, part[0]), []).append(year)
+    bridges = []
+    for r1 in BRIDGE_ROLES:
+        for y1, f1 in sorted(by_type[r1].items()):
+            if len(f1["answer_parts"]) != 1 or f1["answer_parts"][0][0] in BRIDGE_BANNED:
+                continue
+            team = f1["answer_parts"][0][0]
+            for r2 in BRIDGE_ROLES:
+                years = roles.get((r2, team), [])
+                for y2 in years:
+                    if y2 != y1 and sum(y // 10 == y2 // 10 for y in years) == 1:
+                        bridges.append((r1, y1, r2, y2))
+    questions = []
+    for r1, y1, r2, y2 in _rng("multi_hop").sample(bridges, len(bridges)):
+        if len(questions) == count:
+            break
+        f1, f2 = by_type[r1][y1], by_type[r2][y2]
+        targets = [r3 for r3 in HOP_QUESTION if r3 != r2 and y2 in by_type.get(r3, {})
+                   and _distinct(f1, by_type[r3][y2]) and _distinct(f2, by_type[r3][y2])]
+        if not targets:
+            continue
+        key = f"syn_mh_{r1}_{y1}_{r2}_{y2 // 10 * 10}s"
+        r3 = targets[_rng(key).randrange(len(targets))]
+        f3 = by_type[r3][y2]
+        target = f"the FIFA World Cup of the {y2 // 10 * 10}s {BRIDGE_ROLE[r2].format(s=BRIDGE_SUBJECT[r1].format(y1=y1))}"
+        chain = [f1, f2, f3]
+        questions.append({
+            "id": f"{key}_{r3}", "question": HOP_QUESTION[r3].format(t=target), "question_type": "multi_hop",
+            "composition": "multi_hop", "facts": [f["id"] for f in chain], "years": [y1, y2],
+            "template": f"mh_{r1}_{r2}_{r3}",
+            # Graded on the final answer only; the bridge facts are gold evidence, not answer parts.
+            "gold_answer": f3["answer"], "answer_parts": f3["answer_parts"], "exclude": sorted(f3.get("exclude", [])),
+            "stratum": "both" if all(f["stratum"] == "both" for f in chain) else "v1.1-only",
+        })
+    if len(questions) < count:
+        raise ValueError(f"only {len(questions)} multi_hop questions available, {count} wanted")
+    return questions
+
+
+def build(facts_doc: dict, design: int = 1) -> tuple[list[dict], dict]:
+    spec = DESIGNS[design]
     facts = {fid: items[0] for fid, items in facts_doc["items"].items()}
     usable = {fid: f for fid, f in facts.items() if f["stratum"] != "neither"}
     if any(f["stratum"] == "v1-only" for f in usable.values()):
@@ -146,6 +231,7 @@ def build(facts_doc: dict) -> tuple[list[dict], dict]:
                           "years": [f["year"]], "template": f"{f['type']}/{index}", **_gold_fields([f])})
 
     for kind, quota in MULTI_DOCUMENT_QUOTA.items():
+        quota *= spec["md_scale"]
         pool = sorted(fid for fid, f in usable.items() if f["type"] == kind)
         rng = _rng(f"multi_document:{kind}")
         chosen: list[tuple[str, str]] = []
@@ -172,20 +258,26 @@ def build(facts_doc: dict) -> tuple[list[dict], dict]:
     rng = _rng("multi_fact")
     options = []
     for year in years:
-        for first, second, template in FACT_PAIRS:
+        for first, second, template in FACT_PAIRS + (FACT_PAIRS_V2_EXTRA if design == 2 else []):
             a, b = f"syn_{first}_{year}", f"syn_{second}_{year}"
             if a in usable and b in usable and _distinct(usable[a], usable[b]):
                 options.append((year, first, second, template))
-    picked_years = rng.sample(sorted({o[0] for o in options}), MULTI_FACT_COUNT)
-    for year in sorted(picked_years):
-        year_options = [o for o in options if o[0] == year]
-        _, first, second, template = year_options[_rng(f"multi_fact:{year}").randrange(len(year_options))]
+    if design == 1:  # one pair type per sampled year
+        picked = []
+        for year in sorted(rng.sample(sorted({o[0] for o in options}), MULTI_FACT_COUNT)):
+            year_options = [o for o in options if o[0] == year]
+            picked.append(year_options[_rng(f"multi_fact:{year}").randrange(len(year_options))])
+    else:  # any (year, pair type); there are only ~22 years
+        picked = sorted(_rng("multi_fact_v2").sample(options, spec["mf_count"]), key=lambda o: o[0])
+    for year, first, second, template in picked:
         pair = [usable[f"syn_{first}_{year}"], usable[f"syn_{second}_{year}"]]
         qid = f"syn_mf_{first}_{second}_{year}"
         questions.append({"id": qid, "question": template.format(y=year), "question_type": "multi_fact",
                           "composition": "multi_fact", "facts": [f"syn_{first}_{year}", f"syn_{second}_{year}"],
                           "years": [year], "template": f"mf_{first}_{second}", **_gold_fields(pair)})
 
+    if spec["mh_count"]:
+        questions += _multi_hop(usable, spec["mh_count"])
     for q in questions:
         lowered = q["question"].casefold()
         bad = [term for term in FORBIDDEN if term in lowered]
@@ -195,7 +287,7 @@ def build(facts_doc: dict) -> tuple[list[dict], dict]:
     evidence = {key: facts_doc[key] for key in ("criterion", "semantics") if key in facts_doc}
     evidence.update({
         "schema_version": "gold-evidence-2",
-        "benchmark": "benchmark/synthetic/questions.json",
+        "benchmark": f"{spec['out_dir']}/questions.json",
         "procedure": "Derived by scripts/build_synthetic_questions.py from benchmark/synthetic/facts.json "
                      "(reviewed): each question lists the facts it needs, with their quotes unchanged.",
         "annotator": facts_doc.get("annotator"),
@@ -209,17 +301,19 @@ def build(facts_doc: dict) -> tuple[list[dict], dict]:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--facts", default="benchmark/synthetic/facts.json")
-    parser.add_argument("--out-dir", default="benchmark/synthetic")
+    parser.add_argument("--design", type=int, choices=sorted(DESIGNS), default=1,
+                        help="1 = frozen synthetic-questions-1 (benchmark/synthetic); 2 = synthetic_v2")
+    parser.add_argument("--out-dir", help="default: the design's directory")
     args = parser.parse_args(argv)
     facts_path = PROJECT_ROOT / args.facts
     facts_doc = json.loads(facts_path.read_text(encoding="utf-8"))
     if facts_doc.get("review_status") != "reviewed":
         raise SystemExit("facts.json is not reviewed")
-    questions, evidence = build(facts_doc)
+    questions, evidence = build(facts_doc, args.design)
     for q in questions:
-        q["design_version"] = DESIGN_VERSION
+        q["design_version"] = DESIGNS[args.design]["version"]
         q["facts_sha256"] = hashlib.sha256(facts_path.read_bytes()).hexdigest()
-    out = PROJECT_ROOT / args.out_dir
+    out = PROJECT_ROOT / (args.out_dir or DESIGNS[args.design]["out_dir"])
     out.mkdir(parents=True, exist_ok=True)
     (out / "questions.json").write_text(json.dumps(questions, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (out / "gold_evidence.json").write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
