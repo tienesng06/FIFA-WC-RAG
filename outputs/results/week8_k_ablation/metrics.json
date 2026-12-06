@@ -1,0 +1,55 @@
+{
+  "source": "outputs/results/week7_v2/repeats/repeats.json",
+  "metric_version": "week7-v2-001",
+  "benchmark_sha256": "0a8d1ccc3879441e02914f5315f51e912ec0bdf5f0318430b9a0c4f728a46d21",
+  "answer_label_review_status": "reviewed",
+  "k5": {
+    "run_ids": [
+      "20261115-115313_v1-on-v2_hybrid_k5",
+      "20261117-080814_v1-on-v2_hybrid_k5",
+      "20261117-080854_v1-on-v2_hybrid_k5"
+    ],
+    "questions": 20,
+    "predictions": 60,
+    "correct": 29,
+    "mean_correct_per_run": 9.666666666666666,
+    "correct_rate": 0.48333333333333334,
+    "abstained": 29,
+    "other": 2,
+    "all_support_rate": 0.25
+  },
+  "k10": {
+    "run_ids": [
+      "20261115-115417_v1-on-v2_hybrid_k10",
+      "20261117-080814_v1-on-v2_hybrid_k10",
+      "20261117-080901_v1-on-v2_hybrid_k10"
+    ],
+    "questions": 20,
+    "predictions": 60,
+    "correct": 34,
+    "mean_correct_per_run": 11.333333333333334,
+    "correct_rate": 0.5666666666666667,
+    "abstained": 23,
+    "other": 3,
+    "all_support_rate": 0.35
+  },
+  "delta_correct_pp": 8.33,
+  "delta_all_support_pp": 10.0,
+  "changed_questions": [
+    {
+      "id": "v2_002",
+      "correct_k5": 2,
+      "correct_k10": 1
+    },
+    {
+      "id": "v2_005",
+      "correct_k5": 0,
+      "correct_k10": 3
+    },
+    {
+      "id": "v2_020",
+      "correct_k5": 0,
+      "correct_k10": 3
+    }
+  ]
+}
