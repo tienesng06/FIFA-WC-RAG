@@ -55,6 +55,7 @@ configurations:
   B: {key: "v1|hybrid|k5|v1.1"}
 comparisons:
   - {name: corpus, role: primary, family: primary, a: A, b: B, cells: [single/both, composite/both]}
+  - {name: gradient, family: gradient, test: fisher, config: B, cells: [single/both, multi_fact/both]}
 """)
     metrics, rows = es.score(config)
     a, b = metrics["configurations"]["A"]["cells"], metrics["configurations"]["B"]["cells"]
@@ -63,5 +64,8 @@ comparisons:
     assert a["single/both"]["all_facts"] == 1.0
     single = metrics["comparisons"][0]
     assert (single["b_correct_a_not"], single["a_correct_b_not"]) == (1, 0)
+    assert b["multi_fact/both"]["n"] == 1  # per-composition cells exist alongside single/composite
+    fisher = metrics["comparisons"][-1]
+    assert (fisher["accuracy_a"], fisher["accuracy_b"], fisher["p_exact_mcnemar"]) == (1.0, 1.0, 1.0)
     assert len(rows) == 6
     assert "Synthetic benchmark results" in es.report(metrics)

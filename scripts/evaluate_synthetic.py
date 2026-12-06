@@ -27,6 +27,7 @@ from pathlib import Path
 import sys
 
 import yaml
+from scipy.stats import fisher_exact
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
@@ -88,6 +89,11 @@ def load_run(run_dir: Path, questions: list[dict]) -> tuple[dict, dict]:
     return by_id, records[0]["run_metadata"]
 
 
+def in_cell(question: dict, composition: str) -> bool:
+    """A cell is a composition (single, multi_document, ...) or "composite" = every non-single question."""
+    return question["composition"] == composition or (composition == "composite" and question["composition"] != "single")
+
+
 def evidence(record: dict, groups: list[list[str]]) -> dict:
     ids = {p["chunk_id"] for p in record.get("retrieved_passages") or []}
     hits = [bool(ids & set(group)) for group in groups]
@@ -137,10 +143,10 @@ def score(config: dict) -> dict:
         n_runs = len(run_labels)
         majority = {qid: sum(r[qid] == "correct" for r in run_labels) * 2 > n_runs for qid in qmap}
         cells = {}
-        for composition in ("single", "composite"):
+        compositions = ["single", "composite"] + sorted({q["composition"] for q in questions} - {"single"})
+        for composition in compositions:
             for stratum in ("both", "v1.1-only"):
-                ids = [qid for qid, q in qmap.items()
-                       if (q["composition"] == "single") == (composition == "single") and q["stratum"] == stratum]
+                ids = [qid for qid, q in qmap.items() if in_cell(q, composition) and q["stratum"] == stratum]
                 if not ids:
                     continue
                 per_run = [sum(r[qid] == "correct" for qid in ids) / len(ids) for r in run_labels]
@@ -170,14 +176,32 @@ def score(config: dict) -> dict:
             raise SystemExit(f"runs differ in {k}: {sorted(values)}")
     comparisons = []
     for comp in config.get("comparisons", []):
+        if comp.get("test") == "fisher":  # unpaired: two cells (different questions) of one configuration
+            res = results.get(comp["config"])
+            if not res:
+                comparisons.append({**comp, "status": "missing runs"})
+                continue
+            counts = []
+            for cell in comp["cells"]:
+                composition, stratum = cell.split("/")
+                ids = [qid for qid, q in qmap.items() if in_cell(q, composition) and q["stratum"] == stratum]
+                hits = sum(res["majority"][q] for q in ids)
+                counts.append((hits, len(ids) - hits))
+            (ha, ma_), (hb, mb_) = counts
+            comparisons.append({"name": comp["name"], "role": comp.get("role", "secondary"),
+                                "family": comp.get("family", "secondary"), "a": comp["cells"][0], "b": comp["cells"][1],
+                                "cell": comp["config"], "n": ha + ma_ + hb + mb_, "test": "fisher",
+                                "b_correct_a_not": None, "a_correct_b_not": None,
+                                "accuracy_a": ha / (ha + ma_), "accuracy_b": hb / (hb + mb_),
+                                "p_exact_mcnemar": float(fisher_exact([[ha, ma_], [hb, mb_]])[1])})
+            continue
         a, b = comp["a"], comp["b"]
         if a not in results or b not in results:
             comparisons.append({**comp, "status": "missing runs"})
             continue
         for cell in comp.get("cells", ["single/both"]):
             composition, stratum = cell.split("/")
-            ids = [qid for qid, q in qmap.items()
-                   if (q["composition"] == "single") == (composition == "single") and q["stratum"] == stratum]
+            ids = [qid for qid, q in qmap.items() if in_cell(q, composition) and q["stratum"] == stratum]
             ma, mb = results[a]["majority"], results[b]["majority"]
             only_b = sum(mb[q] and not ma[q] for q in ids)
             only_a = sum(ma[q] and not mb[q] for q in ids)
@@ -215,7 +239,7 @@ def report(metrics: dict) -> str:
              f"Grader `{metrics['grader_version']}`; benchmark sha256 `{metrics['benchmark_sha256'][:12]}…`; "
              f"scored {metrics['scored_at'][:19]}Z. Accuracy = mean over runs (min–max); majority = correct in more "
              f"than half of the runs, with a Wilson 95% interval.", ""]
-    cells = ["single/both", "single/v1.1-only", "composite/both", "composite/v1.1-only"]
+    cells = list(dict.fromkeys(c for r in metrics["configurations"].values() for c in r["cells"]))
     for cell in cells:
         lines += [f"## {cell}", "", "| Configuration | runs | n | accuracy | majority (95% CI) | abstained | partial | facts in evidence | all facts | passages |",
                   "|---|---:|---:|---|---|---:|---:|---:|---:|---:|"]
@@ -228,7 +252,7 @@ def report(metrics: dict) -> str:
                          f"{fmt(c['majority_accuracy'])} ({fmt(lo)}–{fmt(hi)}) | {fmt(c['abstained_mean'])} | {fmt(c['partial_mean'])} | "
                          f"{fmt(c.get('fact_coverage'))} | {fmt(c.get('all_facts'))} | {fmt(c.get('n_evidence'))} |")
         lines.append("")
-    lines += ["## Comparisons (exact McNemar on per-question majority labels)", "",
+    lines += ["## Comparisons (exact McNemar on per-question majority labels; Fisher exact for unpaired cell contrasts)", "",
               "| Role | Family | Comparison | cell | n | acc A | acc B | B only | A only | p | p (Holm) |", "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|"]
     for c in metrics["comparisons"]:
         if c.get("status"):
@@ -236,7 +260,8 @@ def report(metrics: dict) -> str:
             continue
         holm = f"{c['p_holm']:.3g}" if "p_holm" in c else "—"
         lines.append(f"| {c['role']} | {c['family']} | {c['name']} | {c['cell']} | {c['n']} | {fmt(c['accuracy_a'])} | "
-                     f"{fmt(c['accuracy_b'])} | {c['b_correct_a_not']} | {c['a_correct_b_not']} | {c['p_exact_mcnemar']:.3g} | {holm} |")
+                     f"{fmt(c['accuracy_b'])} | {c['b_correct_a_not'] if c['b_correct_a_not'] is not None else 'Fisher'} | "
+                     f"{c['a_correct_b_not'] if c['a_correct_b_not'] is not None else '—'} | {c['p_exact_mcnemar']:.3g} | {holm} |")
     lines += ["", "## Accuracy by question type (stratum both, mean over runs)", ""]
     names = list(metrics["configurations"])
     lines += ["| Type | " + " | ".join(names) + " |", "|---|" + "---:|" * len(names)]
