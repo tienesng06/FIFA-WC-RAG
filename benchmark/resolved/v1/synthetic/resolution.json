@@ -1,0 +1,1561 @@
+{
+  "corpus_version": "v1",
+  "benchmark": "benchmark/synthetic/questions.json",
+  "evidence": "benchmark/synthetic/gold_evidence.json",
+  "benchmark_sha256": "895dec6ed2655f04c076b500d26febaac62c93492e4cbfbb116b783f14f0f175",
+  "evidence_sha256": "e8308c0ec740482dcfdbd6458a77ed81213332925f85a6e6b5ae94b1cf428176",
+  "chunks_sha256": "809ca7299ef02ca5ec30abcf3cf958d7648408d8aa1ec73fd017e6bd25e0d217",
+  "evidence_review_status": "reviewed",
+  "unresolved_facts": {
+    "syn_runner_up_1950": [
+      "1950 runner-up: Brazil"
+    ],
+    "syn_runner_up_2018": [
+      "2018 runner-up: Croatia"
+    ],
+    "syn_golden_ball_1982": [
+      "1982 Golden Ball: Paolo Rossi"
+    ],
+    "syn_golden_ball_1990": [
+      "1990 Golden Ball: Salvatore Schillaci"
+    ],
+    "syn_golden_ball_1998": [
+      "1998 Golden Ball: Ronaldo"
+    ],
+    "syn_golden_ball_2002": [
+      "2002 Golden Ball: Oliver Kahn"
+    ],
+    "syn_golden_ball_2006": [
+      "2006 Golden Ball: Zinedine Zidane"
+    ],
+    "syn_golden_ball_2010": [
+      "2010 Golden Ball: Diego Forlán"
+    ],
+    "syn_golden_glove_1994": [
+      "1994 Golden Glove: Michel Preud'homme"
+    ],
+    "syn_golden_glove_1998": [
+      "1998 Golden Glove: Fabien Barthez"
+    ],
+    "syn_golden_glove_2002": [
+      "2002 Golden Glove: Oliver Kahn"
+    ],
+    "syn_golden_glove_2006": [
+      "2006 Golden Glove: Gianluigi Buffon"
+    ],
+    "syn_golden_glove_2014": [
+      "2014 Golden Glove: Manuel Neuer"
+    ],
+    "syn_md_golden_ball_1990_2018": [
+      "1990 Golden Ball: Salvatore Schillaci"
+    ],
+    "syn_md_golden_glove_2006_2022": [
+      "2006 Golden Glove: Gianluigi Buffon"
+    ],
+    "syn_mf_champion_runner_up_1950": [
+      "1950 runner-up: Brazil"
+    ],
+    "syn_mf_champion_golden_ball_2002": [
+      "2002 Golden Ball: Oliver Kahn"
+    ]
+  },
+  "quotes_not_found": {
+    "syn_champion_1930": [
+      "1930_FIFA_World_Cup: \"1930 FIFA World Cup – Final match on 30 July 1930: Uruguay 4–2 Argentina. Goals – Uruguay: Dorado 12'; Cea 57'; Iriarte 68'; Castro 89'; Argentina: Peucelle 20'; Stábile 37'. Winner: Uruguay. Venue: Estadio Centenario, Montevideo. Attendance: 68,346. Referee: John Langenus (Belgium)\"",
+      "1930_FIFA_World_Cup: 'According to this source, Yugoslavia was placed third because of the semi-final loss to the eventual champions, Uruguay'",
+      "1930_FIFA_World_Cup: 'Pos: 1; Grp: 3; Team: Uruguay (H); Pld: 4; W: 4; D: 0; L: 0; GF: 15; GA: 3; GD: +12; Pts: 8; Final result: Champions'",
+      "1930_FIFA_World_Cup: '1930 FIFA World Cup – Champions: Uruguay'"
+    ],
+    "syn_champion_1934": [
+      "1934_FIFA_World_Cup: \"1934 FIFA World Cup – Final match on 10 June 1934: Italy 2–1 (a.e.t.) Czechoslovakia. Goals – Italy: Orsi 81'; Schiavio 95'; Czechoslovakia: Puč 71'. Winner: Italy. Venue: Stadio Nazionale PNF, Rome. Attendance: 55,000. Referee: Ivan Eklind (Sweden)\"",
+      "1934_FIFA_World_Cup: 'Pos: 1; Team: Italy (H); Pld: 4; W: 3; D: 1; L: 0; GF: 11; GA: 3; GD: +8; Pts: 7; Final result: Champions'",
+      "1934_FIFA_World_Cup: '1934 FIFA World Cup – Champions: Italy'"
+    ],
+    "syn_champion_1938": [
+      "1938_FIFA_World_Cup: \"1938 FIFA World Cup – Final match on 19 June 1938: Italy 4–2 Hungary. Goals – Italy: Colaussi 6', 35'; Piola 16', 82'; Hungary: Titkos 8'; G. Sárosi 70'. Winner: Italy. Venue: Stade Olympique de Colombes, Paris. Attendance: 45,000. Referee: Georges Capdeville (France)\"",
+      "1938_FIFA_World_Cup: 'Pos: 1; Team: Italy; Pld: 4; W: 4; D: 0; L: 0; GF: 11; GA: 5; GD: +6; Pts: 8; Final result: Champions'",
+      "1938_FIFA_World_Cup: '1938 FIFA World Cup – Champions: Italy'"
+    ],
+    "syn_champion_1950": [
+      "1950_FIFA_World_Cup: \"Among these eight fixtures were all but one of Brazil's six, and included the host's eventually title-deciding final round defeat to Uruguay, which was later dubbed the Maracanazo as a result\"",
+      "1950_FIFA_World_Cup: 'Pos: 1; Grp: 4; Team: Uruguay; Pld: 4; W: 3; D: 1; L: 0; GF: 15; GA: 5; GD: +10; Pts: 7; Final result: Champions'",
+      "1950_FIFA_World_Cup: 'Pos: 1; Team: Uruguay (C); Pld: 3; W: 2; D: 1; L: 0; GF: 7; GA: 5; GD: +2; Pts: 5; Final result: Champions'",
+      "1950_FIFA_World_Cup: '1950 FIFA World Cup – Champions: Uruguay'"
+    ],
+    "syn_champion_1954": [
+      "1954_FIFA_World_Cup: \"1954 FIFA World Cup – Final match on 4 July 1954: West Germany 3–2 Hungary. Goals – West Germany: Morlock 10'; Rahn 18', 84'; Hungary: Puskás 6'; Czibor 8'. Winner: West Germany. Venue: Wankdorfstadion, Bern. Attendance: 62,500. Referee: William Ling (England)\"",
+      "1954_FIFA_World_Cup: 'Pos: 1; Grp: 2; Team: West Germany; Pld: 5; W: 4; D: 0; L: 1; GF: 18; GA: 12; GD: +6; Pts: 8; Final result: Champions'",
+      "1954_FIFA_World_Cup: '1954 FIFA World Cup – Champions: West Germany'",
+      "1974_FIFA_World_Cup: 'This was the second title for West Germany, who had also won in 1954'"
+    ],
+    "syn_champion_1958": [
+      "1958_FIFA_World_Cup: \"1958 FIFA World Cup – Final match on 29 June 1958: Brazil 5–2 Sweden. Goals – Brazil: Vavá 9', 32'; Pelé 55', 90'; Zagallo 68'; Sweden: Liedholm 4'; Simonsson 80'. Winner: Brazil. Venue: Råsunda Stadium, Solna. Attendance: 49,737. Referee: Maurice Guigue (France)\"",
+      "1958_FIFA_World_Cup: 'Pos: 1; Grp: 4; Team: Brazil; Pld: 6; W: 5; D: 1; L: 0; GF: 16; GA: 4; GD: +12; Pts: 11; Final result: Champions'",
+      "1958_FIFA_World_Cup: '1958 FIFA World Cup – Champions: Brazil'"
+    ],
+    "syn_champion_1962": [
+      "1962_FIFA_World_Cup: \"1962 FIFA World Cup – Final match on 17 June 1962: Brazil 3–1 Czechoslovakia. Goals – Brazil: Amarildo 17'; Zito 69'; Vavá 78'; Czechoslovakia: Masopust 15'. Winner: Brazil. Venue: Estadio Nacional, Santiago. Attendance: 68,679. Referee: Nikolay Latyshev (Soviet Union)\"",
+      "1962_FIFA_World_Cup: 'Pos: 1; Grp: 3; Team: Brazil; Pld: 6; W: 5; D: 1; L: 0; GF: 14; GA: 5; GD: +9; Pts: 11; Final result: Champions'",
+      "1962_FIFA_World_Cup: '1962 FIFA World Cup – Champions: Brazil'",
+      "1966_FIFA_World_Cup: 'Brazil (1962 champions, seeded, Group 3)'"
+    ],
+    "syn_champion_1966": [
+      "1966_FIFA_World_Cup: \"1966 FIFA World Cup – Final match on 30 July 1966: England 4–2 (a.e.t.) West Germany. Goals – England: Hurst 18', 101', 120'; Peters 78'; West Germany: Haller 12'; Weber 89'. Winner: England. Venue: Wembley Stadium, London. Attendance: 96,924. Referee: Gottfried Dienst (Switzerland)\"",
+      "1966_FIFA_World_Cup: 'Pos: 1; Grp: 1; Team: England (H); Pld: 6; W: 5; D: 1; L: 0; GF: 11; GA: 3; GD: +8; Pts: 11; Final result: Champions'",
+      "1966_FIFA_World_Cup: 'England defeated West Germany 4–2 in the final to win their first and only World Cup title'",
+      "1966_FIFA_World_Cup: '1966 FIFA World Cup – Champions: England'",
+      "1982_FIFA_World_Cup: 'England (seeded on security grounds) (1966 winner) (1970 quarter finalist as holder)'"
+    ],
+    "syn_champion_1970": [
+      "1970_FIFA_World_Cup: \"1970 FIFA World Cup – Final match on 21 June 1970: Brazil 4–1 Italy. Goals – Brazil: Pelé 18'; Gérson 66'; Jairzinho 71'; Carlos Alberto 86'; Italy: Boninsegna 37'. Winner: Brazil. Venue: Estadio Azteca, Mexico City. Attendance: 107,412. Referee: Rudi Glöckner (East Germany)\"",
+      "1970_FIFA_World_Cup: 'Pos: 1; Grp: 3; Team: Brazil; Pld: 6; W: 6; D: 0; L: 0; GF: 19; GA: 7; GD: +12; Pts: 12; Final result: Champions'",
+      "1970_FIFA_World_Cup: '1970 FIFA World Cup – Champions: Brazil'",
+      "1982_FIFA_World_Cup: 'Brazil (third in 1978) (1970 winner)'"
+    ],
+    "syn_champion_1974": [
+      "1974_FIFA_World_Cup: \"1974 FIFA World Cup – Final match on 7 July 1974: Netherlands 1–2 West Germany. Goals – Netherlands: Neeskens 2' (pen.); West Germany: Breitner 25' (pen.); Müller 43'. Winner: West Germany. Venue: Olympiastadion, Munich. Attendance: 78,200. Referee: Jack Taylor (England)\"",
+      "1974_FIFA_World_Cup: 'Pos: 1; Grp: 1 / B; Team: West Germany (H); Pld: 7; W: 6; D: 0; L: 1; GF: 13; GA: 4; GD: +9; Pts: 12; Final result: Champions'",
+      "1974_FIFA_World_Cup: 'This was the second title for West Germany, who had also won in 1954'",
+      "1974_FIFA_World_Cup: '1974 FIFA World Cup – Champions: West Germany'",
+      "1982_FIFA_World_Cup: 'West Germany (1980 Euro winner) (1974 winner)'"
+    ],
+    "syn_champion_1978": [
+      "1978_FIFA_World_Cup: \"1978 FIFA World Cup – Final match on 25 June 1978: Argentina 3–1 (a.e.t.) Netherlands. Goals – Argentina: Kempes 38', 105'; Bertoni 115'; Netherlands: Nanninga 82'. Winner: Argentina. Venue: River Plate Stadium, Buenos Aires. Attendance: 71,483. Referee: Sergio Gonella (Italy)\"",
+      "1978_FIFA_World_Cup: 'Pos: 1; Grp: 1 / B; Team: Argentina (H); Pld: 7; W: 5; D: 1; L: 1; GF: 15; GA: 4; GD: +11; Pts: 11; Final result: Champions'",
+      "1978_FIFA_World_Cup: 'The tournament was won by the host nation, Argentina, who defeated the Netherlands 3–1 in the final, after extra time'",
+      "1978_FIFA_World_Cup: '1978 FIFA World Cup – Champions: Argentina'",
+      "1982_FIFA_World_Cup: 'Argentina (winner in 1978)'"
+    ],
+    "syn_champion_1982": [
+      "1982_FIFA_World_Cup: \"Italy became the first team to advance from the first round without winning a game, drawing all three (while Cameroon were eliminated in the same way by virtue of having only one goal scored against Italy's two), and also the first of two World Cup winners to draw or lose three matches (Argentina matched this by drawing two games and losing one in 2022)\"",
+      "1982_FIFA_World_Cup: \"1982 FIFA World Cup – Final match on 11 July 1982: Italy 3–1 West Germany. Goals – Italy: Rossi 57'; Tardelli 69'; Altobelli 81'; West Germany: Breitner 83'. Winner: Italy. Venue: Santiago Bernabéu, Madrid. Attendance: 90,000. Referee: Arnaldo Cézar Coelho (Brazil)\"",
+      "1982_FIFA_World_Cup: 'Pos: 1; Grp: 1 / C; Team: Italy; Pld: 7; W: 4; D: 3; L: 0; GF: 12; GA: 6; GD: +6; Pts: 11; Final result: Champions'",
+      "1982_FIFA_World_Cup: '1982 FIFA World Cup – Champions: Italy'",
+      "1986_FIFA_World_Cup: 'Italy (1982 winners)'"
+    ],
+    "syn_champion_1986": [
+      "1986_FIFA_World_Cup: \"1986 FIFA World Cup – Final match on 29 June 1986: Argentina 3–2 West Germany. Goals – Argentina: Brown 23'; Valdano 56'; Burruchaga 84'; West Germany: Rummenigge 74'; Völler 81'. Winner: Argentina. Venue: Estadio Azteca, Mexico City. Attendance: 114,600. Referee: Romualdo Arppi Filho (Brazil)\"",
+      "1986_FIFA_World_Cup: 'Pos: 1; Grp: A; Team: Argentina; Pld: 7; W: 6; D: 1; L: 0; GF: 14; GA: 5; GD: +9; Pts: 13; Final result: Champions'",
+      "1986_FIFA_World_Cup: '1986 FIFA World Cup – Champions: Argentina'"
+    ],
+    "syn_champion_1990": [
+      "1990_FIFA_World_Cup: \"1990 FIFA World Cup – Final match on 8 July 1990: West Germany 1–0 Argentina. Goals – West Germany: Brehme 85' (pen.); Argentina: none. Winner: West Germany. Venue: Stadio Olimpico, Rome. Attendance: 73,603. Referee: Edgardo Codesal (Mexico)\"",
+      "1990_FIFA_World_Cup: 'Pos: 1; Grp: D; Team: West Germany; Pld: 7; W: 5; D: 2; L: 0; GF: 15; GA: 5; GD: +10; Pts: 12; Final result: Champions'",
+      "1990_FIFA_World_Cup: '1990 FIFA World Cup – Champions: West Germany'"
+    ],
+    "syn_champion_1994": [
+      "1994_FIFA_World_Cup: '1994 FIFA World Cup – Final match on July 17, 1994: Brazil 0–0 (a.e.t.) Italy. Penalties: Brazil 3–2 Italy (takers – Brazil: Márcio Santos; Romário; Branco; Dunga; Italy: Baresi; Albertini; Evani; Massaro; R. Baggio). Winner: Brazil (3–2 on penalties). Venue: Rose Bowl, Pasadena. Attendance: 94,194. Referee: Sándor Puhl (Hungary)'",
+      "1994_FIFA_World_Cup: 'Pos: 1; Grp: B; Team: Brazil; Pld: 7; W: 5; D: 2; L: 0; GF: 11; GA: 3; GD: +8; Pts: 17; Final result: Champion'",
+      "1994_FIFA_World_Cup: '1994 FIFA World Cup – Champions: Brazil'",
+      "1998_FIFA_World_Cup: 'Brazil (1994 winner, group A1)'",
+      "1998_FIFA_World_Cup: 'Brazil (1994 winner)'"
+    ],
+    "syn_champion_1998": [
+      "1998_FIFA_World_Cup: \"1998 FIFA World Cup – Final match on 12 July 1998: Brazil 0–3 France. Goals – Brazil: none; France: Zidane 27', 45+1'; Petit 90+3'. Winner: France. Venue: Stade de France, Saint-Denis. Attendance: 80,000. Referee: Said Belqola (Morocco)\"",
+      "1998_FIFA_World_Cup: 'Pos: 1; Grp: C; Team: France (H); Pld: 7; W: 6; D: 1; L: 0; GF: 15; GA: 2; GD: +13; Pts: 19; Final result: Champions'",
+      "1998_FIFA_World_Cup: 'Through 2026, France remains the most recent team to win the tournament on home soil'",
+      "1998_FIFA_World_Cup: '1998 FIFA World Cup – Champions: France'",
+      "2002_FIFA_World_Cup: 'France (1998 winner, group A1)'",
+      "2010_FIFA_World_Cup: 'They also had the fewest goals conceded for a champion (2 in 7 matches), equal with Italy (2006) and France (1998), a record they broke in 2026 by conceding only 1 goal in 8 matches'"
+    ],
+    "syn_champion_2002": [
+      "2002_FIFA_World_Cup: \"2002 FIFA World Cup – Final match on 30 June 2002: Germany 0–2 Brazil. Goals – Germany: none; Brazil: Ronaldo 67', 79'. Winner: Brazil. Venue: International Stadium, Yokohama. Attendance: 69,029. Referee: Pierluigi Collina (Italy)\"",
+      "2002_FIFA_World_Cup: 'Brazil ultimately defeated Germany 2–0 in the finals, making them the only country to have won the World Cup five times'",
+      "2002_FIFA_World_Cup: 'Pos: 1; Grp: C; Team: Brazil; Pld: 7; W: 7; D: 0; L: 0; GF: 18; GA: 4; GD: +14; Pts: 21; Final result: Champions'",
+      "2002_FIFA_World_Cup: '2002 FIFA World Cup – Champions: Brazil'"
+    ],
+    "syn_champion_2006": [
+      "2006_FIFA_World_Cup: \"2006 FIFA World Cup – Final match on 9 July 2006: Italy 1–1 (a.e.t.) France. Goals – Italy: Materazzi 19'; France: Zidane 7' (pen.). Penalties: Italy 5–3 France (takers – Italy: Pirlo; Materazzi; De Rossi; Del Piero; Grosso; France: Wiltord; Trezeguet; Abidal; Sagnol). Winner: Italy (5–3 on penalties). Venue: Olympiastadion, Berlin. Attendance: 69,000. Referee: Horacio Elizondo (Argentina)\"",
+      "2006_FIFA_World_Cup: 'Pos: 1; Grp: E; Team: Italy; Pld: 7; W: 5; D: 2; L: 0; GF: 12; GA: 2; GD: +10; Pts: 17; Final result: Champions'",
+      "2006_FIFA_World_Cup: '2006 FIFA World Cup – Champions: Italy'",
+      "2010_FIFA_World_Cup: 'They also had the fewest goals conceded for a champion (2 in 7 matches), equal with Italy (2006) and France (1998), a record they broke in 2026 by conceding only 1 goal in 8 matches'",
+      "2018_FIFA_World_Cup: 'France won the match 4–2, claiming their second World Cup and becoming the fourth consecutive European winners after Italy in 2006, Spain in 2010, and Germany in 2014—a new record for teams representing the same continent'"
+    ],
+    "syn_champion_2010": [
+      "2010_FIFA_World_Cup: \"2010 FIFA World Cup – Final match on 11 July 2010: Netherlands 0–1 (a.e.t.) Spain. Goals – Netherlands: none; Spain: Iniesta 116'. Winner: Spain. Venue: Soccer City, Johannesburg. Attendance: 84,490. Referee: Howard Webb (England)\"",
+      "2010_FIFA_World_Cup: 'Pos: 1; Grp: H; Team: Spain; Pld: 7; W: 6; D: 0; L: 1; GF: 8; GA: 2; GD: +6; Pts: 18; Final result: Champions'",
+      "2010_FIFA_World_Cup: '2010 FIFA World Cup – Champions: Spain'",
+      "2018_FIFA_World_Cup: 'France won the match 4–2, claiming their second World Cup and becoming the fourth consecutive European winners after Italy in 2006, Spain in 2010, and Germany in 2014—a new record for teams representing the same continent'",
+      "2026_FIFA_World_Cup: 'Spain won the final against defending champion Argentina 1–0 after extra time, winning its second title and first since 2010'"
+    ],
+    "syn_champion_2014": [
+      "1958_FIFA_World_Cup: 'It also marks the first and only World Cup hosted in Europe not won by a European team, a feat mirrored in 2014, when a World Cup hosted in the Americas was not won by a team from the Americas for the first time, when Germany beat Argentina 1–0 in the final'",
+      "2014_FIFA_World_Cup: \"2014 FIFA World Cup – Final match on 13 July 2014: Germany 1–0 (a.e.t.) Argentina. Goals – Germany: Götze 113'; Argentina: none. Winner: Germany. Venue: Maracanã Stadium, Rio de Janeiro. Attendance: 74,738. Referee: Nicola Rizzoli (Italy)\"",
+      "2014_FIFA_World_Cup: 'Pos: 1; Grp: G; Team: Germany; Pld: 7; W: 6; D: 1; L: 0; GF: 18; GA: 4; GD: +14; Pts: 19; Final result: Champions'",
+      "2014_FIFA_World_Cup: '2014 FIFA World Cup – Champions: Germany'",
+      "2018_FIFA_World_Cup: 'France won the match 4–2, claiming their second World Cup and becoming the fourth consecutive European winners after Italy in 2006, Spain in 2010, and Germany in 2014—a new record for teams representing the same continent'"
+    ],
+    "syn_champion_2018": [
+      "2018_FIFA_World_Cup: \"2018 FIFA World Cup – Final match on 15 July 2018: France 4–2 Croatia. Goals – France: Mandžukić 18' (o.g.); Griezmann 38' (pen.); Pogba 59'; Mbappé 65'; Croatia: Perišić 28'; Mandžukić 69'. Winner: France. Venue: Luzhniki Stadium, Moscow. Attendance: 78,011. Referee: Néstor Pitana (Argentina)\"",
+      "2018_FIFA_World_Cup: 'France won the match 4–2, claiming their second World Cup and becoming the fourth consecutive European winners after Italy in 2006, Spain in 2010, and Germany in 2014—a new record for teams representing the same continent'",
+      "2018_FIFA_World_Cup: 'Pos: 1; Grp: C; Team: France; Pld: 7; W: 6; D: 1; L: 0; GF: 14; GA: 6; GD: +8; Pts: 19; Final result: Champions'",
+      "2018_FIFA_World_Cup: '2018 FIFA World Cup – Champions: France'"
+    ],
+    "syn_champion_2022": [
+      "2022_FIFA_World_Cup: \"2022 FIFA World Cup – Final match on 18 December 2022: Argentina 3–3 (a.e.t.) France. Goals – Argentina: Messi 23' (pen.), 108'; Di María 36'; France: Mbappé 80' (pen.), 81', 118' (pen.). Penalties: Argentina 4–2 France (takers – Argentina: Messi; Dybala; Paredes; Montiel; France: Mbappé; Coman; Tchouaméni; Kolo Muani). Winner: Argentina (4–2 on penalties). Venue: Lusail Stadium, Lusail. Attendance: 88,966. Referee: Szymon Marciniak (Poland)\"",
+      "2022_FIFA_World_Cup: 'Pos: 1; Grp: C; Team: Argentina; Pld: 7; W: 4; D: 2; L: 1; GF: 15; GA: 8; GD: +7; Pts: 14; Final result: Champions'",
+      "2022_FIFA_World_Cup: '2022 FIFA World Cup – Champions: Argentina'"
+    ],
+    "syn_host_1930": [
+      "1930_FIFA_World_Cup: '1930 FIFA World Cup – Host country: Uruguay'",
+      "1930_FIFA_World_Cup: 'Uruguay (hosts)'",
+      "1934_FIFA_World_Cup: 'Reigning World Cup holders Uruguay declined to participate, protesting the refusal of several European countries to travel to South America for the previous World Cup, which Uruguay had hosted in 1930'"
+    ],
+    "syn_host_1934": [
+      "1934_FIFA_World_Cup: 'Hosts and favourites Italy won handsomely, defeating the USA 7–1; The New York Times correspondent wrote that \"only the fine goalkeeping of Julius Hjulian of Chicago kept the score as low as it was\"'",
+      "1934_FIFA_World_Cup: 'Despite their role as hosts, Italy still had to qualify, the only time a host needed to do so'",
+      "1934_FIFA_World_Cup: '1934 FIFA World Cup – Host country: Italy'",
+      "1934_FIFA_World_Cup: 'Italy (hosts, debut)'"
+    ],
+    "syn_host_1938": [
+      "1938_FIFA_World_Cup: '1938 FIFA World Cup – Host country: France'",
+      "1938_FIFA_World_Cup: 'France (hosts)'",
+      "1958_FIFA_World_Cup: 'France, even as hosts in 1938, did not secure notable achievements; Yugoslavia failed to match their 1930 semi-final run; and both Paraguay and Scotland entered the tournament as underdogs'"
+    ],
+    "syn_host_1950": [
+      "1950_FIFA_World_Cup: '1950 FIFA World Cup – Host country: Brazil'",
+      "1950_FIFA_World_Cup: 'Brazil (hosts)'"
+    ],
+    "syn_host_1954": [
+      "1954_FIFA_World_Cup: \"The highest scoring match of a men's World Cup happened in the quarter-finals of this tournament, when Austria defeated hosts Switzerland 7–5\"",
+      "1954_FIFA_World_Cup: '1954 FIFA World Cup – Host country: Switzerland'",
+      "1954_FIFA_World_Cup: 'Switzerland (hosts)'"
+    ],
+    "syn_host_1958": [
+      "1958_FIFA_World_Cup: 'Western European Pot: Sweden (hosts) West Germany (holders) Austria France; Eastern European Pot: Czechoslovakia Hungary Soviet Union Yugoslavia; British Pot: England Northern Ireland Scotland Wales; Americas Pot: Argentina Brazil Mexico Paraguay'",
+      "1958_FIFA_World_Cup: 'Defending champions West Germany were eliminated by runners-up and host Sweden in the semi-final'",
+      "1958_FIFA_World_Cup: '1958 FIFA World Cup – Host country: Sweden'"
+    ],
+    "syn_host_1962": [
+      "1962_FIFA_World_Cup: 'Chile (host nation)'",
+      "1962_FIFA_World_Cup: '1962 FIFA World Cup – Host country: Chile'"
+    ],
+    "syn_host_1966": [
+      "1966_FIFA_World_Cup: 'England (hosts, seeded, Group 1)'",
+      "1966_FIFA_World_Cup: 'In Rome, Italy on 22 August 1960, England was chosen as host nation for the 1966 World Cup over rival bids from West Germany and Spain'",
+      "1966_FIFA_World_Cup: '1966 FIFA World Cup – Host country: England'",
+      "1966_FIFA_World_Cup: 'England (hosts)'"
+    ],
+    "syn_host_1970": [
+      "1970_FIFA_World_Cup: 'Mexico (hosts, group 1)'",
+      "1970_FIFA_World_Cup: '1970 FIFA World Cup – Host country: Mexico'",
+      "1970_FIFA_World_Cup: 'Mexico (hosts)'",
+      "2026_FIFA_World_Cup: 'Mexico became the first country to host the World Cup three times, having hosted the 1970 and 1986 tournaments'"
+    ],
+    "syn_host_1974": [
+      "1966_FIFA_World_Cup: 'In 2008, Brazilian FIFA president from 1974 until 1998, João Havelange, accused this competition, along with the 1974 FIFA World Cup in West Germany for being fixed to benefit the host country'",
+      "1974_FIFA_World_Cup: 'West Germany (hosts, Group 1)'",
+      "1974_FIFA_World_Cup: 'It was decided in advance that if the host nation (West Germany) progressed to the second round, their matches would not start simultaneous to the others, but in an alternate timeslot (either 16:00 or 19:30 local time)'",
+      "1974_FIFA_World_Cup: '1974 FIFA World Cup – Host country: West Germany'",
+      "1974_FIFA_World_Cup: 'West Germany (hosts)'",
+      "2026_FIFA_World_Cup: 'Mexico City was the only capital of the three host nations chosen as a venue site; Ottawa and Washington, D.C., joined Bonn (West Germany, 1974) and Tokyo (Japan, 2002) as the only capital cities not selected to host World Cup matches'"
+    ],
+    "syn_host_1978": [
+      "1978_FIFA_World_Cup: 'Argentina (hosts)'",
+      "1978_FIFA_World_Cup: 'The tournament was won by the host nation, Argentina, who defeated the Netherlands 3–1 in the final, after extra time'",
+      "1978_FIFA_World_Cup: '1978 FIFA World Cup – Host country: Argentina'"
+    ],
+    "syn_host_1982": [
+      "1982_FIFA_World_Cup: 'Spain (hosts)'",
+      "1982_FIFA_World_Cup: '1982 FIFA World Cup – Host country: Spain'"
+    ],
+    "syn_host_1986": [
+      "1986_FIFA_World_Cup: 'Mexico (hosts)'",
+      "1986_FIFA_World_Cup: '1986 FIFA World Cup – Host country: Mexico'",
+      "2026_FIFA_World_Cup: 'Mexico became the first country to host the World Cup three times, having hosted the 1970 and 1986 tournaments'"
+    ],
+    "syn_host_1990": [
+      "1990_FIFA_World_Cup: 'Italy (hosts, A1) (1st)'",
+      "1990_FIFA_World_Cup: '1990 FIFA World Cup – Host country: Italy'",
+      "1990_FIFA_World_Cup: 'Italy (host)'"
+    ],
+    "syn_host_1994": [
+      "1994_FIFA_World_Cup: 'United States (hosts) (23, OR=18)'",
+      "1994_FIFA_World_Cup: '1994 FIFA World Cup – Host country: United States'",
+      "1994_FIFA_World_Cup: 'United States (23) (host)'",
+      "2026_FIFA_World_Cup: \"The United States previously hosted the World Cup in 1994, while it was Canada's first time hosting the men's tournament\""
+    ],
+    "syn_host_1998": [
+      "1998_FIFA_World_Cup: 'France (host, group C1)'",
+      "1998_FIFA_World_Cup: 'France (host)'",
+      "1998_FIFA_World_Cup: '1998 FIFA World Cup – Host country: France'",
+      "1998_FIFA_World_Cup: 'France (18) (hosts)'"
+    ],
+    "syn_host_2002": [
+      "2002_FIFA_World_Cup: 'South Korea (co-hosts, group D1) Japan (co-hosts, group H1)'",
+      "2002_FIFA_World_Cup: '2002 FIFA World Cup – Host countries: South Korea; Japan'"
+    ],
+    "syn_host_2006": [
+      "2006_FIFA_World_Cup: 'Germany and Argentina ended 1–1 after extra time; the hosts edged out the Argentinians 4–2 on penalties to go through to the semi-finals (this was the first time Argentina had lost a World Cup penalty shoot-out: up until this match, Argentina and Germany had each participated in three penalty shoot-outs, winning all of them)'",
+      "2006_FIFA_World_Cup: '2006 FIFA World Cup — Evaluation of Germany as host nation'",
+      "2006_FIFA_World_Cup: '2006 FIFA World Cup – Host country: Germany'",
+      "2006_FIFA_World_Cup: 'Germany (19) (hosts)'"
+    ],
+    "syn_host_2010": [
+      "2010_FIFA_World_Cup: 'Pot 1 (Host & Top seven): South Africa'",
+      "2010_FIFA_World_Cup: '2010 FIFA World Cup – Host country: South Africa'",
+      "2010_FIFA_World_Cup: 'South Africa (83) (hosts)'"
+    ],
+    "syn_host_2014": [
+      "2014_FIFA_World_Cup: \"Overall, Brazil conceded 14 goals in the tournament, five more than any other team; this was the most by a team at any single World Cup since 1986, and the most by a host nation in history, although their fourth-place finish still represented Brazil's best result in a World Cup since their last win in 2002\"",
+      "2014_FIFA_World_Cup: '2014 FIFA World Cup – Host country: Brazil'",
+      "2014_FIFA_World_Cup: 'Brazil (3) (hosts)'"
+    ],
+    "syn_host_2018": [
+      "2014_FIFA_World_Cup: 'This would be the last time Russia qualified for a World Cup through the qualification campaign, qualifying automatically for 2018 as hosts before being banned starting in 2022'",
+      "2018_FIFA_World_Cup: 'Russia (65) (hosts)'",
+      "2018_FIFA_World_Cup: 'It was the eleventh time the championships had been held in Europe and the first time they were held in Russia, also featuring one or two venues, depending on definition, located across the boundary with Asia'",
+      "2018_FIFA_World_Cup: 'Between 2010 (when Russia was announced as host) and 2018, nine of the twelve stadiums were built (some in place of older, outdated venues) and the other three were renovated for the tournament'",
+      "2018_FIFA_World_Cup: '2018 FIFA World Cup – Host country: Russia'",
+      "2018_FIFA_World_Cup: 'Russia (70) (hosts)'"
+    ],
+    "syn_host_2022": [
+      "2022_FIFA_World_Cup: 'Boycotts of the event were declared by several countries, clubs, and individual players, with former FIFA president Sepp Blatter twice stating that allowing Qatar to host was a mistake, and that it won the bid thanks to pressure applied by then-president of France Nicolas Sarkozy on former UEFA president Michel Platini'",
+      "2022_FIFA_World_Cup: \"The choice to host the World Cup in Qatar attracted significant criticism, with concerns raised over the country's treatment of migrant workers, women, and members of the LGBTQ+ community, as well as Qatar's climate and lack of a strong football culture\"",
+      "2022_FIFA_World_Cup: '2022 FIFA World Cup – Host country: Qatar'"
+    ],
+    "syn_runner_up_1930": [
+      "1930_FIFA_World_Cup: \"1930 FIFA World Cup – Final match on 30 July 1930: Uruguay 4–2 Argentina. Goals – Uruguay: Dorado 12'; Cea 57'; Iriarte 68'; Castro 89'; Argentina: Peucelle 20'; Stábile 37'. Winner: Uruguay. Venue: Estadio Centenario, Montevideo. Attendance: 68,346. Referee: John Langenus (Belgium)\"",
+      "1930_FIFA_World_Cup: 'Pos: 2; Grp: 1; Team: Argentina; Pld: 5; W: 4; D: 0; L: 1; GF: 18; GA: 9; GD: +9; Pts: 8; Final result: Runners-up'",
+      "1930_FIFA_World_Cup: '1930 FIFA World Cup – Runners-up: Argentina'"
+    ],
+    "syn_runner_up_1934": [
+      "1934_FIFA_World_Cup: \"1934 FIFA World Cup – Final match on 10 June 1934: Italy 2–1 (a.e.t.) Czechoslovakia. Goals – Italy: Orsi 81'; Schiavio 95'; Czechoslovakia: Puč 71'. Winner: Italy. Venue: Stadio Nazionale PNF, Rome. Attendance: 55,000. Referee: Ivan Eklind (Sweden)\"",
+      "1934_FIFA_World_Cup: 'Pos: 2; Team: Czechoslovakia; Pld: 4; W: 3; D: 0; L: 1; GF: 9; GA: 6; GD: +3; Pts: 6; Final result: Runners-up'",
+      "1934_FIFA_World_Cup: '1934 FIFA World Cup – Runners-up: Czechoslovakia'"
+    ],
+    "syn_runner_up_1938": [
+      "1938_FIFA_World_Cup: \"1938 FIFA World Cup – Final match on 19 June 1938: Italy 4–2 Hungary. Goals – Italy: Colaussi 6', 35'; Piola 16', 82'; Hungary: Titkos 8'; G. Sárosi 70'. Winner: Italy. Venue: Stade Olympique de Colombes, Paris. Attendance: 45,000. Referee: Georges Capdeville (France)\"",
+      "1938_FIFA_World_Cup: 'Pos: 2; Team: Hungary; Pld: 4; W: 3; D: 0; L: 1; GF: 15; GA: 5; GD: +10; Pts: 6; Final result: Runners-up'",
+      "1938_FIFA_World_Cup: '1938 FIFA World Cup – Runners-up: Hungary'"
+    ],
+    "syn_runner_up_1950": [
+      "1950_FIFA_World_Cup: 'Pos: 2; Grp: 1; Team: Brazil (H); Pld: 6; W: 4; D: 1; L: 1; GF: 22; GA: 6; GD: +16; Pts: 9; Final result: Runners-up'",
+      "1950_FIFA_World_Cup: 'Pos: 2; Team: Brazil; Pld: 3; W: 2; D: 0; L: 1; GF: 14; GA: 4; GD: +10; Pts: 4; Final result: Runners-up'",
+      "1950_FIFA_World_Cup: '1950 FIFA World Cup – Runners-up: Brazil'"
+    ],
+    "syn_runner_up_1954": [
+      "1954_FIFA_World_Cup: \"1954 FIFA World Cup – Final match on 4 July 1954: West Germany 3–2 Hungary. Goals – West Germany: Morlock 10'; Rahn 18', 84'; Hungary: Puskás 6'; Czibor 8'. Winner: West Germany. Venue: Wankdorfstadion, Bern. Attendance: 62,500. Referee: William Ling (England)\"",
+      "1954_FIFA_World_Cup: 'Pos: 2; Grp: 2; Team: Hungary; Pld: 5; W: 4; D: 0; L: 1; GF: 27; GA: 10; GD: +17; Pts: 8; Final result: Runners-up'",
+      "1954_FIFA_World_Cup: '1954 FIFA World Cup – Runners-up: Hungary'"
+    ],
+    "syn_runner_up_1958": [
+      "1958_FIFA_World_Cup: \"1958 FIFA World Cup – Final match on 29 June 1958: Brazil 5–2 Sweden. Goals – Brazil: Vavá 9', 32'; Pelé 55', 90'; Zagallo 68'; Sweden: Liedholm 4'; Simonsson 80'. Winner: Brazil. Venue: Råsunda Stadium, Solna. Attendance: 49,737. Referee: Maurice Guigue (France)\"",
+      "1958_FIFA_World_Cup: 'Pos: 2; Grp: 3; Team: Sweden (H); Pld: 6; W: 4; D: 1; L: 1; GF: 12; GA: 7; GD: +5; Pts: 9; Final result: Runners-up'",
+      "1958_FIFA_World_Cup: 'Defending champions West Germany were eliminated by runners-up and host Sweden in the semi-final'",
+      "1958_FIFA_World_Cup: '1958 FIFA World Cup – Runners-up: Sweden'"
+    ],
+    "syn_runner_up_1962": [
+      "1962_FIFA_World_Cup: \"1962 FIFA World Cup – Final match on 17 June 1962: Brazil 3–1 Czechoslovakia. Goals – Brazil: Amarildo 17'; Zito 69'; Vavá 78'; Czechoslovakia: Masopust 15'. Winner: Brazil. Venue: Estadio Nacional, Santiago. Attendance: 68,679. Referee: Nikolay Latyshev (Soviet Union)\"",
+      "1962_FIFA_World_Cup: 'Pos: 2; Grp: 3; Team: Czechoslovakia; Pld: 6; W: 3; D: 1; L: 2; GF: 7; GA: 7; GD: 0; Pts: 7; Final result: Runners-up'",
+      "1962_FIFA_World_Cup: '1962 FIFA World Cup – Runners-up: Czechoslovakia'"
+    ],
+    "syn_runner_up_1966": [
+      "1966_FIFA_World_Cup: \"1966 FIFA World Cup – Final match on 30 July 1966: England 4–2 (a.e.t.) West Germany. Goals – England: Hurst 18', 101', 120'; Peters 78'; West Germany: Haller 12'; Weber 89'. Winner: England. Venue: Wembley Stadium, London. Attendance: 96,924. Referee: Gottfried Dienst (Switzerland)\"",
+      "1966_FIFA_World_Cup: 'Pos: 2; Grp: 2; Team: West Germany; Pld: 6; W: 4; D: 1; L: 1; GF: 15; GA: 6; GD: +9; Pts: 9; Final result: Runners-up'",
+      "1966_FIFA_World_Cup: 'England defeated West Germany 4–2 in the final to win their first and only World Cup title'",
+      "1966_FIFA_World_Cup: '1966 FIFA World Cup – Runners-up: West Germany'"
+    ],
+    "syn_runner_up_1970": [
+      "1970_FIFA_World_Cup: \"1970 FIFA World Cup – Final match on 21 June 1970: Brazil 4–1 Italy. Goals – Brazil: Pelé 18'; Gérson 66'; Jairzinho 71'; Carlos Alberto 86'; Italy: Boninsegna 37'. Winner: Brazil. Venue: Estadio Azteca, Mexico City. Attendance: 107,412. Referee: Rudi Glöckner (East Germany)\"",
+      "1970_FIFA_World_Cup: 'Pos: 2; Grp: 2; Team: Italy; Pld: 6; W: 3; D: 2; L: 1; GF: 10; GA: 8; GD: +2; Pts: 8; Final result: Runners-up'",
+      "1970_FIFA_World_Cup: '1970 FIFA World Cup – Runners-up: Italy'"
+    ],
+    "syn_runner_up_1974": [
+      "1974_FIFA_World_Cup: \"1974 FIFA World Cup – Final match on 7 July 1974: Netherlands 1–2 West Germany. Goals – Netherlands: Neeskens 2' (pen.); West Germany: Breitner 25' (pen.); Müller 43'. Winner: West Germany. Venue: Olympiastadion, Munich. Attendance: 78,200. Referee: Jack Taylor (England)\"",
+      "1974_FIFA_World_Cup: 'Pos: 2; Grp: 3 / A; Team: Netherlands; Pld: 7; W: 5; D: 1; L: 1; GF: 15; GA: 3; GD: +12; Pts: 11; Final result: Runners-up'",
+      "1974_FIFA_World_Cup: '1974 FIFA World Cup – Runners-up: Netherlands'",
+      "1978_FIFA_World_Cup: 'Netherlands (1974 runners-up)'"
+    ],
+    "syn_runner_up_1978": [
+      "1978_FIFA_World_Cup: \"1978 FIFA World Cup – Final match on 25 June 1978: Argentina 3–1 (a.e.t.) Netherlands. Goals – Argentina: Kempes 38', 105'; Bertoni 115'; Netherlands: Nanninga 82'. Winner: Argentina. Venue: River Plate Stadium, Buenos Aires. Attendance: 71,483. Referee: Sergio Gonella (Italy)\"",
+      "1978_FIFA_World_Cup: 'Pos: 2; Grp: 4 / A; Team: Netherlands; Pld: 7; W: 3; D: 2; L: 2; GF: 15; GA: 10; GD: +5; Pts: 8; Final result: Runners-up'",
+      "1978_FIFA_World_Cup: 'The tournament was won by the host nation, Argentina, who defeated the Netherlands 3–1 in the final, after extra time'",
+      "1978_FIFA_World_Cup: '1978 FIFA World Cup – Runners-up: Netherlands'"
+    ],
+    "syn_runner_up_1982": [
+      "1982_FIFA_World_Cup: \"1982 FIFA World Cup – Final match on 11 July 1982: Italy 3–1 West Germany. Goals – Italy: Rossi 57'; Tardelli 69'; Altobelli 81'; West Germany: Breitner 83'. Winner: Italy. Venue: Santiago Bernabéu, Madrid. Attendance: 90,000. Referee: Arnaldo Cézar Coelho (Brazil)\"",
+      "1982_FIFA_World_Cup: 'Pos: 2; Grp: 2 / B; Team: West Germany; Pld: 7; W: 3; D: 2; L: 2; GF: 12; GA: 10; GD: +2; Pts: 8; Final result: Runners-up'",
+      "1982_FIFA_World_Cup: '1982 FIFA World Cup – Runners-up: West Germany'",
+      "1986_FIFA_World_Cup: 'West Germany (1982 runners-up)'"
+    ],
+    "syn_runner_up_1986": [
+      "1986_FIFA_World_Cup: \"1986 FIFA World Cup – Final match on 29 June 1986: Argentina 3–2 West Germany. Goals – Argentina: Brown 23'; Valdano 56'; Burruchaga 84'; West Germany: Rummenigge 74'; Völler 81'. Winner: Argentina. Venue: Estadio Azteca, Mexico City. Attendance: 114,600. Referee: Romualdo Arppi Filho (Brazil)\"",
+      "1986_FIFA_World_Cup: 'Pos: 2; Grp: E; Team: West Germany; Pld: 7; W: 3; D: 2; L: 2; GF: 8; GA: 7; GD: +1; Pts: 8; Final result: Runners-up'",
+      "1986_FIFA_World_Cup: '1986 FIFA World Cup – Runners-up: West Germany'"
+    ],
+    "syn_runner_up_1990": [
+      "1990_FIFA_World_Cup: \"1990 FIFA World Cup – Final match on 8 July 1990: West Germany 1–0 Argentina. Goals – West Germany: Brehme 85' (pen.); Argentina: none. Winner: West Germany. Venue: Stadio Olimpico, Rome. Attendance: 73,603. Referee: Edgardo Codesal (Mexico)\"",
+      "1990_FIFA_World_Cup: 'Pos: 2; Grp: B; Team: Argentina; Pld: 7; W: 2; D: 3; L: 2; GF: 5; GA: 4; GD: +1; Pts: 7; Final result: Runners-up'",
+      "1990_FIFA_World_Cup: '1990 FIFA World Cup – Runners-up: Argentina'"
+    ],
+    "syn_runner_up_1994": [
+      "1994_FIFA_World_Cup: '1994 FIFA World Cup – Final match on July 17, 1994: Brazil 0–0 (a.e.t.) Italy. Penalties: Brazil 3–2 Italy (takers – Brazil: Márcio Santos; Romário; Branco; Dunga; Italy: Baresi; Albertini; Evani; Massaro; R. Baggio). Winner: Brazil (3–2 on penalties). Venue: Rose Bowl, Pasadena. Attendance: 94,194. Referee: Sándor Puhl (Hungary)'",
+      "1994_FIFA_World_Cup: 'Pos: 2; Grp: E; Team: Italy; Pld: 7; W: 4; D: 2; L: 1; GF: 8; GA: 5; GD: +3; Pts: 14; Final result: Runner-up'",
+      "1994_FIFA_World_Cup: '1994 FIFA World Cup – Runners-up: Italy'"
+    ],
+    "syn_runner_up_1998": [
+      "1998_FIFA_World_Cup: \"1998 FIFA World Cup – Final match on 12 July 1998: Brazil 0–3 France. Goals – Brazil: none; France: Zidane 27', 45+1'; Petit 90+3'. Winner: France. Venue: Stade de France, Saint-Denis. Attendance: 80,000. Referee: Said Belqola (Morocco)\"",
+      "1998_FIFA_World_Cup: 'Pos: 2; Grp: A; Team: Brazil; Pld: 7; W: 4; D: 1; L: 2; GF: 14; GA: 10; GD: +4; Pts: 13; Final result: Runners-up'",
+      "1998_FIFA_World_Cup: '1998 FIFA World Cup – Runners-up: Brazil'"
+    ],
+    "syn_runner_up_2002": [
+      "2002_FIFA_World_Cup: \"2002 FIFA World Cup – Final match on 30 June 2002: Germany 0–2 Brazil. Goals – Germany: none; Brazil: Ronaldo 67', 79'. Winner: Brazil. Venue: International Stadium, Yokohama. Attendance: 69,029. Referee: Pierluigi Collina (Italy)\"",
+      "2002_FIFA_World_Cup: 'Brazil ultimately defeated Germany 2–0 in the finals, making them the only country to have won the World Cup five times'",
+      "2002_FIFA_World_Cup: 'Pos: 2; Grp: E; Team: Germany; Pld: 7; W: 5; D: 1; L: 1; GF: 14; GA: 3; GD: +11; Pts: 16; Final result: Runners-up'",
+      "2002_FIFA_World_Cup: '2002 FIFA World Cup – Runners-up: Germany'"
+    ],
+    "syn_runner_up_2006": [
+      "2006_FIFA_World_Cup: \"2006 FIFA World Cup – Final match on 9 July 2006: Italy 1–1 (a.e.t.) France. Goals – Italy: Materazzi 19'; France: Zidane 7' (pen.). Penalties: Italy 5–3 France (takers – Italy: Pirlo; Materazzi; De Rossi; Del Piero; Grosso; France: Wiltord; Trezeguet; Abidal; Sagnol). Winner: Italy (5–3 on penalties). Venue: Olympiastadion, Berlin. Attendance: 69,000. Referee: Horacio Elizondo (Argentina)\"",
+      "2006_FIFA_World_Cup: 'Pos: 2; Grp: G; Team: France; Pld: 7; W: 4; D: 3; L: 0; GF: 9; GA: 3; GD: +6; Pts: 15; Final result: Runners-up'",
+      "2006_FIFA_World_Cup: '2006 FIFA World Cup – Runners-up: France'"
+    ],
+    "syn_runner_up_2010": [
+      "2010_FIFA_World_Cup: \"2010 FIFA World Cup – Final match on 11 July 2010: Netherlands 0–1 (a.e.t.) Spain. Goals – Netherlands: none; Spain: Iniesta 116'. Winner: Spain. Venue: Soccer City, Johannesburg. Attendance: 84,490. Referee: Howard Webb (England)\"",
+      "2010_FIFA_World_Cup: 'Pos: 2; Grp: E; Team: Netherlands; Pld: 7; W: 6; D: 0; L: 1; GF: 12; GA: 6; GD: +6; Pts: 18; Final result: Runners-up'",
+      "2010_FIFA_World_Cup: '2010 FIFA World Cup – Runners-up: Netherlands'"
+    ],
+    "syn_runner_up_2014": [
+      "1958_FIFA_World_Cup: 'It also marks the first and only World Cup hosted in Europe not won by a European team, a feat mirrored in 2014, when a World Cup hosted in the Americas was not won by a team from the Americas for the first time, when Germany beat Argentina 1–0 in the final'",
+      "2014_FIFA_World_Cup: \"2014 FIFA World Cup – Final match on 13 July 2014: Germany 1–0 (a.e.t.) Argentina. Goals – Germany: Götze 113'; Argentina: none. Winner: Germany. Venue: Maracanã Stadium, Rio de Janeiro. Attendance: 74,738. Referee: Nicola Rizzoli (Italy)\"",
+      "2014_FIFA_World_Cup: 'Pos: 2; Grp: F; Team: Argentina; Pld: 7; W: 5; D: 1; L: 1; GF: 8; GA: 4; GD: +4; Pts: 16; Final result: Runners-up'",
+      "2014_FIFA_World_Cup: '2014 FIFA World Cup – Runners-up: Argentina'"
+    ],
+    "syn_runner_up_2018": [
+      "2018_FIFA_World_Cup: \"2018 FIFA World Cup – Final match on 15 July 2018: France 4–2 Croatia. Goals – France: Mandžukić 18' (o.g.); Griezmann 38' (pen.); Pogba 59'; Mbappé 65'; Croatia: Perišić 28'; Mandžukić 69'. Winner: France. Venue: Luzhniki Stadium, Moscow. Attendance: 78,011. Referee: Néstor Pitana (Argentina)\"",
+      "2018_FIFA_World_Cup: 'Pos: 2; Grp: D; Team: Croatia; Pld: 7; W: 4; D: 2; L: 1; GF: 14; GA: 9; GD: +5; Pts: 14; Final result: Runners-up'",
+      "2018_FIFA_World_Cup: '2018 FIFA World Cup – Runners-up: Croatia'"
+    ],
+    "syn_runner_up_2022": [
+      "2022_FIFA_World_Cup: \"2022 FIFA World Cup – Final match on 18 December 2022: Argentina 3–3 (a.e.t.) France. Goals – Argentina: Messi 23' (pen.), 108'; Di María 36'; France: Mbappé 80' (pen.), 81', 118' (pen.). Penalties: Argentina 4–2 France (takers – Argentina: Messi; Dybala; Paredes; Montiel; France: Mbappé; Coman; Tchouaméni; Kolo Muani). Winner: Argentina (4–2 on penalties). Venue: Lusail Stadium, Lusail. Attendance: 88,966. Referee: Szymon Marciniak (Poland)\"",
+      "2022_FIFA_World_Cup: 'Pos: 2; Grp: D; Team: France; Pld: 7; W: 5; D: 1; L: 1; GF: 16; GA: 8; GD: +8; Pts: 16; Final result: Runners-up'",
+      "2022_FIFA_World_Cup: '2022 FIFA World Cup – Runners-up: France'"
+    ],
+    "syn_final_score_1930": [
+      "1930_FIFA_World_Cup: \"1930 FIFA World Cup – Final match on 30 July 1930: Uruguay 4–2 Argentina. Goals – Uruguay: Dorado 12'; Cea 57'; Iriarte 68'; Castro 89'; Argentina: Peucelle 20'; Stábile 37'. Winner: Uruguay. Venue: Estadio Centenario, Montevideo. Attendance: 68,346. Referee: John Langenus (Belgium)\""
+    ],
+    "syn_final_score_1934": [
+      "1934_FIFA_World_Cup: \"1934 FIFA World Cup – Final match on 10 June 1934: Italy 2–1 (a.e.t.) Czechoslovakia. Goals – Italy: Orsi 81'; Schiavio 95'; Czechoslovakia: Puč 71'. Winner: Italy. Venue: Stadio Nazionale PNF, Rome. Attendance: 55,000. Referee: Ivan Eklind (Sweden)\""
+    ],
+    "syn_final_score_1938": [
+      "1938_FIFA_World_Cup: \"1938 FIFA World Cup – Final match on 19 June 1938: Italy 4–2 Hungary. Goals – Italy: Colaussi 6', 35'; Piola 16', 82'; Hungary: Titkos 8'; G. Sárosi 70'. Winner: Italy. Venue: Stade Olympique de Colombes, Paris. Attendance: 45,000. Referee: Georges Capdeville (France)\""
+    ],
+    "syn_final_score_1954": [
+      "1954_FIFA_World_Cup: \"1954 FIFA World Cup – Final match on 4 July 1954: West Germany 3–2 Hungary. Goals – West Germany: Morlock 10'; Rahn 18', 84'; Hungary: Puskás 6'; Czibor 8'. Winner: West Germany. Venue: Wankdorfstadion, Bern. Attendance: 62,500. Referee: William Ling (England)\""
+    ],
+    "syn_final_score_1958": [
+      "1958_FIFA_World_Cup: \"1958 FIFA World Cup – Final match on 29 June 1958: Brazil 5–2 Sweden. Goals – Brazil: Vavá 9', 32'; Pelé 55', 90'; Zagallo 68'; Sweden: Liedholm 4'; Simonsson 80'. Winner: Brazil. Venue: Råsunda Stadium, Solna. Attendance: 49,737. Referee: Maurice Guigue (France)\""
+    ],
+    "syn_final_score_1962": [
+      "1962_FIFA_World_Cup: \"1962 FIFA World Cup – Final match on 17 June 1962: Brazil 3–1 Czechoslovakia. Goals – Brazil: Amarildo 17'; Zito 69'; Vavá 78'; Czechoslovakia: Masopust 15'. Winner: Brazil. Venue: Estadio Nacional, Santiago. Attendance: 68,679. Referee: Nikolay Latyshev (Soviet Union)\""
+    ],
+    "syn_final_score_1966": [
+      "1966_FIFA_World_Cup: \"1966 FIFA World Cup – Final match on 30 July 1966: England 4–2 (a.e.t.) West Germany. Goals – England: Hurst 18', 101', 120'; Peters 78'; West Germany: Haller 12'; Weber 89'. Winner: England. Venue: Wembley Stadium, London. Attendance: 96,924. Referee: Gottfried Dienst (Switzerland)\"",
+      "1966_FIFA_World_Cup: 'England defeated West Germany 4–2 in the final to win their first and only World Cup title'"
+    ],
+    "syn_final_score_1970": [
+      "1970_FIFA_World_Cup: \"1970 FIFA World Cup – Final match on 21 June 1970: Brazil 4–1 Italy. Goals – Brazil: Pelé 18'; Gérson 66'; Jairzinho 71'; Carlos Alberto 86'; Italy: Boninsegna 37'. Winner: Brazil. Venue: Estadio Azteca, Mexico City. Attendance: 107,412. Referee: Rudi Glöckner (East Germany)\""
+    ],
+    "syn_final_score_1974": [
+      "1974_FIFA_World_Cup: \"1974 FIFA World Cup – Final match on 7 July 1974: Netherlands 1–2 West Germany. Goals – Netherlands: Neeskens 2' (pen.); West Germany: Breitner 25' (pen.); Müller 43'. Winner: West Germany. Venue: Olympiastadion, Munich. Attendance: 78,200. Referee: Jack Taylor (England)\""
+    ],
+    "syn_final_score_1978": [
+      "1978_FIFA_World_Cup: \"1978 FIFA World Cup – Final match on 25 June 1978: Argentina 3–1 (a.e.t.) Netherlands. Goals – Argentina: Kempes 38', 105'; Bertoni 115'; Netherlands: Nanninga 82'. Winner: Argentina. Venue: River Plate Stadium, Buenos Aires. Attendance: 71,483. Referee: Sergio Gonella (Italy)\"",
+      "1978_FIFA_World_Cup: 'The tournament was won by the host nation, Argentina, who defeated the Netherlands 3–1 in the final, after extra time'"
+    ],
+    "syn_final_score_1982": [
+      "1982_FIFA_World_Cup: \"1982 FIFA World Cup – Final match on 11 July 1982: Italy 3–1 West Germany. Goals – Italy: Rossi 57'; Tardelli 69'; Altobelli 81'; West Germany: Breitner 83'. Winner: Italy. Venue: Santiago Bernabéu, Madrid. Attendance: 90,000. Referee: Arnaldo Cézar Coelho (Brazil)\""
+    ],
+    "syn_final_score_1986": [
+      "1986_FIFA_World_Cup: \"1986 FIFA World Cup – Final match on 29 June 1986: Argentina 3–2 West Germany. Goals – Argentina: Brown 23'; Valdano 56'; Burruchaga 84'; West Germany: Rummenigge 74'; Völler 81'. Winner: Argentina. Venue: Estadio Azteca, Mexico City. Attendance: 114,600. Referee: Romualdo Arppi Filho (Brazil)\""
+    ],
+    "syn_final_score_1990": [
+      "1990_FIFA_World_Cup: \"1990 FIFA World Cup – Final match on 8 July 1990: West Germany 1–0 Argentina. Goals – West Germany: Brehme 85' (pen.); Argentina: none. Winner: West Germany. Venue: Stadio Olimpico, Rome. Attendance: 73,603. Referee: Edgardo Codesal (Mexico)\""
+    ],
+    "syn_final_score_1994": [
+      "1994_FIFA_World_Cup: '1994 FIFA World Cup – Final match on July 17, 1994: Brazil 0–0 (a.e.t.) Italy. Penalties: Brazil 3–2 Italy (takers – Brazil: Márcio Santos; Romário; Branco; Dunga; Italy: Baresi; Albertini; Evani; Massaro; R. Baggio). Winner: Brazil (3–2 on penalties). Venue: Rose Bowl, Pasadena. Attendance: 94,194. Referee: Sándor Puhl (Hungary)'"
+    ],
+    "syn_final_score_1998": [
+      "1998_FIFA_World_Cup: \"1998 FIFA World Cup – Final match on 12 July 1998: Brazil 0–3 France. Goals – Brazil: none; France: Zidane 27', 45+1'; Petit 90+3'. Winner: France. Venue: Stade de France, Saint-Denis. Attendance: 80,000. Referee: Said Belqola (Morocco)\""
+    ],
+    "syn_final_score_2002": [
+      "2002_FIFA_World_Cup: \"2002 FIFA World Cup – Final match on 30 June 2002: Germany 0–2 Brazil. Goals – Germany: none; Brazil: Ronaldo 67', 79'. Winner: Brazil. Venue: International Stadium, Yokohama. Attendance: 69,029. Referee: Pierluigi Collina (Italy)\"",
+      "2002_FIFA_World_Cup: 'Brazil ultimately defeated Germany 2–0 in the finals, making them the only country to have won the World Cup five times'"
+    ],
+    "syn_final_score_2006": [
+      "2006_FIFA_World_Cup: \"2006 FIFA World Cup – Final match on 9 July 2006: Italy 1–1 (a.e.t.) France. Goals – Italy: Materazzi 19'; France: Zidane 7' (pen.). Penalties: Italy 5–3 France (takers – Italy: Pirlo; Materazzi; De Rossi; Del Piero; Grosso; France: Wiltord; Trezeguet; Abidal; Sagnol). Winner: Italy (5–3 on penalties). Venue: Olympiastadion, Berlin. Attendance: 69,000. Referee: Horacio Elizondo (Argentina)\""
+    ],
+    "syn_final_score_2010": [
+      "2010_FIFA_World_Cup: \"2010 FIFA World Cup – Final match on 11 July 2010: Netherlands 0–1 (a.e.t.) Spain. Goals – Netherlands: none; Spain: Iniesta 116'. Winner: Spain. Venue: Soccer City, Johannesburg. Attendance: 84,490. Referee: Howard Webb (England)\""
+    ],
+    "syn_final_score_2014": [
+      "1958_FIFA_World_Cup: 'It also marks the first and only World Cup hosted in Europe not won by a European team, a feat mirrored in 2014, when a World Cup hosted in the Americas was not won by a team from the Americas for the first time, when Germany beat Argentina 1–0 in the final'",
+      "2014_FIFA_World_Cup: \"2014 FIFA World Cup – Final match on 13 July 2014: Germany 1–0 (a.e.t.) Argentina. Goals – Germany: Götze 113'; Argentina: none. Winner: Germany. Venue: Maracanã Stadium, Rio de Janeiro. Attendance: 74,738. Referee: Nicola Rizzoli (Italy)\""
+    ],
+    "syn_final_score_2018": [
+      "2018_FIFA_World_Cup: \"2018 FIFA World Cup – Final match on 15 July 2018: France 4–2 Croatia. Goals – France: Mandžukić 18' (o.g.); Griezmann 38' (pen.); Pogba 59'; Mbappé 65'; Croatia: Perišić 28'; Mandžukić 69'. Winner: France. Venue: Luzhniki Stadium, Moscow. Attendance: 78,011. Referee: Néstor Pitana (Argentina)\"",
+      "2018_FIFA_World_Cup: 'France won the match 4–2, claiming their second World Cup and becoming the fourth consecutive European winners after Italy in 2006, Spain in 2010, and Germany in 2014—a new record for teams representing the same continent'"
+    ],
+    "syn_final_score_2022": [
+      "2022_FIFA_World_Cup: \"2022 FIFA World Cup – Final match on 18 December 2022: Argentina 3–3 (a.e.t.) France. Goals – Argentina: Messi 23' (pen.), 108'; Di María 36'; France: Mbappé 80' (pen.), 81', 118' (pen.). Penalties: Argentina 4–2 France (takers – Argentina: Messi; Dybala; Paredes; Montiel; France: Mbappé; Coman; Tchouaméni; Kolo Muani). Winner: Argentina (4–2 on penalties). Venue: Lusail Stadium, Lusail. Attendance: 88,966. Referee: Szymon Marciniak (Poland)\""
+    ],
+    "syn_total_goals_1930": [
+      "1930_FIFA_World_Cup: '1930 FIFA World Cup – Goals scored: 70'"
+    ],
+    "syn_total_goals_1934": [
+      "1934_FIFA_World_Cup: 'In total, 70 goals were scored by 45 players, and none were credited as own goals'",
+      "1934_FIFA_World_Cup: '1934 FIFA World Cup – Goals scored: 70'"
+    ],
+    "syn_total_goals_1938": [
+      "1938_FIFA_World_Cup: '1938 FIFA World Cup – Goals scored: 84'"
+    ],
+    "syn_total_goals_1950": [
+      "1950_FIFA_World_Cup: '1950 FIFA World Cup – Goals scored: 88'"
+    ],
+    "syn_total_goals_1954": [
+      "1954_FIFA_World_Cup: '1954 FIFA World Cup – Goals scored: 140'"
+    ],
+    "syn_total_goals_1958": [
+      "1958_FIFA_World_Cup: '1958 FIFA World Cup – Goals scored: 126'"
+    ],
+    "syn_total_goals_1962": [
+      "1962_FIFA_World_Cup: '1962 FIFA World Cup – Goals scored: 89'"
+    ],
+    "syn_total_goals_1966": [
+      "1966_FIFA_World_Cup: '1966 FIFA World Cup – Goals scored: 89'"
+    ],
+    "syn_total_goals_1970": [
+      "1970_FIFA_World_Cup: '1970 FIFA World Cup – Goals scored: 95'"
+    ],
+    "syn_total_goals_1974": [
+      "1974_FIFA_World_Cup: '1974 FIFA World Cup – Goals scored: 97'"
+    ],
+    "syn_total_goals_1978": [
+      "1978_FIFA_World_Cup: '1978 FIFA World Cup – Goals scored: 102'"
+    ],
+    "syn_total_goals_1982": [
+      "1982_FIFA_World_Cup: '1982 FIFA World Cup – Goals scored: 146'"
+    ],
+    "syn_total_goals_1986": [
+      "1986_FIFA_World_Cup: '1986 FIFA World Cup – Goals scored: 132'"
+    ],
+    "syn_total_goals_1990": [
+      "1990_FIFA_World_Cup: '1990 FIFA World Cup – Goals scored: 115'"
+    ],
+    "syn_total_goals_1994": [
+      "1994_FIFA_World_Cup: '1994 FIFA World Cup – Goals scored: 141'"
+    ],
+    "syn_total_goals_1998": [
+      "1998_FIFA_World_Cup: '1998 FIFA World Cup – Goals scored: 171'"
+    ],
+    "syn_total_goals_2002": [
+      "2002_FIFA_World_Cup: '2002 FIFA World Cup – Goals scored: 161'"
+    ],
+    "syn_total_goals_2006": [
+      "2006_FIFA_World_Cup: '2006 FIFA World Cup – Goals scored: 147'"
+    ],
+    "syn_total_goals_2010": [
+      "2010_FIFA_World_Cup: '2010 FIFA World Cup – Goals scored: 145'"
+    ],
+    "syn_total_goals_2014": [
+      "2014_FIFA_World_Cup: '2014 FIFA World Cup – Goals scored: 171'"
+    ],
+    "syn_total_goals_2018": [
+      "2018_FIFA_World_Cup: '2018 FIFA World Cup – Goals scored: 169'"
+    ],
+    "syn_total_goals_2022": [
+      "2022_FIFA_World_Cup: '2022 FIFA World Cup – Goals scored: 172'"
+    ],
+    "syn_golden_ball_1982": [
+      "1982_FIFA_World_Cup: 'Golden Ball — Rank:: 1st; Player:: Paolo Rossi'"
+    ],
+    "syn_golden_ball_1986": [
+      "1986_FIFA_World_Cup: 'Golden Ball — Rank: 1; Player: Diego Maradona'"
+    ],
+    "syn_golden_ball_1990": [
+      "1990_FIFA_World_Cup: 'Golden Ball — Rank: 1st; Player: Salvatore Schillaci'"
+    ],
+    "syn_golden_ball_1994": [
+      "1994_FIFA_World_Cup: 'Golden Ball: Romário'"
+    ],
+    "syn_golden_ball_1998": [
+      "1998_FIFA_World_Cup: 'Golden Ball Award: Ronaldo'"
+    ],
+    "syn_golden_ball_2002": [
+      "2002_FIFA_World_Cup: 'Golden Ball: Oliver Kahn'"
+    ],
+    "syn_golden_ball_2006": [
+      "2006_FIFA_World_Cup: 'Golden Ball Winner: Zinedine Zidane'"
+    ],
+    "syn_golden_ball_2010": [
+      "2010_FIFA_World_Cup: 'Golden Ball — #: 1st; Player: Diego Forlán'"
+    ],
+    "syn_golden_ball_2018": [
+      "2018_FIFA_World_Cup: 'Golden Ball: Luka Modrić'"
+    ],
+    "syn_golden_ball_2022": [
+      "2022_FIFA_World_Cup: 'Golden Ball: Lionel Messi'"
+    ],
+    "syn_golden_boot_1982": [
+      "1982_FIFA_World_Cup: 'Paolo Rossi received the Golden Boot for scoring six goals, his first international goals in 3 years'",
+      "1982_FIFA_World_Cup: 'Golden Boot: Paolo Rossi'"
+    ],
+    "syn_golden_boot_1986": [
+      "1986_FIFA_World_Cup: 'Golden Boot: Gary Lineker'"
+    ],
+    "syn_golden_boot_1990": [
+      "1990_FIFA_World_Cup: 'Golden Boot: Salvatore Schillaci'"
+    ],
+    "syn_golden_boot_1994": [
+      "1994_FIFA_World_Cup: 'Golden Shoe: Hristo Stoichkov; Oleg Salenko'"
+    ],
+    "syn_golden_boot_1998": [
+      "1998_FIFA_World_Cup: 'Golden Shoe Award: Davor Šuker'"
+    ],
+    "syn_golden_boot_2002": [
+      "2002_FIFA_World_Cup: 'Golden Boot: Ronaldo'"
+    ],
+    "syn_golden_boot_2006": [
+      "2006_FIFA_World_Cup: 'Golden Boot Winner: Miroslav Klose'"
+    ],
+    "syn_golden_boot_2018": [
+      "2018_FIFA_World_Cup: 'Golden Boot: Harry Kane; (6 goals, 0 assists)'"
+    ],
+    "syn_golden_boot_2022": [
+      "2022_FIFA_World_Cup: 'Golden Boot: Kylian Mbappé 8 goals, 2 assists'"
+    ],
+    "syn_top_scorer_1930": [
+      "1930_FIFA_World_Cup: '1930 FIFA World Cup – Top scorer(s): Guillermo Stábile'"
+    ],
+    "syn_top_scorer_1934": [
+      "1934_FIFA_World_Cup: \"With five goals, Oldřich Nejedlý was the tournament's top scorer\"",
+      "1934_FIFA_World_Cup: '1934 FIFA World Cup – Top scorer(s): Oldřich Nejedlý'"
+    ],
+    "syn_top_scorer_1938": [
+      "1938_FIFA_World_Cup: '1938 FIFA World Cup – Top scorer: Leônidas'"
+    ],
+    "syn_top_scorer_1950": [
+      "1950_FIFA_World_Cup: '1950 FIFA World Cup – Top scorer: Ademir'"
+    ],
+    "syn_top_scorer_1954": [
+      "1954_FIFA_World_Cup: '1954 FIFA World Cup – Top scorer: Sándor Kocsis'"
+    ],
+    "syn_top_scorer_1958": [
+      "1958_FIFA_World_Cup: '1958 FIFA World Cup – Top scorer: Just Fontaine'"
+    ],
+    "syn_top_scorer_1966": [
+      "1966_FIFA_World_Cup: \"Portuguese striker Eusébio was the tournament's top scorer with nine goals, earning him the golden boot award with three goals more than second placed Helmut Haller\"",
+      "1966_FIFA_World_Cup: '1966 FIFA World Cup – Top scorer: Eusébio'"
+    ],
+    "syn_top_scorer_1970": [
+      "1970_FIFA_World_Cup: '1970 FIFA World Cup – Top scorer: Gerd Müller'"
+    ],
+    "syn_top_scorer_1974": [
+      "1974_FIFA_World_Cup: '1974 FIFA World Cup – Top scorer: Grzegorz Lato'"
+    ],
+    "syn_top_scorer_1978": [
+      "1978_FIFA_World_Cup: '1978 FIFA World Cup – Top scorer: Mario Kempes'"
+    ],
+    "syn_golden_glove_1994": [
+      "1994_FIFA_World_Cup: \"Yashin Award: Michel Preud'homme\""
+    ],
+    "syn_golden_glove_1998": [
+      "1998_FIFA_World_Cup: 'Yashin Award: Fabien Barthez'"
+    ],
+    "syn_golden_glove_2002": [
+      "2002_FIFA_World_Cup: 'Yashin Award: Oliver Kahn'"
+    ],
+    "syn_golden_glove_2006": [
+      "2006_FIFA_World_Cup: 'Yashin Award: Gianluigi Buffon'"
+    ],
+    "syn_golden_glove_2014": [
+      "2014_FIFA_World_Cup: 'Award: Golden Glove; Winner: Manuel Neuer'"
+    ],
+    "syn_golden_glove_2018": [
+      "2018_FIFA_World_Cup: 'Golden Glove: Thibaut Courtois'"
+    ],
+    "syn_golden_glove_2022": [
+      "2022_FIFA_World_Cup: 'Golden Glove: Emiliano Martínez'"
+    ],
+    "syn_md_champion_1958_1966": [
+      "1958_FIFA_World_Cup: \"1958 FIFA World Cup – Final match on 29 June 1958: Brazil 5–2 Sweden. Goals – Brazil: Vavá 9', 32'; Pelé 55', 90'; Zagallo 68'; Sweden: Liedholm 4'; Simonsson 80'. Winner: Brazil. Venue: Råsunda Stadium, Solna. Attendance: 49,737. Referee: Maurice Guigue (France)\"",
+      "1958_FIFA_World_Cup: 'Pos: 1; Grp: 4; Team: Brazil; Pld: 6; W: 5; D: 1; L: 0; GF: 16; GA: 4; GD: +12; Pts: 11; Final result: Champions'",
+      "1958_FIFA_World_Cup: '1958 FIFA World Cup – Champions: Brazil'",
+      "1966_FIFA_World_Cup: \"1966 FIFA World Cup – Final match on 30 July 1966: England 4–2 (a.e.t.) West Germany. Goals – England: Hurst 18', 101', 120'; Peters 78'; West Germany: Haller 12'; Weber 89'. Winner: England. Venue: Wembley Stadium, London. Attendance: 96,924. Referee: Gottfried Dienst (Switzerland)\"",
+      "1966_FIFA_World_Cup: 'Pos: 1; Grp: 1; Team: England (H); Pld: 6; W: 5; D: 1; L: 0; GF: 11; GA: 3; GD: +8; Pts: 11; Final result: Champions'",
+      "1966_FIFA_World_Cup: 'England defeated West Germany 4–2 in the final to win their first and only World Cup title'",
+      "1966_FIFA_World_Cup: '1966 FIFA World Cup – Champions: England'",
+      "1982_FIFA_World_Cup: 'England (seeded on security grounds) (1966 winner) (1970 quarter finalist as holder)'"
+    ],
+    "syn_md_champion_1938_1954": [
+      "1938_FIFA_World_Cup: \"1938 FIFA World Cup – Final match on 19 June 1938: Italy 4–2 Hungary. Goals – Italy: Colaussi 6', 35'; Piola 16', 82'; Hungary: Titkos 8'; G. Sárosi 70'. Winner: Italy. Venue: Stade Olympique de Colombes, Paris. Attendance: 45,000. Referee: Georges Capdeville (France)\"",
+      "1938_FIFA_World_Cup: 'Pos: 1; Team: Italy; Pld: 4; W: 4; D: 0; L: 0; GF: 11; GA: 5; GD: +6; Pts: 8; Final result: Champions'",
+      "1938_FIFA_World_Cup: '1938 FIFA World Cup – Champions: Italy'",
+      "1954_FIFA_World_Cup: \"1954 FIFA World Cup – Final match on 4 July 1954: West Germany 3–2 Hungary. Goals – West Germany: Morlock 10'; Rahn 18', 84'; Hungary: Puskás 6'; Czibor 8'. Winner: West Germany. Venue: Wankdorfstadion, Bern. Attendance: 62,500. Referee: William Ling (England)\"",
+      "1954_FIFA_World_Cup: 'Pos: 1; Grp: 2; Team: West Germany; Pld: 5; W: 4; D: 0; L: 1; GF: 18; GA: 12; GD: +6; Pts: 8; Final result: Champions'",
+      "1954_FIFA_World_Cup: '1954 FIFA World Cup – Champions: West Germany'",
+      "1974_FIFA_World_Cup: 'This was the second title for West Germany, who had also won in 1954'"
+    ],
+    "syn_md_champion_1930_2014": [
+      "1930_FIFA_World_Cup: \"1930 FIFA World Cup – Final match on 30 July 1930: Uruguay 4–2 Argentina. Goals – Uruguay: Dorado 12'; Cea 57'; Iriarte 68'; Castro 89'; Argentina: Peucelle 20'; Stábile 37'. Winner: Uruguay. Venue: Estadio Centenario, Montevideo. Attendance: 68,346. Referee: John Langenus (Belgium)\"",
+      "1930_FIFA_World_Cup: 'According to this source, Yugoslavia was placed third because of the semi-final loss to the eventual champions, Uruguay'",
+      "1930_FIFA_World_Cup: 'Pos: 1; Grp: 3; Team: Uruguay (H); Pld: 4; W: 4; D: 0; L: 0; GF: 15; GA: 3; GD: +12; Pts: 8; Final result: Champions'",
+      "1930_FIFA_World_Cup: '1930 FIFA World Cup – Champions: Uruguay'",
+      "1958_FIFA_World_Cup: 'It also marks the first and only World Cup hosted in Europe not won by a European team, a feat mirrored in 2014, when a World Cup hosted in the Americas was not won by a team from the Americas for the first time, when Germany beat Argentina 1–0 in the final'",
+      "2014_FIFA_World_Cup: \"2014 FIFA World Cup – Final match on 13 July 2014: Germany 1–0 (a.e.t.) Argentina. Goals – Germany: Götze 113'; Argentina: none. Winner: Germany. Venue: Maracanã Stadium, Rio de Janeiro. Attendance: 74,738. Referee: Nicola Rizzoli (Italy)\"",
+      "2014_FIFA_World_Cup: 'Pos: 1; Grp: G; Team: Germany; Pld: 7; W: 6; D: 1; L: 0; GF: 18; GA: 4; GD: +14; Pts: 19; Final result: Champions'",
+      "2014_FIFA_World_Cup: '2014 FIFA World Cup – Champions: Germany'",
+      "2018_FIFA_World_Cup: 'France won the match 4–2, claiming their second World Cup and becoming the fourth consecutive European winners after Italy in 2006, Spain in 2010, and Germany in 2014—a new record for teams representing the same continent'"
+    ],
+    "syn_md_host_1962_1982": [
+      "1962_FIFA_World_Cup: 'Chile (host nation)'",
+      "1962_FIFA_World_Cup: '1962 FIFA World Cup – Host country: Chile'",
+      "1982_FIFA_World_Cup: 'Spain (hosts)'",
+      "1982_FIFA_World_Cup: '1982 FIFA World Cup – Host country: Spain'"
+    ],
+    "syn_md_host_1990_2002": [
+      "1990_FIFA_World_Cup: 'Italy (hosts, A1) (1st)'",
+      "1990_FIFA_World_Cup: '1990 FIFA World Cup – Host country: Italy'",
+      "1990_FIFA_World_Cup: 'Italy (host)'",
+      "2002_FIFA_World_Cup: 'South Korea (co-hosts, group D1) Japan (co-hosts, group H1)'",
+      "2002_FIFA_World_Cup: '2002 FIFA World Cup – Host countries: South Korea; Japan'"
+    ],
+    "syn_md_host_1958_1974": [
+      "1958_FIFA_World_Cup: 'Western European Pot: Sweden (hosts) West Germany (holders) Austria France; Eastern European Pot: Czechoslovakia Hungary Soviet Union Yugoslavia; British Pot: England Northern Ireland Scotland Wales; Americas Pot: Argentina Brazil Mexico Paraguay'",
+      "1958_FIFA_World_Cup: 'Defending champions West Germany were eliminated by runners-up and host Sweden in the semi-final'",
+      "1958_FIFA_World_Cup: '1958 FIFA World Cup – Host country: Sweden'",
+      "1966_FIFA_World_Cup: 'In 2008, Brazilian FIFA president from 1974 until 1998, João Havelange, accused this competition, along with the 1974 FIFA World Cup in West Germany for being fixed to benefit the host country'",
+      "1974_FIFA_World_Cup: 'West Germany (hosts, Group 1)'",
+      "1974_FIFA_World_Cup: 'It was decided in advance that if the host nation (West Germany) progressed to the second round, their matches would not start simultaneous to the others, but in an alternate timeslot (either 16:00 or 19:30 local time)'",
+      "1974_FIFA_World_Cup: '1974 FIFA World Cup – Host country: West Germany'",
+      "1974_FIFA_World_Cup: 'West Germany (hosts)'",
+      "2026_FIFA_World_Cup: 'Mexico City was the only capital of the three host nations chosen as a venue site; Ottawa and Washington, D.C., joined Bonn (West Germany, 1974) and Tokyo (Japan, 2002) as the only capital cities not selected to host World Cup matches'"
+    ],
+    "syn_md_runner_up_1954_1970": [
+      "1954_FIFA_World_Cup: \"1954 FIFA World Cup – Final match on 4 July 1954: West Germany 3–2 Hungary. Goals – West Germany: Morlock 10'; Rahn 18', 84'; Hungary: Puskás 6'; Czibor 8'. Winner: West Germany. Venue: Wankdorfstadion, Bern. Attendance: 62,500. Referee: William Ling (England)\"",
+      "1954_FIFA_World_Cup: 'Pos: 2; Grp: 2; Team: Hungary; Pld: 5; W: 4; D: 0; L: 1; GF: 27; GA: 10; GD: +17; Pts: 8; Final result: Runners-up'",
+      "1954_FIFA_World_Cup: '1954 FIFA World Cup – Runners-up: Hungary'",
+      "1970_FIFA_World_Cup: \"1970 FIFA World Cup – Final match on 21 June 1970: Brazil 4–1 Italy. Goals – Brazil: Pelé 18'; Gérson 66'; Jairzinho 71'; Carlos Alberto 86'; Italy: Boninsegna 37'. Winner: Brazil. Venue: Estadio Azteca, Mexico City. Attendance: 107,412. Referee: Rudi Glöckner (East Germany)\"",
+      "1970_FIFA_World_Cup: 'Pos: 2; Grp: 2; Team: Italy; Pld: 6; W: 3; D: 2; L: 1; GF: 10; GA: 8; GD: +2; Pts: 8; Final result: Runners-up'",
+      "1970_FIFA_World_Cup: '1970 FIFA World Cup – Runners-up: Italy'"
+    ],
+    "syn_md_runner_up_1994_2002": [
+      "1994_FIFA_World_Cup: '1994 FIFA World Cup – Final match on July 17, 1994: Brazil 0–0 (a.e.t.) Italy. Penalties: Brazil 3–2 Italy (takers – Brazil: Márcio Santos; Romário; Branco; Dunga; Italy: Baresi; Albertini; Evani; Massaro; R. Baggio). Winner: Brazil (3–2 on penalties). Venue: Rose Bowl, Pasadena. Attendance: 94,194. Referee: Sándor Puhl (Hungary)'",
+      "1994_FIFA_World_Cup: 'Pos: 2; Grp: E; Team: Italy; Pld: 7; W: 4; D: 2; L: 1; GF: 8; GA: 5; GD: +3; Pts: 14; Final result: Runner-up'",
+      "1994_FIFA_World_Cup: '1994 FIFA World Cup – Runners-up: Italy'",
+      "2002_FIFA_World_Cup: \"2002 FIFA World Cup – Final match on 30 June 2002: Germany 0–2 Brazil. Goals – Germany: none; Brazil: Ronaldo 67', 79'. Winner: Brazil. Venue: International Stadium, Yokohama. Attendance: 69,029. Referee: Pierluigi Collina (Italy)\"",
+      "2002_FIFA_World_Cup: 'Brazil ultimately defeated Germany 2–0 in the finals, making them the only country to have won the World Cup five times'",
+      "2002_FIFA_World_Cup: 'Pos: 2; Grp: E; Team: Germany; Pld: 7; W: 5; D: 1; L: 1; GF: 14; GA: 3; GD: +11; Pts: 16; Final result: Runners-up'",
+      "2002_FIFA_World_Cup: '2002 FIFA World Cup – Runners-up: Germany'"
+    ],
+    "syn_md_final_score_1962_1966": [
+      "1962_FIFA_World_Cup: \"1962 FIFA World Cup – Final match on 17 June 1962: Brazil 3–1 Czechoslovakia. Goals – Brazil: Amarildo 17'; Zito 69'; Vavá 78'; Czechoslovakia: Masopust 15'. Winner: Brazil. Venue: Estadio Nacional, Santiago. Attendance: 68,679. Referee: Nikolay Latyshev (Soviet Union)\"",
+      "1966_FIFA_World_Cup: \"1966 FIFA World Cup – Final match on 30 July 1966: England 4–2 (a.e.t.) West Germany. Goals – England: Hurst 18', 101', 120'; Peters 78'; West Germany: Haller 12'; Weber 89'. Winner: England. Venue: Wembley Stadium, London. Attendance: 96,924. Referee: Gottfried Dienst (Switzerland)\"",
+      "1966_FIFA_World_Cup: 'England defeated West Germany 4–2 in the final to win their first and only World Cup title'"
+    ],
+    "syn_md_final_score_1962_1994": [
+      "1962_FIFA_World_Cup: \"1962 FIFA World Cup – Final match on 17 June 1962: Brazil 3–1 Czechoslovakia. Goals – Brazil: Amarildo 17'; Zito 69'; Vavá 78'; Czechoslovakia: Masopust 15'. Winner: Brazil. Venue: Estadio Nacional, Santiago. Attendance: 68,679. Referee: Nikolay Latyshev (Soviet Union)\"",
+      "1994_FIFA_World_Cup: '1994 FIFA World Cup – Final match on July 17, 1994: Brazil 0–0 (a.e.t.) Italy. Penalties: Brazil 3–2 Italy (takers – Brazil: Márcio Santos; Romário; Branco; Dunga; Italy: Baresi; Albertini; Evani; Massaro; R. Baggio). Winner: Brazil (3–2 on penalties). Venue: Rose Bowl, Pasadena. Attendance: 94,194. Referee: Sándor Puhl (Hungary)'"
+    ],
+    "syn_md_final_score_1930_1954": [
+      "1930_FIFA_World_Cup: \"1930 FIFA World Cup – Final match on 30 July 1930: Uruguay 4–2 Argentina. Goals – Uruguay: Dorado 12'; Cea 57'; Iriarte 68'; Castro 89'; Argentina: Peucelle 20'; Stábile 37'. Winner: Uruguay. Venue: Estadio Centenario, Montevideo. Attendance: 68,346. Referee: John Langenus (Belgium)\"",
+      "1954_FIFA_World_Cup: \"1954 FIFA World Cup – Final match on 4 July 1954: West Germany 3–2 Hungary. Goals – West Germany: Morlock 10'; Rahn 18', 84'; Hungary: Puskás 6'; Czibor 8'. Winner: West Germany. Venue: Wankdorfstadion, Bern. Attendance: 62,500. Referee: William Ling (England)\""
+    ],
+    "syn_md_total_goals_1938_1958": [
+      "1938_FIFA_World_Cup: '1938 FIFA World Cup – Goals scored: 84'",
+      "1958_FIFA_World_Cup: '1958 FIFA World Cup – Goals scored: 126'"
+    ],
+    "syn_md_total_goals_1950_1982": [
+      "1950_FIFA_World_Cup: '1950 FIFA World Cup – Goals scored: 88'",
+      "1982_FIFA_World_Cup: '1982 FIFA World Cup – Goals scored: 146'"
+    ],
+    "syn_md_total_goals_1934_1990": [
+      "1934_FIFA_World_Cup: 'In total, 70 goals were scored by 45 players, and none were credited as own goals'",
+      "1934_FIFA_World_Cup: '1934 FIFA World Cup – Goals scored: 70'",
+      "1990_FIFA_World_Cup: '1990 FIFA World Cup – Goals scored: 115'"
+    ],
+    "syn_md_golden_ball_1986_2018": [
+      "1986_FIFA_World_Cup: 'Golden Ball — Rank: 1; Player: Diego Maradona'",
+      "2018_FIFA_World_Cup: 'Golden Ball: Luka Modrić'"
+    ],
+    "syn_md_golden_ball_1990_2018": [
+      "1990_FIFA_World_Cup: 'Golden Ball — Rank: 1st; Player: Salvatore Schillaci'",
+      "2018_FIFA_World_Cup: 'Golden Ball: Luka Modrić'"
+    ],
+    "syn_md_golden_boot_1986_1994": [
+      "1986_FIFA_World_Cup: 'Golden Boot: Gary Lineker'",
+      "1994_FIFA_World_Cup: 'Golden Shoe: Hristo Stoichkov; Oleg Salenko'"
+    ],
+    "syn_md_golden_boot_1986_2010": [
+      "1986_FIFA_World_Cup: 'Golden Boot: Gary Lineker'"
+    ],
+    "syn_md_top_scorer_1974_1978": [
+      "1974_FIFA_World_Cup: '1974 FIFA World Cup – Top scorer: Grzegorz Lato'",
+      "1978_FIFA_World_Cup: '1978 FIFA World Cup – Top scorer: Mario Kempes'"
+    ],
+    "syn_md_golden_glove_2006_2022": [
+      "2006_FIFA_World_Cup: 'Yashin Award: Gianluigi Buffon'",
+      "2022_FIFA_World_Cup: 'Golden Glove: Emiliano Martínez'"
+    ],
+    "syn_mf_champion_runner_up_1930": [
+      "1930_FIFA_World_Cup: \"1930 FIFA World Cup – Final match on 30 July 1930: Uruguay 4–2 Argentina. Goals – Uruguay: Dorado 12'; Cea 57'; Iriarte 68'; Castro 89'; Argentina: Peucelle 20'; Stábile 37'. Winner: Uruguay. Venue: Estadio Centenario, Montevideo. Attendance: 68,346. Referee: John Langenus (Belgium)\"",
+      "1930_FIFA_World_Cup: 'According to this source, Yugoslavia was placed third because of the semi-final loss to the eventual champions, Uruguay'",
+      "1930_FIFA_World_Cup: 'Pos: 1; Grp: 3; Team: Uruguay (H); Pld: 4; W: 4; D: 0; L: 0; GF: 15; GA: 3; GD: +12; Pts: 8; Final result: Champions'",
+      "1930_FIFA_World_Cup: '1930 FIFA World Cup – Champions: Uruguay'",
+      "1930_FIFA_World_Cup: \"1930 FIFA World Cup – Final match on 30 July 1930: Uruguay 4–2 Argentina. Goals – Uruguay: Dorado 12'; Cea 57'; Iriarte 68'; Castro 89'; Argentina: Peucelle 20'; Stábile 37'. Winner: Uruguay. Venue: Estadio Centenario, Montevideo. Attendance: 68,346. Referee: John Langenus (Belgium)\"",
+      "1930_FIFA_World_Cup: 'Pos: 2; Grp: 1; Team: Argentina; Pld: 5; W: 4; D: 0; L: 1; GF: 18; GA: 9; GD: +9; Pts: 8; Final result: Runners-up'",
+      "1930_FIFA_World_Cup: '1930 FIFA World Cup – Runners-up: Argentina'"
+    ],
+    "syn_mf_total_goals_top_scorer_1934": [
+      "1934_FIFA_World_Cup: 'In total, 70 goals were scored by 45 players, and none were credited as own goals'",
+      "1934_FIFA_World_Cup: '1934 FIFA World Cup – Goals scored: 70'",
+      "1934_FIFA_World_Cup: \"With five goals, Oldřich Nejedlý was the tournament's top scorer\"",
+      "1934_FIFA_World_Cup: '1934 FIFA World Cup – Top scorer(s): Oldřich Nejedlý'"
+    ],
+    "syn_mf_total_goals_top_scorer_1938": [
+      "1938_FIFA_World_Cup: '1938 FIFA World Cup – Goals scored: 84'",
+      "1938_FIFA_World_Cup: '1938 FIFA World Cup – Top scorer: Leônidas'"
+    ],
+    "syn_mf_champion_runner_up_1950": [
+      "1950_FIFA_World_Cup: \"Among these eight fixtures were all but one of Brazil's six, and included the host's eventually title-deciding final round defeat to Uruguay, which was later dubbed the Maracanazo as a result\"",
+      "1950_FIFA_World_Cup: 'Pos: 1; Grp: 4; Team: Uruguay; Pld: 4; W: 3; D: 1; L: 0; GF: 15; GA: 5; GD: +10; Pts: 7; Final result: Champions'",
+      "1950_FIFA_World_Cup: 'Pos: 1; Team: Uruguay (C); Pld: 3; W: 2; D: 1; L: 0; GF: 7; GA: 5; GD: +2; Pts: 5; Final result: Champions'",
+      "1950_FIFA_World_Cup: '1950 FIFA World Cup – Champions: Uruguay'",
+      "1950_FIFA_World_Cup: 'Pos: 2; Grp: 1; Team: Brazil (H); Pld: 6; W: 4; D: 1; L: 1; GF: 22; GA: 6; GD: +16; Pts: 9; Final result: Runners-up'",
+      "1950_FIFA_World_Cup: 'Pos: 2; Team: Brazil; Pld: 3; W: 2; D: 0; L: 1; GF: 14; GA: 4; GD: +10; Pts: 4; Final result: Runners-up'",
+      "1950_FIFA_World_Cup: '1950 FIFA World Cup – Runners-up: Brazil'"
+    ],
+    "syn_mf_host_champion_1954": [
+      "1954_FIFA_World_Cup: \"The highest scoring match of a men's World Cup happened in the quarter-finals of this tournament, when Austria defeated hosts Switzerland 7–5\"",
+      "1954_FIFA_World_Cup: '1954 FIFA World Cup – Host country: Switzerland'",
+      "1954_FIFA_World_Cup: 'Switzerland (hosts)'",
+      "1954_FIFA_World_Cup: \"1954 FIFA World Cup – Final match on 4 July 1954: West Germany 3–2 Hungary. Goals – West Germany: Morlock 10'; Rahn 18', 84'; Hungary: Puskás 6'; Czibor 8'. Winner: West Germany. Venue: Wankdorfstadion, Bern. Attendance: 62,500. Referee: William Ling (England)\"",
+      "1954_FIFA_World_Cup: 'Pos: 1; Grp: 2; Team: West Germany; Pld: 5; W: 4; D: 0; L: 1; GF: 18; GA: 12; GD: +6; Pts: 8; Final result: Champions'",
+      "1954_FIFA_World_Cup: '1954 FIFA World Cup – Champions: West Germany'",
+      "1974_FIFA_World_Cup: 'This was the second title for West Germany, who had also won in 1954'"
+    ],
+    "syn_mf_champion_final_score_1958": [
+      "1958_FIFA_World_Cup: \"1958 FIFA World Cup – Final match on 29 June 1958: Brazil 5–2 Sweden. Goals – Brazil: Vavá 9', 32'; Pelé 55', 90'; Zagallo 68'; Sweden: Liedholm 4'; Simonsson 80'. Winner: Brazil. Venue: Råsunda Stadium, Solna. Attendance: 49,737. Referee: Maurice Guigue (France)\"",
+      "1958_FIFA_World_Cup: 'Pos: 1; Grp: 4; Team: Brazil; Pld: 6; W: 5; D: 1; L: 0; GF: 16; GA: 4; GD: +12; Pts: 11; Final result: Champions'",
+      "1958_FIFA_World_Cup: '1958 FIFA World Cup – Champions: Brazil'",
+      "1958_FIFA_World_Cup: \"1958 FIFA World Cup – Final match on 29 June 1958: Brazil 5–2 Sweden. Goals – Brazil: Vavá 9', 32'; Pelé 55', 90'; Zagallo 68'; Sweden: Liedholm 4'; Simonsson 80'. Winner: Brazil. Venue: Råsunda Stadium, Solna. Attendance: 49,737. Referee: Maurice Guigue (France)\""
+    ],
+    "syn_mf_champion_runner_up_1970": [
+      "1970_FIFA_World_Cup: \"1970 FIFA World Cup – Final match on 21 June 1970: Brazil 4–1 Italy. Goals – Brazil: Pelé 18'; Gérson 66'; Jairzinho 71'; Carlos Alberto 86'; Italy: Boninsegna 37'. Winner: Brazil. Venue: Estadio Azteca, Mexico City. Attendance: 107,412. Referee: Rudi Glöckner (East Germany)\"",
+      "1970_FIFA_World_Cup: 'Pos: 1; Grp: 3; Team: Brazil; Pld: 6; W: 6; D: 0; L: 0; GF: 19; GA: 7; GD: +12; Pts: 12; Final result: Champions'",
+      "1970_FIFA_World_Cup: '1970 FIFA World Cup – Champions: Brazil'",
+      "1982_FIFA_World_Cup: 'Brazil (third in 1978) (1970 winner)'",
+      "1970_FIFA_World_Cup: \"1970 FIFA World Cup – Final match on 21 June 1970: Brazil 4–1 Italy. Goals – Brazil: Pelé 18'; Gérson 66'; Jairzinho 71'; Carlos Alberto 86'; Italy: Boninsegna 37'. Winner: Brazil. Venue: Estadio Azteca, Mexico City. Attendance: 107,412. Referee: Rudi Glöckner (East Germany)\"",
+      "1970_FIFA_World_Cup: 'Pos: 2; Grp: 2; Team: Italy; Pld: 6; W: 3; D: 2; L: 1; GF: 10; GA: 8; GD: +2; Pts: 8; Final result: Runners-up'",
+      "1970_FIFA_World_Cup: '1970 FIFA World Cup – Runners-up: Italy'"
+    ],
+    "syn_mf_champion_runner_up_1974": [
+      "1974_FIFA_World_Cup: \"1974 FIFA World Cup – Final match on 7 July 1974: Netherlands 1–2 West Germany. Goals – Netherlands: Neeskens 2' (pen.); West Germany: Breitner 25' (pen.); Müller 43'. Winner: West Germany. Venue: Olympiastadion, Munich. Attendance: 78,200. Referee: Jack Taylor (England)\"",
+      "1974_FIFA_World_Cup: 'Pos: 1; Grp: 1 / B; Team: West Germany (H); Pld: 7; W: 6; D: 0; L: 1; GF: 13; GA: 4; GD: +9; Pts: 12; Final result: Champions'",
+      "1974_FIFA_World_Cup: 'This was the second title for West Germany, who had also won in 1954'",
+      "1974_FIFA_World_Cup: '1974 FIFA World Cup – Champions: West Germany'",
+      "1982_FIFA_World_Cup: 'West Germany (1980 Euro winner) (1974 winner)'",
+      "1974_FIFA_World_Cup: \"1974 FIFA World Cup – Final match on 7 July 1974: Netherlands 1–2 West Germany. Goals – Netherlands: Neeskens 2' (pen.); West Germany: Breitner 25' (pen.); Müller 43'. Winner: West Germany. Venue: Olympiastadion, Munich. Attendance: 78,200. Referee: Jack Taylor (England)\"",
+      "1974_FIFA_World_Cup: 'Pos: 2; Grp: 3 / A; Team: Netherlands; Pld: 7; W: 5; D: 1; L: 1; GF: 15; GA: 3; GD: +12; Pts: 11; Final result: Runners-up'",
+      "1974_FIFA_World_Cup: '1974 FIFA World Cup – Runners-up: Netherlands'",
+      "1978_FIFA_World_Cup: 'Netherlands (1974 runners-up)'"
+    ],
+    "syn_mf_champion_final_score_1978": [
+      "1978_FIFA_World_Cup: \"1978 FIFA World Cup – Final match on 25 June 1978: Argentina 3–1 (a.e.t.) Netherlands. Goals – Argentina: Kempes 38', 105'; Bertoni 115'; Netherlands: Nanninga 82'. Winner: Argentina. Venue: River Plate Stadium, Buenos Aires. Attendance: 71,483. Referee: Sergio Gonella (Italy)\"",
+      "1978_FIFA_World_Cup: 'Pos: 1; Grp: 1 / B; Team: Argentina (H); Pld: 7; W: 5; D: 1; L: 1; GF: 15; GA: 4; GD: +11; Pts: 11; Final result: Champions'",
+      "1978_FIFA_World_Cup: 'The tournament was won by the host nation, Argentina, who defeated the Netherlands 3–1 in the final, after extra time'",
+      "1978_FIFA_World_Cup: '1978 FIFA World Cup – Champions: Argentina'",
+      "1982_FIFA_World_Cup: 'Argentina (winner in 1978)'",
+      "1978_FIFA_World_Cup: \"1978 FIFA World Cup – Final match on 25 June 1978: Argentina 3–1 (a.e.t.) Netherlands. Goals – Argentina: Kempes 38', 105'; Bertoni 115'; Netherlands: Nanninga 82'. Winner: Argentina. Venue: River Plate Stadium, Buenos Aires. Attendance: 71,483. Referee: Sergio Gonella (Italy)\"",
+      "1978_FIFA_World_Cup: 'The tournament was won by the host nation, Argentina, who defeated the Netherlands 3–1 in the final, after extra time'"
+    ],
+    "syn_mf_champion_runner_up_1982": [
+      "1982_FIFA_World_Cup: \"Italy became the first team to advance from the first round without winning a game, drawing all three (while Cameroon were eliminated in the same way by virtue of having only one goal scored against Italy's two), and also the first of two World Cup winners to draw or lose three matches (Argentina matched this by drawing two games and losing one in 2022)\"",
+      "1982_FIFA_World_Cup: \"1982 FIFA World Cup – Final match on 11 July 1982: Italy 3–1 West Germany. Goals – Italy: Rossi 57'; Tardelli 69'; Altobelli 81'; West Germany: Breitner 83'. Winner: Italy. Venue: Santiago Bernabéu, Madrid. Attendance: 90,000. Referee: Arnaldo Cézar Coelho (Brazil)\"",
+      "1982_FIFA_World_Cup: 'Pos: 1; Grp: 1 / C; Team: Italy; Pld: 7; W: 4; D: 3; L: 0; GF: 12; GA: 6; GD: +6; Pts: 11; Final result: Champions'",
+      "1982_FIFA_World_Cup: '1982 FIFA World Cup – Champions: Italy'",
+      "1986_FIFA_World_Cup: 'Italy (1982 winners)'",
+      "1982_FIFA_World_Cup: \"1982 FIFA World Cup – Final match on 11 July 1982: Italy 3–1 West Germany. Goals – Italy: Rossi 57'; Tardelli 69'; Altobelli 81'; West Germany: Breitner 83'. Winner: Italy. Venue: Santiago Bernabéu, Madrid. Attendance: 90,000. Referee: Arnaldo Cézar Coelho (Brazil)\"",
+      "1982_FIFA_World_Cup: 'Pos: 2; Grp: 2 / B; Team: West Germany; Pld: 7; W: 3; D: 2; L: 2; GF: 12; GA: 10; GD: +2; Pts: 8; Final result: Runners-up'",
+      "1982_FIFA_World_Cup: '1982 FIFA World Cup – Runners-up: West Germany'",
+      "1986_FIFA_World_Cup: 'West Germany (1982 runners-up)'"
+    ],
+    "syn_mf_champion_golden_ball_1986": [
+      "1986_FIFA_World_Cup: \"1986 FIFA World Cup – Final match on 29 June 1986: Argentina 3–2 West Germany. Goals – Argentina: Brown 23'; Valdano 56'; Burruchaga 84'; West Germany: Rummenigge 74'; Völler 81'. Winner: Argentina. Venue: Estadio Azteca, Mexico City. Attendance: 114,600. Referee: Romualdo Arppi Filho (Brazil)\"",
+      "1986_FIFA_World_Cup: 'Pos: 1; Grp: A; Team: Argentina; Pld: 7; W: 6; D: 1; L: 0; GF: 14; GA: 5; GD: +9; Pts: 13; Final result: Champions'",
+      "1986_FIFA_World_Cup: '1986 FIFA World Cup – Champions: Argentina'",
+      "1986_FIFA_World_Cup: 'Golden Ball — Rank: 1; Player: Diego Maradona'"
+    ],
+    "syn_mf_champion_final_score_1990": [
+      "1990_FIFA_World_Cup: \"1990 FIFA World Cup – Final match on 8 July 1990: West Germany 1–0 Argentina. Goals – West Germany: Brehme 85' (pen.); Argentina: none. Winner: West Germany. Venue: Stadio Olimpico, Rome. Attendance: 73,603. Referee: Edgardo Codesal (Mexico)\"",
+      "1990_FIFA_World_Cup: 'Pos: 1; Grp: D; Team: West Germany; Pld: 7; W: 5; D: 2; L: 0; GF: 15; GA: 5; GD: +10; Pts: 12; Final result: Champions'",
+      "1990_FIFA_World_Cup: '1990 FIFA World Cup – Champions: West Germany'",
+      "1990_FIFA_World_Cup: \"1990 FIFA World Cup – Final match on 8 July 1990: West Germany 1–0 Argentina. Goals – West Germany: Brehme 85' (pen.); Argentina: none. Winner: West Germany. Venue: Stadio Olimpico, Rome. Attendance: 73,603. Referee: Edgardo Codesal (Mexico)\""
+    ],
+    "syn_mf_champion_golden_ball_1994": [
+      "1994_FIFA_World_Cup: '1994 FIFA World Cup – Final match on July 17, 1994: Brazil 0–0 (a.e.t.) Italy. Penalties: Brazil 3–2 Italy (takers – Brazil: Márcio Santos; Romário; Branco; Dunga; Italy: Baresi; Albertini; Evani; Massaro; R. Baggio). Winner: Brazil (3–2 on penalties). Venue: Rose Bowl, Pasadena. Attendance: 94,194. Referee: Sándor Puhl (Hungary)'",
+      "1994_FIFA_World_Cup: 'Pos: 1; Grp: B; Team: Brazil; Pld: 7; W: 5; D: 2; L: 0; GF: 11; GA: 3; GD: +8; Pts: 17; Final result: Champion'",
+      "1994_FIFA_World_Cup: '1994 FIFA World Cup – Champions: Brazil'",
+      "1998_FIFA_World_Cup: 'Brazil (1994 winner, group A1)'",
+      "1998_FIFA_World_Cup: 'Brazil (1994 winner)'",
+      "1994_FIFA_World_Cup: 'Golden Ball: Romário'"
+    ],
+    "syn_mf_champion_final_score_1998": [
+      "1998_FIFA_World_Cup: \"1998 FIFA World Cup – Final match on 12 July 1998: Brazil 0–3 France. Goals – Brazil: none; France: Zidane 27', 45+1'; Petit 90+3'. Winner: France. Venue: Stade de France, Saint-Denis. Attendance: 80,000. Referee: Said Belqola (Morocco)\"",
+      "1998_FIFA_World_Cup: 'Pos: 1; Grp: C; Team: France (H); Pld: 7; W: 6; D: 1; L: 0; GF: 15; GA: 2; GD: +13; Pts: 19; Final result: Champions'",
+      "1998_FIFA_World_Cup: 'Through 2026, France remains the most recent team to win the tournament on home soil'",
+      "1998_FIFA_World_Cup: '1998 FIFA World Cup – Champions: France'",
+      "2002_FIFA_World_Cup: 'France (1998 winner, group A1)'",
+      "2010_FIFA_World_Cup: 'They also had the fewest goals conceded for a champion (2 in 7 matches), equal with Italy (2006) and France (1998), a record they broke in 2026 by conceding only 1 goal in 8 matches'",
+      "1998_FIFA_World_Cup: \"1998 FIFA World Cup – Final match on 12 July 1998: Brazil 0–3 France. Goals – Brazil: none; France: Zidane 27', 45+1'; Petit 90+3'. Winner: France. Venue: Stade de France, Saint-Denis. Attendance: 80,000. Referee: Said Belqola (Morocco)\""
+    ],
+    "syn_mf_champion_golden_ball_2002": [
+      "2002_FIFA_World_Cup: \"2002 FIFA World Cup – Final match on 30 June 2002: Germany 0–2 Brazil. Goals – Germany: none; Brazil: Ronaldo 67', 79'. Winner: Brazil. Venue: International Stadium, Yokohama. Attendance: 69,029. Referee: Pierluigi Collina (Italy)\"",
+      "2002_FIFA_World_Cup: 'Brazil ultimately defeated Germany 2–0 in the finals, making them the only country to have won the World Cup five times'",
+      "2002_FIFA_World_Cup: 'Pos: 1; Grp: C; Team: Brazil; Pld: 7; W: 7; D: 0; L: 0; GF: 18; GA: 4; GD: +14; Pts: 21; Final result: Champions'",
+      "2002_FIFA_World_Cup: '2002 FIFA World Cup – Champions: Brazil'",
+      "2002_FIFA_World_Cup: 'Golden Ball: Oliver Kahn'"
+    ],
+    "syn_mf_total_goals_golden_boot_2006": [
+      "2006_FIFA_World_Cup: '2006 FIFA World Cup – Goals scored: 147'",
+      "2006_FIFA_World_Cup: 'Golden Boot Winner: Miroslav Klose'"
+    ],
+    "syn_mf_host_champion_2010": [
+      "2010_FIFA_World_Cup: 'Pot 1 (Host & Top seven): South Africa'",
+      "2010_FIFA_World_Cup: '2010 FIFA World Cup – Host country: South Africa'",
+      "2010_FIFA_World_Cup: 'South Africa (83) (hosts)'",
+      "2010_FIFA_World_Cup: \"2010 FIFA World Cup – Final match on 11 July 2010: Netherlands 0–1 (a.e.t.) Spain. Goals – Netherlands: none; Spain: Iniesta 116'. Winner: Spain. Venue: Soccer City, Johannesburg. Attendance: 84,490. Referee: Howard Webb (England)\"",
+      "2010_FIFA_World_Cup: 'Pos: 1; Grp: H; Team: Spain; Pld: 7; W: 6; D: 0; L: 1; GF: 8; GA: 2; GD: +6; Pts: 18; Final result: Champions'",
+      "2010_FIFA_World_Cup: '2010 FIFA World Cup – Champions: Spain'",
+      "2018_FIFA_World_Cup: 'France won the match 4–2, claiming their second World Cup and becoming the fourth consecutive European winners after Italy in 2006, Spain in 2010, and Germany in 2014—a new record for teams representing the same continent'",
+      "2026_FIFA_World_Cup: 'Spain won the final against defending champion Argentina 1–0 after extra time, winning its second title and first since 2010'"
+    ],
+    "syn_mf_champion_final_score_2014": [
+      "1958_FIFA_World_Cup: 'It also marks the first and only World Cup hosted in Europe not won by a European team, a feat mirrored in 2014, when a World Cup hosted in the Americas was not won by a team from the Americas for the first time, when Germany beat Argentina 1–0 in the final'",
+      "2014_FIFA_World_Cup: \"2014 FIFA World Cup – Final match on 13 July 2014: Germany 1–0 (a.e.t.) Argentina. Goals – Germany: Götze 113'; Argentina: none. Winner: Germany. Venue: Maracanã Stadium, Rio de Janeiro. Attendance: 74,738. Referee: Nicola Rizzoli (Italy)\"",
+      "2014_FIFA_World_Cup: 'Pos: 1; Grp: G; Team: Germany; Pld: 7; W: 6; D: 1; L: 0; GF: 18; GA: 4; GD: +14; Pts: 19; Final result: Champions'",
+      "2014_FIFA_World_Cup: '2014 FIFA World Cup – Champions: Germany'",
+      "2018_FIFA_World_Cup: 'France won the match 4–2, claiming their second World Cup and becoming the fourth consecutive European winners after Italy in 2006, Spain in 2010, and Germany in 2014—a new record for teams representing the same continent'",
+      "1958_FIFA_World_Cup: 'It also marks the first and only World Cup hosted in Europe not won by a European team, a feat mirrored in 2014, when a World Cup hosted in the Americas was not won by a team from the Americas for the first time, when Germany beat Argentina 1–0 in the final'",
+      "2014_FIFA_World_Cup: \"2014 FIFA World Cup – Final match on 13 July 2014: Germany 1–0 (a.e.t.) Argentina. Goals – Germany: Götze 113'; Argentina: none. Winner: Germany. Venue: Maracanã Stadium, Rio de Janeiro. Attendance: 74,738. Referee: Nicola Rizzoli (Italy)\""
+    ],
+    "syn_mf_total_goals_golden_boot_2018": [
+      "2018_FIFA_World_Cup: '2018 FIFA World Cup – Goals scored: 169'",
+      "2018_FIFA_World_Cup: 'Golden Boot: Harry Kane; (6 goals, 0 assists)'"
+    ],
+    "syn_mf_host_champion_2022": [
+      "2022_FIFA_World_Cup: 'Boycotts of the event were declared by several countries, clubs, and individual players, with former FIFA president Sepp Blatter twice stating that allowing Qatar to host was a mistake, and that it won the bid thanks to pressure applied by then-president of France Nicolas Sarkozy on former UEFA president Michel Platini'",
+      "2022_FIFA_World_Cup: \"The choice to host the World Cup in Qatar attracted significant criticism, with concerns raised over the country's treatment of migrant workers, women, and members of the LGBTQ+ community, as well as Qatar's climate and lack of a strong football culture\"",
+      "2022_FIFA_World_Cup: '2022 FIFA World Cup – Host country: Qatar'",
+      "2022_FIFA_World_Cup: \"2022 FIFA World Cup – Final match on 18 December 2022: Argentina 3–3 (a.e.t.) France. Goals – Argentina: Messi 23' (pen.), 108'; Di María 36'; France: Mbappé 80' (pen.), 81', 118' (pen.). Penalties: Argentina 4–2 France (takers – Argentina: Messi; Dybala; Paredes; Montiel; France: Mbappé; Coman; Tchouaméni; Kolo Muani). Winner: Argentina (4–2 on penalties). Venue: Lusail Stadium, Lusail. Attendance: 88,966. Referee: Szymon Marciniak (Poland)\"",
+      "2022_FIFA_World_Cup: 'Pos: 1; Grp: C; Team: Argentina; Pld: 7; W: 4; D: 2; L: 1; GF: 15; GA: 8; GD: +7; Pts: 14; Final result: Champions'",
+      "2022_FIFA_World_Cup: '2022 FIFA World Cup – Champions: Argentina'"
+    ]
+  },
+  "group_sizes": {
+    "syn_champion_1930": [
+      5
+    ],
+    "syn_champion_1934": [
+      5
+    ],
+    "syn_champion_1938": [
+      5
+    ],
+    "syn_champion_1950": [
+      2
+    ],
+    "syn_champion_1954": [
+      5
+    ],
+    "syn_champion_1958": [
+      2
+    ],
+    "syn_champion_1962": [
+      3
+    ],
+    "syn_champion_1966": [
+      3
+    ],
+    "syn_champion_1970": [
+      3
+    ],
+    "syn_champion_1974": [
+      5
+    ],
+    "syn_champion_1978": [
+      3
+    ],
+    "syn_champion_1982": [
+      4
+    ],
+    "syn_champion_1986": [
+      7
+    ],
+    "syn_champion_1990": [
+      3
+    ],
+    "syn_champion_1994": [
+      2
+    ],
+    "syn_champion_1998": [
+      5
+    ],
+    "syn_champion_2002": [
+      3
+    ],
+    "syn_champion_2006": [
+      6
+    ],
+    "syn_champion_2010": [
+      11
+    ],
+    "syn_champion_2014": [
+      6
+    ],
+    "syn_champion_2018": [
+      1
+    ],
+    "syn_champion_2022": [
+      4
+    ],
+    "syn_host_1930": [
+      5
+    ],
+    "syn_host_1934": [
+      8
+    ],
+    "syn_host_1938": [
+      6
+    ],
+    "syn_host_1950": [
+      8
+    ],
+    "syn_host_1954": [
+      5
+    ],
+    "syn_host_1958": [
+      6
+    ],
+    "syn_host_1962": [
+      5
+    ],
+    "syn_host_1966": [
+      5
+    ],
+    "syn_host_1970": [
+      13
+    ],
+    "syn_host_1974": [
+      9
+    ],
+    "syn_host_1978": [
+      5
+    ],
+    "syn_host_1982": [
+      4
+    ],
+    "syn_host_1986": [
+      10
+    ],
+    "syn_host_1990": [
+      12
+    ],
+    "syn_host_1994": [
+      11
+    ],
+    "syn_host_1998": [
+      7
+    ],
+    "syn_host_2002": [
+      8
+    ],
+    "syn_host_2006": [
+      6
+    ],
+    "syn_host_2010": [
+      8
+    ],
+    "syn_host_2014": [
+      6
+    ],
+    "syn_host_2018": [
+      9
+    ],
+    "syn_host_2022": [
+      24
+    ],
+    "syn_runner_up_1930": [
+      1
+    ],
+    "syn_runner_up_1934": [
+      1
+    ],
+    "syn_runner_up_1938": [
+      1
+    ],
+    "syn_runner_up_1950": [
+      0
+    ],
+    "syn_runner_up_1954": [
+      2
+    ],
+    "syn_runner_up_1958": [
+      1
+    ],
+    "syn_runner_up_1962": [
+      1
+    ],
+    "syn_runner_up_1966": [
+      2
+    ],
+    "syn_runner_up_1970": [
+      1
+    ],
+    "syn_runner_up_1974": [
+      1
+    ],
+    "syn_runner_up_1978": [
+      1
+    ],
+    "syn_runner_up_1982": [
+      3
+    ],
+    "syn_runner_up_1986": [
+      2
+    ],
+    "syn_runner_up_1990": [
+      2
+    ],
+    "syn_runner_up_1994": [
+      1
+    ],
+    "syn_runner_up_1998": [
+      1
+    ],
+    "syn_runner_up_2002": [
+      2
+    ],
+    "syn_runner_up_2006": [
+      1
+    ],
+    "syn_runner_up_2010": [
+      2
+    ],
+    "syn_runner_up_2014": [
+      2
+    ],
+    "syn_runner_up_2018": [
+      0
+    ],
+    "syn_runner_up_2022": [
+      1
+    ],
+    "syn_final_score_1930": [
+      1
+    ],
+    "syn_final_score_1934": [
+      1
+    ],
+    "syn_final_score_1938": [
+      2
+    ],
+    "syn_final_score_1954": [
+      1
+    ],
+    "syn_final_score_1958": [
+      1
+    ],
+    "syn_final_score_1962": [
+      2
+    ],
+    "syn_final_score_1966": [
+      1
+    ],
+    "syn_final_score_1970": [
+      2
+    ],
+    "syn_final_score_1974": [
+      1
+    ],
+    "syn_final_score_1978": [
+      2
+    ],
+    "syn_final_score_1982": [
+      2
+    ],
+    "syn_final_score_1986": [
+      1
+    ],
+    "syn_final_score_1990": [
+      2
+    ],
+    "syn_final_score_1994": [
+      1
+    ],
+    "syn_final_score_1998": [
+      1
+    ],
+    "syn_final_score_2002": [
+      1
+    ],
+    "syn_final_score_2006": [
+      1
+    ],
+    "syn_final_score_2010": [
+      1
+    ],
+    "syn_final_score_2014": [
+      2
+    ],
+    "syn_final_score_2018": [
+      1
+    ],
+    "syn_final_score_2022": [
+      1
+    ],
+    "syn_total_goals_1930": [
+      1
+    ],
+    "syn_total_goals_1934": [
+      1
+    ],
+    "syn_total_goals_1938": [
+      1
+    ],
+    "syn_total_goals_1950": [
+      1
+    ],
+    "syn_total_goals_1954": [
+      1
+    ],
+    "syn_total_goals_1958": [
+      1
+    ],
+    "syn_total_goals_1962": [
+      1
+    ],
+    "syn_total_goals_1966": [
+      1
+    ],
+    "syn_total_goals_1970": [
+      1
+    ],
+    "syn_total_goals_1974": [
+      1
+    ],
+    "syn_total_goals_1978": [
+      1
+    ],
+    "syn_total_goals_1982": [
+      1
+    ],
+    "syn_total_goals_1986": [
+      1
+    ],
+    "syn_total_goals_1990": [
+      2
+    ],
+    "syn_total_goals_1994": [
+      1
+    ],
+    "syn_total_goals_1998": [
+      2
+    ],
+    "syn_total_goals_2002": [
+      2
+    ],
+    "syn_total_goals_2006": [
+      1
+    ],
+    "syn_total_goals_2010": [
+      1
+    ],
+    "syn_total_goals_2014": [
+      1
+    ],
+    "syn_total_goals_2018": [
+      1
+    ],
+    "syn_total_goals_2022": [
+      2
+    ],
+    "syn_golden_ball_1982": [
+      0
+    ],
+    "syn_golden_ball_1986": [
+      1
+    ],
+    "syn_golden_ball_1990": [
+      0
+    ],
+    "syn_golden_ball_1994": [
+      1
+    ],
+    "syn_golden_ball_1998": [
+      0
+    ],
+    "syn_golden_ball_2002": [
+      0
+    ],
+    "syn_golden_ball_2006": [
+      0
+    ],
+    "syn_golden_ball_2010": [
+      0
+    ],
+    "syn_golden_ball_2018": [
+      1
+    ],
+    "syn_golden_ball_2022": [
+      1
+    ],
+    "syn_golden_boot_1982": [
+      1
+    ],
+    "syn_golden_boot_1986": [
+      2
+    ],
+    "syn_golden_boot_1990": [
+      2
+    ],
+    "syn_golden_boot_1994": [
+      2
+    ],
+    "syn_golden_boot_1998": [
+      1
+    ],
+    "syn_golden_boot_2002": [
+      2
+    ],
+    "syn_golden_boot_2006": [
+      2
+    ],
+    "syn_golden_boot_2010": [
+      2
+    ],
+    "syn_golden_boot_2014": [
+      1
+    ],
+    "syn_golden_boot_2018": [
+      2
+    ],
+    "syn_golden_boot_2022": [
+      1
+    ],
+    "syn_top_scorer_1930": [
+      2
+    ],
+    "syn_top_scorer_1934": [
+      1
+    ],
+    "syn_top_scorer_1938": [
+      1
+    ],
+    "syn_top_scorer_1950": [
+      1
+    ],
+    "syn_top_scorer_1954": [
+      1
+    ],
+    "syn_top_scorer_1958": [
+      1
+    ],
+    "syn_top_scorer_1966": [
+      3
+    ],
+    "syn_top_scorer_1970": [
+      3
+    ],
+    "syn_top_scorer_1974": [
+      1
+    ],
+    "syn_top_scorer_1978": [
+      2
+    ],
+    "syn_golden_glove_1994": [
+      0
+    ],
+    "syn_golden_glove_1998": [
+      0
+    ],
+    "syn_golden_glove_2002": [
+      0
+    ],
+    "syn_golden_glove_2006": [
+      0
+    ],
+    "syn_golden_glove_2010": [
+      1
+    ],
+    "syn_golden_glove_2014": [
+      0
+    ],
+    "syn_golden_glove_2018": [
+      1
+    ],
+    "syn_golden_glove_2022": [
+      1
+    ],
+    "syn_md_champion_1958_1966": [
+      2,
+      3
+    ],
+    "syn_md_champion_1938_1954": [
+      5,
+      5
+    ],
+    "syn_md_champion_1930_2014": [
+      5,
+      6
+    ],
+    "syn_md_host_1962_1982": [
+      5,
+      4
+    ],
+    "syn_md_host_1990_2002": [
+      12,
+      8
+    ],
+    "syn_md_host_1958_1974": [
+      6,
+      9
+    ],
+    "syn_md_runner_up_1954_1970": [
+      2,
+      1
+    ],
+    "syn_md_runner_up_1994_2002": [
+      1,
+      2
+    ],
+    "syn_md_final_score_1962_1966": [
+      2,
+      1
+    ],
+    "syn_md_final_score_1962_1994": [
+      2,
+      1
+    ],
+    "syn_md_final_score_1930_1954": [
+      1,
+      1
+    ],
+    "syn_md_total_goals_1938_1958": [
+      1,
+      1
+    ],
+    "syn_md_total_goals_1950_1982": [
+      1,
+      1
+    ],
+    "syn_md_total_goals_1934_1990": [
+      1,
+      2
+    ],
+    "syn_md_golden_ball_1986_2018": [
+      1,
+      1
+    ],
+    "syn_md_golden_ball_1990_2018": [
+      0,
+      1
+    ],
+    "syn_md_golden_boot_1986_1994": [
+      2,
+      2
+    ],
+    "syn_md_golden_boot_1986_2010": [
+      2,
+      2
+    ],
+    "syn_md_top_scorer_1974_1978": [
+      1,
+      2
+    ],
+    "syn_md_golden_glove_2006_2022": [
+      0,
+      1
+    ],
+    "syn_mf_champion_runner_up_1930": [
+      5,
+      1
+    ],
+    "syn_mf_total_goals_top_scorer_1934": [
+      1,
+      1
+    ],
+    "syn_mf_total_goals_top_scorer_1938": [
+      1,
+      1
+    ],
+    "syn_mf_champion_runner_up_1950": [
+      2,
+      0
+    ],
+    "syn_mf_host_champion_1954": [
+      5,
+      5
+    ],
+    "syn_mf_champion_final_score_1958": [
+      2,
+      1
+    ],
+    "syn_mf_champion_runner_up_1970": [
+      3,
+      1
+    ],
+    "syn_mf_champion_runner_up_1974": [
+      5,
+      1
+    ],
+    "syn_mf_champion_final_score_1978": [
+      3,
+      2
+    ],
+    "syn_mf_champion_runner_up_1982": [
+      4,
+      3
+    ],
+    "syn_mf_champion_golden_ball_1986": [
+      7,
+      1
+    ],
+    "syn_mf_champion_final_score_1990": [
+      3,
+      2
+    ],
+    "syn_mf_champion_golden_ball_1994": [
+      2,
+      1
+    ],
+    "syn_mf_champion_final_score_1998": [
+      5,
+      1
+    ],
+    "syn_mf_champion_golden_ball_2002": [
+      3,
+      0
+    ],
+    "syn_mf_total_goals_golden_boot_2006": [
+      1,
+      2
+    ],
+    "syn_mf_host_champion_2010": [
+      8,
+      11
+    ],
+    "syn_mf_champion_final_score_2014": [
+      6,
+      2
+    ],
+    "syn_mf_total_goals_golden_boot_2018": [
+      1,
+      2
+    ],
+    "syn_mf_host_champion_2022": [
+      24,
+      4
+    ]
+  }
+}

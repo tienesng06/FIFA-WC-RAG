@@ -1,0 +1,65 @@
+# Synthetic benchmark (steps 3–4), pre-registered with benchmark/synthetic/PREREGISTRATION.md.
+#   python -m scripts.evaluate_synthetic --config configs/eval_synthetic.yaml
+# Runs are discovered by benchmark path + file hash; a configuration is
+# "<pipeline>|<retriever>|k<top_k>|<corpus_version>". Generator dsv4flash, temperature 0.0,
+# prompt rag-v1-001 for every run (the scorer stops if they differ).
+title: "Synthetic benchmark: corpus, pipeline, k and retriever"
+benchmark: benchmark/synthetic/questions.json
+benchmark_file_sha256: 895dec6ed2655f04c076b500d26febaac62c93492e4cbfbb116b783f14f0f175
+resolved_gold: "benchmark/resolved/{corpus}/synthetic/questions.json"
+predictions_root: outputs/predictions
+output_dir: outputs/results/synthetic
+
+configurations:
+  # Step 3: corpus x pipeline (hybrid RRF, rrf_k 60, candidate_k 50)
+  "V1 k5 @v1":    {key: "v1|hybrid|k5|v1"}
+  "V1 k5 @v1.1":  {key: "v1|hybrid|k5|v1.1"}
+  "V1 k10 @v1":   {key: "v1|hybrid|k10|v1"}
+  "V1 k10 @v1.1": {key: "v1|hybrid|k10|v1.1"}
+  "V2 @v1":       {key: "v2|hybrid|k5|v1"}
+  "V2 @v1.1":     {key: "v2|hybrid|k5|v1.1"}
+  # Step 4, Exp 1: number of passages (RAG V1, hybrid, corpus v1.1; k5 and k10 reused)
+  "V1 k3 @v1.1":  {key: "v1|hybrid|k3|v1.1"}
+  "V1 k15 @v1.1": {key: "v1|hybrid|k15|v1.1"}
+  # Step 4, Exp 2: retriever (RAG V1, k = 5, corpus v1.1; hybrid reused)
+  "V1 BM25 k5 @v1.1":  {key: "v1|bm25|k5|v1.1"}
+  "V1 Dense k5 @v1.1": {key: "v1|dense|k5|v1.1"}
+
+comparisons:
+  # Primary hypothesis H1 (alpha 0.05, two-sided): corpus v1.1 > v1 for RAG V1 k5 on single facts stated in both corpora.
+  - {name: "Corpus, V1 k5", role: primary, family: primary, a: "V1 k5 @v1", b: "V1 k5 @v1.1", cells: [single/both]}
+  # Secondary, family "corpus": the same contrast for the other pipelines and for composites.
+  - {name: "Corpus, V1 k5", family: corpus, a: "V1 k5 @v1", b: "V1 k5 @v1.1", cells: [composite/both]}
+  - {name: "Corpus, V1 k10", family: corpus, a: "V1 k10 @v1", b: "V1 k10 @v1.1", cells: [single/both, composite/both]}
+  - {name: "Corpus, V2", family: corpus, a: "V2 @v1", b: "V2 @v1.1", cells: [single/both, composite/both]}
+  # Secondary, family "pipeline": decomposition vs equal passage budget.
+  - {name: "V2 vs V1 k10 @v1.1", family: pipeline, a: "V1 k10 @v1.1", b: "V2 @v1.1", cells: [single/both, composite/both]}
+  - {name: "V2 vs V1 k10 @v1", family: pipeline, a: "V1 k10 @v1", b: "V2 @v1", cells: [single/both, composite/both]}
+  # Exp 1, family "k": each k against k = 5.
+  - {name: "k3 vs k5", family: k, a: "V1 k5 @v1.1", b: "V1 k3 @v1.1", cells: [single/both, composite/both]}
+  - {name: "k10 vs k5", family: k, a: "V1 k5 @v1.1", b: "V1 k10 @v1.1", cells: [single/both, composite/both]}
+  - {name: "k15 vs k5", family: k, a: "V1 k5 @v1.1", b: "V1 k15 @v1.1", cells: [single/both, composite/both]}
+  # Exp 2, family "retriever": each retriever against hybrid, and BM25 vs Dense.
+  - {name: "BM25 vs Hybrid", family: retriever, a: "V1 k5 @v1.1", b: "V1 BM25 k5 @v1.1", cells: [single/both, composite/both]}
+  - {name: "Dense vs Hybrid", family: retriever, a: "V1 k5 @v1.1", b: "V1 Dense k5 @v1.1", cells: [single/both, composite/both]}
+  - {name: "Dense vs BM25", family: retriever, a: "V1 BM25 k5 @v1.1", b: "V1 Dense k5 @v1.1", cells: [single/both, composite/both]}
+
+# Runs that failed the pre-registered rule (stopped early or > 5% errors). Kept under
+# outputs/predictions/_failed_synthetic/ (not discovered by the scorer) and rerun once.
+failed_runs:
+  - {run: 20261125-164344_v1-on-synthetic_bm25_k5, config: "V1 BM25 k5 @v1.1", errors: 12, reason: "API 429 (concurrency limit 5) and 402 (insufficient balance)"}
+  - {run: 20261125-164443_v2-on-synthetic_hybrid_k5, config: "V2 @v1.1", errors: 129, reason: "API 429 / 402"}
+  - {run: 20261125-164446_v2-on-synthetic_hybrid_k5, config: "V2 @v1", errors: 126, reason: "API 429 / 402"}
+  - {run: 20261125-164448_v1-on-synthetic_hybrid_k5, config: "V1 k5 @v1", errors: 72, reason: "API 429 / 402"}
+  - {run: 20261125-164450_v1-on-synthetic_hybrid_k3, config: "V1 k3 @v1.1", errors: 73, reason: "API 429 / 402"}
+  - {run: 20261125-164511_v1-on-synthetic_hybrid_k5, config: "V1 k5 @v1.1", errors: 90, reason: "API 429 / 402"}
+  - {run: 20261125-164530_v1-on-synthetic_dense_k5, config: "V1 Dense k5 @v1.1", errors: 109, reason: "API 429 / 402"}
+  - {run: 20261125-164530_v1-on-synthetic_hybrid_k10, config: "V1 k10 @v1", errors: 108, reason: "API 429 / 402"}
+  - {run: 20261125-164544_v1-on-synthetic_hybrid_k10, config: "V1 k10 @v1.1", errors: 118, reason: "API 429 / 402"}
+  - {run: 20261125-164621_v1-on-synthetic_hybrid_k15, config: "V1 k15 @v1.1", errors: 150, reason: "API 429 / 402"}
+  - {run: 20261125-165001_v2-on-synthetic_hybrid_k5, config: "V2 @v1", errors: 184, reason: "API 402; a second V2 run (@v1.1) started in the same second and crashed on the shared run ID"}
+  # Reruns of 2026-11-25 17:05 that failed because the laptop went to sleep (APIConnectionError);
+  # rerun a second time (deviation recorded in PREREGISTRATION.md).
+  - {run: 20261125-170511_v2-on-synthetic_hybrid_k5, config: "V2 @v1", errors: 17, reason: "rerun; APIConnectionError while the laptop slept"}
+  - {run: 20261125-170540_v2-on-synthetic_hybrid_k5, config: "V2 @v1.1", errors: 17, reason: "rerun; APIConnectionError while the laptop slept"}
+  - {run: 20261125-170914_v1-on-synthetic_dense_k5, config: "V1 Dense k5 @v1.1", errors: 34, reason: "rerun; APIConnectionError while the laptop slept"}

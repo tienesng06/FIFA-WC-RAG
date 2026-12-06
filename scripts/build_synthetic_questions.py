@@ -1,0 +1,237 @@
+"""Synthetic benchmark, step 2: questions from the reviewed fact list (no LLM calls).
+
+Input: ``benchmark/synthetic/facts.json`` (reviewed; schema gold-evidence-2, one fact per item).
+Output, written deterministically from a fixed seed:
+
+* ``benchmark/synthetic/questions.json``: single-fact questions for every fact stated in
+  at least one corpus, plus composite questions that need two facts;
+* ``benchmark/synthetic/gold_evidence.json``: gold-evidence-2 keyed by question ID (the
+  facts each question needs), for ``scripts/resolve_gold.py --evidence``.
+
+Wording is neutral: no infobox label ("Champions", "Runners-up", "Host country",
+"Goals scored", "Top scorer", "Best player", "Best goalkeeper"). Each fact type has two or
+three templates; the template is chosen per question with ``random.Random(f"{seed}:{id}")``,
+so adding or removing a question does not change the others.
+
+Composite questions (two facts each, graded correct only when both are answered):
+
+* ``multi_document``: the same fact type for two tournaments;
+* ``multi_fact``: two fact types for one tournament.
+
+Pairs never share an answer (both parts would be satisfied by one mention). A composite is in
+stratum ``both`` only if both of its facts are; otherwise ``v1.1-only`` (no fact is v1-only).
+
+Example:
+    python -m scripts.build_synthetic_questions
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import random
+import sys
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+SEED = 2026
+DESIGN_VERSION = "synthetic-questions-1"
+FORBIDDEN = ("champions", "runners-up", "host country", "goals scored", "top scorer",
+             "best player", "best goalkeeper")
+
+SINGLE_TEMPLATES = {
+    "champion": [
+        "Which team won the {y} FIFA World Cup?",
+        "Which national team lifted the trophy at the {y} FIFA World Cup?",
+        "Who were the winners of the {y} FIFA World Cup?",
+    ],
+    "host": [
+        "Which country or countries hosted the {y} FIFA World Cup?",
+        "In which country or countries was the {y} FIFA World Cup staged?",
+    ],
+    "runner_up": [
+        "Which team finished second at the {y} FIFA World Cup?",
+        "Which team was beaten in the deciding match of the {y} FIFA World Cup?",
+    ],
+    "final_score": [
+        "What was the score in the final of the {y} FIFA World Cup?",
+        "How did the {y} FIFA World Cup final end? Give the score.",
+        "By what score was the final of the {y} FIFA World Cup decided?",
+    ],
+    "total_goals": [
+        "What was the total number of goals in all matches of the {y} FIFA World Cup?",
+        "How many goals did the {y} FIFA World Cup produce across all of its matches?",
+    ],
+    "golden_ball": [
+        "Who received the Golden Ball at the {y} FIFA World Cup?",
+        "Which player was given the Golden Ball award at the {y} FIFA World Cup?",
+    ],
+    "golden_boot": [
+        "Which player or players received the Golden Boot at the {y} FIFA World Cup?",
+        "Who won the Golden Boot award at the {y} FIFA World Cup?",
+    ],
+    "top_scorer": [
+        "Which player scored the most goals at the {y} FIFA World Cup?",
+        "Who was the leading goalscorer of the {y} FIFA World Cup?",
+    ],
+    "golden_glove": [
+        "Which goalkeeper received the Golden Glove (called the Lev Yashin Award before 2010) at the {y} FIFA World Cup?",
+        "Who won the goalkeeping award of the {y} FIFA World Cup (the Golden Glove, formerly the Lev Yashin Award)?",
+    ],
+}
+
+PAIR_TEMPLATES = {
+    "champion": ["Which teams won the {a} and the {b} FIFA World Cups?",
+                 "Who were the winners of the {a} FIFA World Cup and of the {b} FIFA World Cup?"],
+    "host": ["Which countries hosted the {a} and the {b} FIFA World Cups?",
+             "In which countries were the {a} and the {b} FIFA World Cups staged?"],
+    "runner_up": ["Which teams finished second at the {a} and at the {b} FIFA World Cups?"],
+    "final_score": ["What were the scores in the finals of the {a} and the {b} FIFA World Cups?"],
+    "total_goals": ["What were the total numbers of goals at the {a} and at the {b} FIFA World Cups?"],
+    "golden_ball": ["Who received the Golden Ball at the {a} and at the {b} FIFA World Cups?"],
+    "golden_boot": ["Who received the Golden Boot at the {a} and at the {b} FIFA World Cups?"],
+    "top_scorer": ["Which players scored the most goals at the {a} and at the {b} FIFA World Cups?"],
+    "golden_glove": ["Which goalkeepers received the Golden Glove (formerly the Lev Yashin Award) at the {a} and at the {b} FIFA World Cups?"],
+}
+MULTI_DOCUMENT_QUOTA = {"champion": 3, "host": 3, "runner_up": 2, "final_score": 3, "total_goals": 3,
+                        "golden_ball": 2, "golden_boot": 2, "top_scorer": 1, "golden_glove": 1}
+
+# (first type, second type, template); {y} is the year.
+FACT_PAIRS = [
+    ("host", "champion", "Which country or countries hosted the {y} FIFA World Cup, and which team won it?"),
+    ("champion", "runner_up", "Which team won the {y} FIFA World Cup, and which team finished second?"),
+    ("champion", "final_score", "Which team won the final of the {y} FIFA World Cup, and what was the score?"),
+    ("total_goals", "golden_boot", "How many goals were there in all matches of the {y} FIFA World Cup, and who received the Golden Boot?"),
+    ("total_goals", "top_scorer", "How many goals were there in all matches of the {y} FIFA World Cup, and which player scored the most of them?"),
+    ("champion", "golden_ball", "Which team won the {y} FIFA World Cup, and who received the Golden Ball?"),
+]
+MULTI_FACT_COUNT = 20
+
+
+def _rng(key: str) -> random.Random:
+    return random.Random(f"{SEED}:{key}")
+
+
+def _distinct(f1: dict, f2: dict) -> bool:
+    """No alias of one fact appears among the other's (one mention must not answer both)."""
+    a = {x.casefold() for part in f1["answer_parts"] for x in part}
+    b = {x.casefold() for part in f2["answer_parts"] for x in part}
+    return not (a & b) and not any(x in y or y in x for x in a for y in b)
+
+
+def _gold_fields(facts: list[dict]) -> dict:
+    strata = {f["stratum"] for f in facts}
+    return {
+        "gold_answer": facts[0]["answer"] if len(facts) == 1 else "; ".join(f["fact"] for f in facts),
+        "answer_parts": [part for f in facts for part in f["answer_parts"]],
+        "exclude": sorted({x for f in facts for x in f.get("exclude", [])}),
+        "stratum": "both" if strata == {"both"} else "v1.1-only",
+    }
+
+
+def build(facts_doc: dict) -> tuple[list[dict], dict]:
+    facts = {fid: items[0] for fid, items in facts_doc["items"].items()}
+    usable = {fid: f for fid, f in facts.items() if f["stratum"] != "neither"}
+    if any(f["stratum"] == "v1-only" for f in usable.values()):
+        raise ValueError("v1-only facts need their own stratum rule for composites")
+    questions = []
+    for fid, f in usable.items():
+        templates = SINGLE_TEMPLATES[f["type"]]
+        if f["type"] == "runner_up" and f["year"] == 1950:
+            templates = [t for t in templates if "final" not in t]
+        index = _rng(fid).randrange(len(templates))
+        questions.append({"id": fid, "question": templates[index].format(y=f["year"]),
+                          "question_type": f["type"], "composition": "single", "facts": [fid],
+                          "years": [f["year"]], "template": f"{f['type']}/{index}", **_gold_fields([f])})
+
+    for kind, quota in MULTI_DOCUMENT_QUOTA.items():
+        pool = sorted(fid for fid, f in usable.items() if f["type"] == kind)
+        rng = _rng(f"multi_document:{kind}")
+        chosen: list[tuple[str, str]] = []
+        attempts = 0
+        while len(chosen) < quota:
+            attempts += 1
+            if attempts > 1000:
+                raise ValueError(f"cannot draw {quota} distinct pairs for {kind}")
+            a, b = sorted(rng.sample(pool, 2), key=lambda x: usable[x]["year"])
+            if (a, b) in chosen or not _distinct(usable[a], usable[b]):
+                continue
+            chosen.append((a, b))
+        for a, b in chosen:
+            qid = f"syn_md_{kind}_{usable[a]['year']}_{usable[b]['year']}"
+            templates = PAIR_TEMPLATES[kind]
+            index = _rng(qid).randrange(len(templates))
+            pair = [usable[a], usable[b]]
+            questions.append({"id": qid, "question": templates[index].format(a=pair[0]["year"], b=pair[1]["year"]),
+                              "question_type": "multi_document", "composition": "multi_document",
+                              "facts": [a, b], "years": [p["year"] for p in pair],
+                              "template": f"md_{kind}/{index}", **_gold_fields(pair)})
+
+    years = sorted({f["year"] for f in usable.values()})
+    rng = _rng("multi_fact")
+    options = []
+    for year in years:
+        for first, second, template in FACT_PAIRS:
+            a, b = f"syn_{first}_{year}", f"syn_{second}_{year}"
+            if a in usable and b in usable and _distinct(usable[a], usable[b]):
+                options.append((year, first, second, template))
+    picked_years = rng.sample(sorted({o[0] for o in options}), MULTI_FACT_COUNT)
+    for year in sorted(picked_years):
+        year_options = [o for o in options if o[0] == year]
+        _, first, second, template = year_options[_rng(f"multi_fact:{year}").randrange(len(year_options))]
+        pair = [usable[f"syn_{first}_{year}"], usable[f"syn_{second}_{year}"]]
+        qid = f"syn_mf_{first}_{second}_{year}"
+        questions.append({"id": qid, "question": template.format(y=year), "question_type": "multi_fact",
+                          "composition": "multi_fact", "facts": [f"syn_{first}_{year}", f"syn_{second}_{year}"],
+                          "years": [year], "template": f"mf_{first}_{second}", **_gold_fields(pair)})
+
+    for q in questions:
+        lowered = q["question"].casefold()
+        bad = [term for term in FORBIDDEN if term in lowered]
+        if bad:
+            raise ValueError(f"{q['id']}: template uses an infobox label {bad}")
+
+    evidence = {key: facts_doc[key] for key in ("criterion", "semantics") if key in facts_doc}
+    evidence.update({
+        "schema_version": "gold-evidence-2",
+        "benchmark": "benchmark/synthetic/questions.json",
+        "procedure": "Derived by scripts/build_synthetic_questions.py from benchmark/synthetic/facts.json "
+                     "(reviewed): each question lists the facts it needs, with their quotes unchanged.",
+        "annotator": facts_doc.get("annotator"),
+        "review_status": facts_doc.get("review_status"),
+        "items": {q["id"]: [{k: v for k, v in facts[fid].items() if k != "rejected"} for fid in q["facts"]]
+                  for q in questions},
+    })
+    return questions, evidence
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--facts", default="benchmark/synthetic/facts.json")
+    parser.add_argument("--out-dir", default="benchmark/synthetic")
+    args = parser.parse_args(argv)
+    facts_path = PROJECT_ROOT / args.facts
+    facts_doc = json.loads(facts_path.read_text(encoding="utf-8"))
+    if facts_doc.get("review_status") != "reviewed":
+        raise SystemExit("facts.json is not reviewed")
+    questions, evidence = build(facts_doc)
+    for q in questions:
+        q["design_version"] = DESIGN_VERSION
+        q["facts_sha256"] = hashlib.sha256(facts_path.read_bytes()).hexdigest()
+    out = PROJECT_ROOT / args.out_dir
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "questions.json").write_text(json.dumps(questions, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (out / "gold_evidence.json").write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    counts: dict[str, int] = {}
+    for q in questions:
+        key = f"{q['composition']}/{q['stratum']}"
+        counts[key] = counts.get(key, 0) + 1
+    print(f"{len(questions)} questions -> {out / 'questions.json'}")
+    for key in sorted(counts):
+        print(f"  {key}: {counts[key]}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
