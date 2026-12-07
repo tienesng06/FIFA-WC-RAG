@@ -61,7 +61,7 @@ for every system; multi_fact (two facts of one tournament) is as easy as single.
 | V1 k10 | 0.97 → 0.69, p = 4 × 10⁻⁸ | 0.97 → 0.33, p = 9 × 10⁻²⁶ | 0.69 → 0.33, p = 1 × 10⁻⁵ | 0.97 vs 0.96, n.s. |
 | V2 | 0.93 → 0.87, n.s. (p = 0.71) | 0.93 → 0.38, p = 2 × 10⁻¹⁷ | 0.87 → 0.38, p = 2.5 × 10⁻¹⁰ | 0.93 → 1.00, p = 0.025 |
 
-**Pipeline (V2 vs V1 k10, same passage budget, Holm).** V2 is better on multi_document (0.69 → 0.87, +22/−7,
+**Pipeline (V2 vs V1 k10, passage-budget control, Holm; see Caveats on the budget).** V2 is better on multi_document (0.69 → 0.87, +22/−7,
 p = 0.024). No significant difference on single (0.97 vs 0.93, +2/−8, p = 0.22) or multi_fact (+4/−0, p = 0.22).
 
 **Number of passages (k = 10 vs k = 5, Holm).** k = 10 is better on every composition, and no question goes from
@@ -127,3 +127,25 @@ composite type (e.g. multi_hop 0.07 for every hybrid configuration). The cells a
   0.45 vs 0.44, Dense 0.90 vs 0.90) rather than add new questions.
 - **Power:** a difference of about 15 points is detectable per cell. The primary test's observed 5-point
   difference is below that.
+- **The passage budget of V2 is only approximately equal to k = 10.** k = 10 was fixed before this set because
+  V2 averaged 10.2 merged passages (9.8–10.5 over 3 runs, corpus v1) on the hand-written compositional questions
+  (`outputs/results/week7_v2/repeats/repeats.md`). Here V2's merged evidence (no cap)
+  averages 6.0 passages on single, 9.8 on multi_fact, 11.3 on multi_document and 12.9 on multi_hop questions
+  (range 8–20), because a sub-question identical to the question is dropped and multi-hop questions get more
+  sub-questions. So on single facts V2 sees fewer passages than V1 k10, and on multi-hop more.
+  A post-hoc, retrieval-only check (not pre-registered, computed for the final report) compares,
+  per question, V2's merged evidence with hybrid top-n for the original question, n = V2's own passage count.
+  Share of questions with every needed fact in the evidence (V2 majority over runs vs top-n; exact McNemar,
+  unadjusted):
+
+  | composition (both) | passages | V2 | top-n | V2 only / top-n only | p |
+  |---|---:|---:|---:|---|---:|
+  | single | 6.0 | 0.87 | 0.88 | 2 / 3 | 1.0 |
+  | multi_fact | 9.8 | 0.97 | 0.95 | 5 / 3 | 0.73 |
+  | multi_document | 11.3 | 0.79 | 0.58 | 23 / 6 | 0.002 |
+  | multi_hop | 13.0 | 0.29 | 0.28 | 5 / 4 | 1.0 |
+
+  At equal size, decomposition gathers better evidence for multi-document questions, so V2's gain there is not
+  only a budget effect. For multi-hop questions it gathers no better evidence than plain top-n, which fits the
+  one-shot limit (sub-questions are written before the bridge entity is known); the small, non-significant
+  answer-level difference on multi_hop (0.33 → 0.38) should not be read as an evidence advantage of V2.
