@@ -21,23 +21,25 @@ To regenerate: `python -m scripts.evaluate_synthetic --config configs/eval_synth
 - **Generation:** deepseek-v4-flash, temperature 0, prompt `rag-v1-001`.
 - **Runs:** 3 per configuration, 10 configurations, 30 runs in total.
 - **How to read the numbers:**
-  - *Accuracy* is the mean over the 3 runs. The runs differ by at most 2 points, because retrieval is
-    deterministic.
-  - *Majority* means correct in at least 2 of the 3 runs; the Wilson 95% interval is computed on these labels.
+  - *Accuracy* is the **majority** accuracy: a question counts as correct if it is correct in at least 2 of the
+    3 runs (the pre-registered unit). The Wilson 95% interval is computed on these labels. Mean-over-runs accuracy
+    is in `report.md`. Runs of one configuration differ by at most 6 points per cell (2 of the 36 composite
+    questions) and at most 3 points on single facts, because retrieval is deterministic.
+  - Rates that are not accuracies (evidence coverage, abstention) are means over the 3 runs.
   - Comparisons use the exact McNemar test on the majority labels, with Holm adjustment inside each family.
 - **Scope:** Exp 1 (number of passages) and Exp 2 (retriever) use RAG V1 on corpus v1.1. They reuse the
   hybrid k = 5 and k = 10 configurations from step 3.
 
 ## Main results (stratum `both`: the fact is stated in both corpora)
 
-| Configuration | Single (n = 135) | Majority 95% CI | Composite (n = 36) | Majority 95% CI | Single: all facts in evidence |
+| Configuration | Single (n = 135) | 95% CI | Composite (n = 36) | 95% CI | Single: all facts in evidence |
 |---|---:|---|---:|---|---:|
-| V1 k5 @v1 | 0.67 | 0.58–0.74 | 0.54 | 0.37–0.68 | 0.57 |
-| V1 k5 @v1.1 | **0.89** | 0.82–0.93 | 0.55 | 0.40–0.70 | 0.84 |
-| V1 k10 @v1 | 0.75 | 0.68–0.82 | 0.67 | 0.50–0.80 | 0.66 |
-| V1 k10 @v1.1 | **0.97** | 0.93–0.99 | 0.76 | 0.59–0.86 | 0.96 |
-| V2 @v1 | 0.71 | 0.64–0.79 | 0.64 | 0.48–0.78 | 0.62 |
-| V2 @v1.1 | **0.91** | 0.84–0.94 | **0.92** | 0.78–0.97 | 0.85 |
+| V1 k5 @v1 | 0.67 | 0.58–0.74 | 0.53 | 0.37–0.68 | 0.57 |
+| V1 k5 @v1.1 | **0.89** | 0.82–0.93 | 0.56 | 0.40–0.70 | 0.84 |
+| V1 k10 @v1 | 0.76 | 0.68–0.82 | 0.67 | 0.50–0.80 | 0.66 |
+| V1 k10 @v1.1 | **0.97** | 0.93–0.99 | 0.75 | 0.59–0.86 | 0.96 |
+| V2 @v1 | 0.72 | 0.64–0.79 | 0.64 | 0.48–0.78 | 0.62 |
+| V2 @v1.1 | **0.90** | 0.84–0.94 | **0.92** | 0.78–0.97 | 0.85 |
 
 ### Pre-registered tests
 
@@ -64,7 +66,7 @@ holds for 4 (0.67 → 0.89). Exact McNemar p = 6.0 × 10⁻⁷, so **H1 is suppo
 | k | 3 | 5 | 10 | 15 |
 |---|---:|---:|---:|---:|
 | Single, `both` (135) | 0.78 | 0.89 | 0.97 | **0.99** |
-| Composite, `both` (36) | 0.36 | 0.55 | 0.76 | **0.89** |
+| Composite, `both` (36) | 0.36 | 0.56 | 0.75 | **0.89** |
 | All needed facts in evidence (single) | 0.70 | 0.84 | 0.96 | 0.98 |
 | Abstained (single) | 0.22 | 0.11 | 0.03 | 0.01 |
 
@@ -88,7 +90,7 @@ monotonically.
 | | BM25 | Dense | Hybrid |
 |---|---:|---:|---:|
 | Single, `both` (135) | 0.44 | 0.90 | 0.89 |
-| Composite, `both` (36) | 0.19 | 0.56 | 0.55 |
+| Composite, `both` (36) | 0.19 | 0.56 | 0.56 |
 | All needed facts in evidence (single) | 0.40 | 0.87 | 0.84 |
 | Abstained (single) | 0.54 | 0.10 | 0.11 |
 
@@ -103,19 +105,19 @@ monotonically.
 - **Hybrid sits in between:** it misses 21 questions, with 52% of passages from the right article.
 - **This confirms the retrieval-only corpus study:** BM25 0.67 vs Hybrid 0.93 at k = 5 on benchmark V1.
 
-## By question type (single facts in `both`, mean over runs)
+## By question type (single facts in `both`, majority accuracy)
 
 | Type (n) | V1 k5 @v1 | V1 k5 @v1.1 | V1 k10 @v1.1 | V2 @v1.1 | BM25 k5 @v1.1 | Dense k5 @v1.1 |
 |---|---:|---:|---:|---:|---:|---:|
-| champion (22) | 0.86 | 0.95 | 0.92 | 0.95 | 0.76 | 0.77 |
+| champion (22) | 0.86 | 0.95 | 0.95 | 0.95 | 0.77 | 0.77 |
 | host (22) | 1.00 | 1.00 | 1.00 | 1.00 | 0.64 | 0.86 |
-| runner-up (20) | 0.90 | 0.95 | 0.95 | 0.97 | 0.35 | 0.80 |
-| final score (21) | 0.71 | 0.90 | 1.00 | 0.95 | 0.49 | 0.90 |
+| runner-up (20) | 0.90 | 0.95 | 0.95 | 0.95 | 0.35 | 0.80 |
+| final score (21) | 0.71 | 0.90 | 1.00 | 0.95 | 0.48 | 0.90 |
 | total goals (22) | **0.18** | 0.73 | 0.95 | 0.77 | **0.00** | 1.00 |
 | Golden Boot 1982+ (11) | 0.36 | 0.91 | 1.00 | 0.91 | 0.45 | 1.00 |
 | top scorer pre-1982 (10) | 0.50 | 0.70 | 1.00 | 0.70 | 0.30 | 1.00 |
 | Golden Ball (4) | 0.25 | 1.00 | 1.00 | 1.00 | 0.50 | 1.00 |
-| Golden Glove (3) | 0.67 | 0.67 | 0.67 | 0.78 | 0.67 | 1.00 |
+| Golden Glove (3) | 0.67 | 0.67 | 0.67 | 0.67 | 0.67 | 1.00 |
 
 - **The corpus gain is concentrated in statistics and awards.** Total goals rise from 0.18 to 0.73, and Golden
   Boot from 0.36 to 0.91.
