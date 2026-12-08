@@ -1,41 +1,30 @@
-# ── Corpus collection ──────────────────────────────────────
-wikipedia
-beautifulsoup4
-requests
+# Python 3.10. Versions are taken from the environment used to prepare the repository;
+# they may differ from the one used for the experiments (not recorded).
 
-# ── Text processing / chunking ─────────────────────────────
-nltk
-tiktoken
+# ── Corpus collection ──────────────────────────────────────
+beautifulsoup4==4.15.0
+requests==2.34.2
+
+# ── Chunking ───────────────────────────────────────────────
+tiktoken==0.14.0
 
 # ── Sparse retrieval ───────────────────────────────────────
 rank-bm25==0.2.2
 
 # ── Dense retrieval ────────────────────────────────────────
-sentence-transformers
-faiss-cpu          # swap for faiss-gpu if available
-# chromadb         # alternative vector store
-# qdrant-client    # alternative vector store
+sentence-transformers==6.1.0
+torch==2.14.1
+faiss-cpu==1.15.1
+numpy==2.2.6
 
 # ── LLM / generation ──────────────────────────────────────
-openai
-# transformers     # if using open-weight models
-# accelerate
+openai==3.41.0
+python-dotenv==1.2.4
 
 # ── Evaluation ────────────────────────────────────────────
-ragas
-datasets
-rouge-score
-nltk
+scipy==1.15.3
 
-# ── Experiment tracking ────────────────────────────────────
-# wandb
-# mlflow
-
-# ── Utilities ─────────────────────────────────────────────
-pydantic
-pyyaml
-python-dotenv
-tqdm
-pandas
-numpy
-pytest
+# ── Utilities / tests ─────────────────────────────────────
+PyYAML==6.0.3
+pytest==9.1.1
+httpx==0.28.1

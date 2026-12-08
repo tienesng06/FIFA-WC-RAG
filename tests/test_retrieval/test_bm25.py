@@ -98,11 +98,6 @@ def test_load_rejects_different_corpus_version(retriever, tmp_path):
         BM25Retriever.load(tmp_path, corpus_version="v1.1")
 
 
-def test_load_rejects_different_corpus_version(retriever, tmp_path):
-    retriever.save(tmp_path)
-    with pytest.raises(ValueError, match="corpus_version mismatch"):
-        BM25Retriever.load(tmp_path, corpus_version="v1.1")
-
 def test_real_corpus_five_queries():
     root = Path(__file__).resolve().parents[2]
 

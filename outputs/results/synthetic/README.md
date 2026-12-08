@@ -102,7 +102,7 @@ monotonically.
   Awards or Broadcasting sections, which share every query word except the year.
 - **Dense misses for a different reason.** It misses 17 questions, and 93% of its passages on those come from the
   right article: it finds the tournament but not the passage that states the fact.
-- **Hybrid sits in between:** it misses 21 questions, with 52% of passages from the right article.
+- **Hybrid sits in between:** it misses 22 questions, with 57% of passages from the right article.
 - **This confirms the retrieval-only corpus study:** BM25 0.67 vs Hybrid 0.93 at k = 5 on benchmark V1.
 
 ## By question type (single facts in `both`, majority accuracy)

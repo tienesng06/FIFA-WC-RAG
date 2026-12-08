@@ -1,3 +1,3 @@
 """
-retrieval — Phase 3: Retrieval baselines (BM25, Dense, Hybrid, Reranker).
+retrieval — Phase 3: Retrieval baselines (BM25, Dense, Hybrid).
 """
