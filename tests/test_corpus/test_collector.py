@@ -1,8 +1,7 @@
 import json
-from pathlib import Path
 from unittest.mock import Mock
 
-from src.corpus.collector import TxtFileLoader, WikipediaLoader, canonical_doc_id
+from src.corpus.collector import WikipediaLoader, canonical_doc_id
 from src.utils.io_utils import corpus_paths
 
 

@@ -1,127 +1,154 @@
 # Evaluating Retrieval-Augmented Generation for FIFA World Cup Question Answering
 
-> A Citation-Aware RAG System for FIFA World Cup Question Answering
+An empirical study of how retrieval-augmented generation (RAG) behaves as question complexity increases.
+The questions are about the FIFA World Cups from 1930 to 2026 and are answered from a fixed corpus of
+Wikipedia tournament articles. The repository holds the code, configurations, question sets and per-question
+results behind the final report, which is distributed separately as a PDF.
 
-## Overview
+## What is and is not in this repository
 
-This project designs, implements, and systematically evaluates a Retrieval-Augmented Generation (RAG) system that answers natural-language questions about FIFA World Cup history using a fixed Wikipedia-based knowledge corpus.
+Included:
 
-## Research Questions
+- code for corpus construction, retrieval (BM25, dense, hybrid), the RAG pipelines (RAG-V1 and RAG-V2 with
+  query decomposition) and evaluation;
+- the configuration files of every run;
+- the four question sets with fact-level gold evidence and annotations (`benchmark/`);
+- the per-question grades and the metrics of every run (`outputs/results/`).
 
-- **RQ1**: How accurately can a standard RAG pipeline answer single-fact questions?
-- **RQ2**: How does performance change for multi-passage questions?
-- **RQ3**: Which retrieval strategy provides the best trade-off (BM25 vs Dense vs Hybrid)?
-- **RQ4**: How strongly is retrieval quality related to answer and citation correctness?
+**Not included:** the corpus text (`data/`) and the raw prediction files (`outputs/predictions/`, which hold
+the retrieved passages, prompts and raw model responses). Both are in `.gitignore`. The corpora can be rebuilt
+from their sources (see below), but not guaranteed identically.
 
-## Corpus Strategy
-
-| Version | Data source | Purpose |
-|---------|-------------|---------|
-| **V1** | [Kaggle — FIFA World Cup Wikipedia Dataset](https://www.kaggle.com/datasets/ds22f1001123/fifa-world-cup-wikipedia-dataset) | 22 `.txt` files (1930–2026), pre-cleaned, base corpus for pipeline development & evaluation |
-| **V1.1** | Kaggle + Wikipedia crawl | Expand coverage, measure corpus-quality impact using the same V1 pipeline |
-| **V1.2** *(optional)* | + World Cup-related websites | Test robustness with heterogeneous data sources |
-
-## Project Structure
+## Repository layout
 
 ```
 .
-├── data/                    # Data storage (gitignored large files)
-│   ├── raw/                 # Kaggle dataset — 22 .txt files (one per tournament)
-│   ├── processed/           # Cleaned and chunked passages (JSONL)
-│   └── indices/             # Built retrieval indices
-│       ├── bm25/
-│       └── dense/
-├── src/                     # Core source code (Python package)
-│   ├── corpus/              # Phase 1: Corpus loading, cleaning, chunking
-│   │   ├── collector.py     # BaseLoader + TxtFileLoader (V1); WikipediaLoader (V1.1)
-│   │   ├── cleaner.py       # Text normalisation
-│   │   └── chunker.py       # Token-level chunking with metadata
-│   ├── retrieval/           # Phase 3: Retrieval baselines
-│   │   ├── bm25_retriever.py
-│   │   ├── dense_retriever.py
-│   │   ├── hybrid_retriever.py
-│   │   └── reranker.py
-│   ├── generation/          # Phase 4 & 7: RAG V1 and V2
-│   │   ├── rag_pipeline.py     # RAG V1 — basic single-hop pipeline
-│   │   └── rag_pipeline_v2.py  # RAG V2 — query decomposition / multi-hop
-│   ├── evaluation/          # Phase 5 & 8: Evaluation metrics
-│   │   ├── retrieval_metrics.py  # Recall@k, MRR
-│   │   ├── answer_metrics.py     # Exact Match, Token F1
-│   │   ├── citation_metrics.py   # Citation precision & recall
-│   │   └── error_analysis.py     # Failure taxonomy
-│   └── utils/               # Shared utilities
-├── benchmark/               # Phase 2: QA benchmark
-│   ├── v1/                  # ~30 single-fact questions
-│   └── v2/                  # ~20 multi-hop / compositional questions
-├── scripts/                 # Runnable entry-point scripts
-│   ├── build_corpus.py      # Phase 1: load → clean → chunk
-│   ├── build_index.py       # Phase 3: build BM25 / dense index
-│   ├── run_rag.py           # Phase 4 & 7: run pipeline on benchmark
-│   ├── evaluate.py          # Phase 5: V1 metrics
-│   └── evaluate_v2.py       # Phase 8: V1 vs V2 on benchmark V2 (all-support)
-├── configs/                 # YAML configuration files
-│   ├── corpus.yaml
-│   ├── retrieval.yaml
-│   ├── rag_v1.yaml
-│   ├── rag_v2.yaml
-│   └── eval.yaml
-├── experiments/             # Experiment tracking and results
-├── outputs/                 # System outputs
-│   ├── predictions/
-│   ├── results/
-│   └── logs/
-├── notebooks/               # Exploratory / analysis notebooks
-└── tests/                   # Unit and integration tests
+├── src/
+│   ├── corpus/        # loading, Wikipedia HTML conversion (wiki_html.py), cleaning, chunking
+│   ├── retrieval/     # BM25, dense (FAISS), hybrid retrievers
+│   ├── generation/    # prompt builder, generator, query decomposer, RAG-V1 and RAG-V2 pipelines
+│   ├── evaluation/    # retrieval/answer/citation metrics, rule-based answer grader, error analysis
+│   └── utils/
+├── scripts/           # entry points: build corpus/index, run RAG, score runs, resolve gold
+├── experiments/       # k-ablation summary
+├── configs/           # YAML configs for corpora, retrieval, pipelines and each evaluation
+├── manifests/         # corpus manifests (v1.1: Wikipedia revision IDs and content hashes)
+├── benchmark/         # question sets, gold evidence, annotations, pre-registrations
+├── outputs/results/   # metrics and per-question grades of every run
+├── tests/
+├── PLAN.md            # project plan (working document)
+└── project_0.md       # project brief
 ```
 
-## Setup
+## Question sets
+
+| Set (report name) | Folder | Questions | Content |
+|---|---|---:|---|
+| HW1 | `benchmark/v1/` | 30 | hand-written single-fact questions |
+| HW2 | `benchmark/v2/` | 20 | hand-written multi-passage questions: comparison, aggregation, multi-document, multi-hop |
+| Syn1 | `benchmark/synthetic/` | 188 | template questions: single fact, multi-fact, multi-document |
+| Syn2 | `benchmark/synthetic_v2/` | 448 | Syn1 design plus multi-hop questions |
+
+- Fact-level gold evidence: `benchmark/annotations/gold_evidence/{v1,v2}.json` for HW1/HW2 and
+  `benchmark/synthetic*/gold_evidence.json` for Syn1/Syn2.
+- Gold resolved to the passages of each corpus: `benchmark/resolved/<corpus>/<set>/questions.json`.
+- Pre-registrations of the synthetic sets: `benchmark/synthetic*/PREREGISTRATION.md`.
+  The local Syn1 run manifests and `outputs/results/synthetic/README.md` cite commit `704614f`. After a rebase and
+  the removal of commit-message trailers, the public commit is `ff10df0`, with identical pre-registered files. Its
+  commit date (2026-12-06) is later than the runs; its author date (2026-11-25) is the original one.
+- Other annotations (citation labels, error analysis, grader audits): `benchmark/annotations/`.
+
+## Results
+
+Each folder under `outputs/results/` has a `report.md` or `README.md` that describes it. Folder names follow
+the project timeline.
+
+| Folder | Content |
+|---|---|
+| `retrieval/` | retrieval-only Recall@k, all-support@k and MRR for every set × corpus × retriever (no LLM) |
+| `synthetic/`, `synthetic_v2/` | Syn1 and Syn2 runs: `metrics.json`, `per_question.jsonl` (one grade per run × question), `report.md` |
+| `corpus_v1_1/` | corpus v1 vs v1.1: audit of structured facts, evidence coverage, RAG repeats on HW1 and HW2 |
+| `week5_v1_metrics/`, `week5_v1_error_analysis/` | HW1 on corpus v1: answer and citation metrics, error analysis |
+| `v1_hybrid_ablation/` | HW1 with the hybrid retriever: metrics and citation metrics |
+| `week7_v2/` | HW2: RAG-V1 vs RAG-V2, including repeat runs |
+| `week8_k_ablation/` | number of retrieved passages (k), from the HW2 repeat runs |
+
+## Installation
+
+Python 3.10.
 
 ```bash
-# 1. Clone repo
 git clone https://github.com/tienesng06/FIFA-WC-RAG.git
 cd FIFA-WC-RAG
-
-# 2. Install dependencies
+python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-
-# 3. Download the Kaggle dataset
-#    https://www.kaggle.com/datasets/ds22f1001123/fifa-world-cup-wikipedia-dataset
-#    Place the extracted .txt files into:  data/raw/
+pytest
 ```
 
-## Usage
+Package versions in `requirements.txt` are taken from the environment used to prepare the repository and may
+differ from the one used for the experiments. The dense retriever downloads `all-MiniLM-L6-v2` from Hugging Face
+on first use. Only running the RAG pipelines needs an API key (`OPENAI_API_KEY` or `DEEPSEEK_API_KEY`, see
+`configs/rag_v1.yaml`); building, retrieval-only evaluation and scoring do not.
+
+## Rebuilding the corpora
+
+`data/` is not in the repository, so both corpora must be rebuilt before any retrieval.
+
+> **Not re-run during the repository cleanup:** the `build_corpus` and `build_index` commands below. Only their
+> `--help` was checked; the results in `outputs/results/` were checked against the existing local corpora and indices.
+
+**Corpus v1** comes from the Kaggle
+[FIFA World Cup Wikipedia dataset](https://www.kaggle.com/datasets/ds22f1001123/fifa-world-cup-wikipedia-dataset).
+Put its `.txt` files in `data/raw/kaggle/`, then:
 
 ```bash
-# 1. Parse and chunk the corpus (reads from data/raw/)
-python scripts/build_corpus.py --config configs/corpus.yaml
-#    corpus v1.1: same 23 articles from Wikipedia HTML (tables, infobox, match boxes kept),
-#    sentence-aware chunks with a "<title> — <section>" header; then build indices with --corpus-version v1.1
-python scripts/build_corpus.py --config configs/corpus_v1_1.yaml
-python -m scripts.compare_corpus_coverage --corpora v1 v1.1   # answer-fact coverage, no LLM calls
-python -m scripts.audit_corpus --corpus-version v1.1             # consistency audit of structured facts
-
-# 2. Build retrieval indices
-python scripts/build_index.py --method bm25  --config configs/retrieval.yaml
-python scripts/build_index.py --method dense --config configs/retrieval.yaml
-
-# 3. Run RAG V1 (benchmark V1)
-python -m scripts.run_rag --retriever bm25 --model dsv4flash
-
-# 4. Run RAG V2 (multi-hop): V1-on-V2 baseline, then V2-on-V2
-#    configs/rag_v2.yaml is layered over configs/rag_v1.yaml
-python -m scripts.run_rag --pipeline v1 --benchmark benchmark/v2/questions.json --retriever hybrid --model dsv4flash
-python -m scripts.run_rag --pipeline v2
-#    add --dry-run to check retrieval/prompts without calling an LLM
-
-# 5. Evaluate
-python scripts/evaluate.py --config configs/eval.yaml
-python -m scripts.evaluate_v2 --config configs/eval_v2.yaml   # V1 vs V2 on benchmark V2
+python -m scripts.build_corpus --config configs/corpus.yaml
 ```
 
-## Implementation Plan
+**Corpus v1.1** is a snapshot of the same 23 English Wikipedia tournament articles, fetched as rendered HTML in
+November 2026. `configs/corpus_v1_1.yaml` reads that snapshot from `snapshot_dir` (`data/raw/wikipedia/2026-11-17`),
+which is not included. To fetch the articles again, copy the config, set `snapshot_dir: null` in the copy, and run:
 
-See [`PLAN.md`](PLAN.md) for the full 9-week sprint plan, task assignments, milestones, and corpus strategy.
+```bash
+python -m scripts.build_corpus --config <your copy of configs/corpus_v1_1.yaml>
+```
 
-## References
+Fetching again returns the current revisions, which are newer than the snapshot, so the corpus and therefore the
+results may differ. `manifests/corpus_v1.1_sources.json` lists the revision ID and content SHA-256 of every page
+in the original snapshot, so a difference can be detected. The gold in `benchmark/resolved/` refers to the chunk
+IDs of the original corpora; for a different corpus, re-resolve it into a new folder with
+`python -m scripts.resolve_gold` (see `--help`).
 
-See [`project_0.md`](project_0.md) for the full project guide and academic references.
+Then build the indices for each corpus:
+
+```bash
+for v in v1 v1.1; do
+  python -m scripts.build_index --method bm25  --corpus-version $v
+  python -m scripts.build_index --method dense --corpus-version $v
+done
+```
+
+## Retrieval-only evaluation
+
+Retrieval is deterministic and needs no LLM. With both corpora and their indices built:
+
+```bash
+python -m scripts.evaluate_retrieval --output-dir /tmp/retrieval_check
+```
+
+and compare with `outputs/results/retrieval/`. The default `--output-dir` is `outputs/results/retrieval`, which
+overwrites the committed results.
+
+## Running and scoring RAG
+
+`python -m scripts.run_rag --help` lists the options (pipeline, benchmark, retriever, k, corpus version,
+`--dry-run` to check retrieval and prompts without calling an LLM). Runs are written to `outputs/predictions/`.
+`run_rag` was not re-run during the repository cleanup (it calls the LLM API).
+Runs are scored without LLM calls, for example `python -m scripts.evaluate_synthetic --config configs/eval_synthetic.yaml`;
+the `output_dir` in each `configs/eval*.yaml` is where the results are written.
+
+## Licence
+
+The code is released under the MIT License (`LICENSE`). The Wikipedia quotes under `benchmark/` (gold evidence
+and annotations) come from English Wikipedia and are licensed under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
