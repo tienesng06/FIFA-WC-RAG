@@ -73,6 +73,8 @@ the project timeline.
 | `week7_v2/` | HW2: RAG-V1 vs RAG-V2, including repeat runs |
 | `week8_k_ablation/` | number of retrieved passages (k), from the HW2 repeat runs |
 
+Note: `week7_v2/` and `week8_k_ablation/` score evidence against the earlier passage-level gold, while the report and `corpus_v1_1/` use fact-level gold: for the same HW2 runs on corpus v1, "questions with all required evidence" goes from 25% to 35% (k = 5 → 10) with passage-level gold and from 0.40 to 0.60 with fact-level gold; the answer counts are identical (29/60 → 34/60 correct).
+
 ## Installation
 
 Python 3.10.
