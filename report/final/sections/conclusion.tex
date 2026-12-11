@@ -1,0 +1,23 @@
+% Limitations and Conclusion merged (shortening pass 2026-12-07; long version in report/final_long/).
+% Numbers: NUMBERS.md sections 2-3.
+\section{Limitations and Conclusion}\label{sec:limits}
+
+\paragraph{Questions.}
+Most conclusions rest on template questions. Their composite types are conjunctions of facts; only HW2 has comparison and aggregation questions, five of each. The multi-hop type uses one kind of bridge, and its 100 questions cover only 19 target tournaments, so they are not independent and their confidence intervals are likely too narrow. The hand-written sets are small (30 and 20 questions); they were written against corpus v1, and one HW2 question is ambiguous (``World Cup finals'' can mean the tournaments or the final matches).
+
+\paragraph{Generator.}
+Every answer comes from one generator with one prompt, so the finding that the generator is not the bottleneck may not hold for weaker models or for prompts that discourage abstention. Three runs limit, but do not remove, run-to-run variation (Sect.~\ref{sec:res-pipeline}).
+
+\paragraph{Corpus and retrieval.}
+The two corpus versions differ in content and chunking at once, so the corpus effect is their combined effect. Corpus v1.1 also adds its own ranking errors: a line for the third-place match can outrank the final, and chunks on host selection can outrank the statement of the host. We did not measure the effect of chunk size, nor citation quality on corpus v1.1 or on the template sets.
+The dense model reads only the start of long chunks (Sect.~\ref{sec:sys-retrievers}), and we did not measure how many misses this causes. RAG-V1 with $k=10$ matches the passage budget of RAG-V2 only approximately (Sect.~\ref{sec:sys-v2}). We did not run a reranker or iterative retrieval.
+
+\paragraph{Evaluation.}
+The grader counts a hedged answer that names the right and a wrong entity as correct; the audits found no such case, but the Syn2 sample is mostly abstentions. The gold evidence accepts only explicit statements, so evidence coverage can miss passages that do support a fact. A language model drafted the manual labels and one author reviewed them; apart from a small pilot, we did not measure inter-annotator agreement.
+
+\paragraph{Conclusion.}
+We studied how RAG behaves as questions become more complex, on a small World Cup corpus in which every needed fact is annotated. Standard RAG answers questions about one tournament reliably: with ten hybrid-retrieved passages on corpus v1.1, RAG-V1 answers 0.97 of the single-fact and 0.96 of the multi-fact questions of Syn2 (RQ1). Accuracy drops when the facts belong to different tournaments (0.69) and drops most when the second tournament must be found through a first fact (0.33) (RQ2).
+
+Retrieval, not generation, is the main source of error (RQ4). With every needed fact in the evidence, 0.96 to 1.00 of the answers are correct in every template configuration; with a fact missing, the generator mostly abstains. More passages, corpus v1.1, and dense or hybrid instead of BM25 retrieval all make the evidence complete more often, and accuracy follows. Dense retrieval alone cannot be distinguished from hybrid retrieval in answer accuracy, while BM25 alone is far weaker (RQ3). A correct answer is not always correctly cited: on HW2 with corpus v1, 8 of 10, 11 of 12 and 9 of 11 correct answers are fully supported in the three labelled runs.
+
+Decomposition helps when a question names several tournaments (multi-document 0.87 vs 0.69), but our main Syn2 hypothesis, that it improves multi-hop accuracy, is not supported (0.38 vs 0.33 of the 86 multi-hop questions with facts in both corpora, $+11/{-}6$, $p=0.332$). It finds the bridge fact but often misses the facts of the second hop. Iterative retrieval, which reads the bridge fact before it writes the second-hop query, targets this failure. The findings on the generator and on citations should also be tested with other generators and with citation labels on corpus v1.1.

@@ -1,0 +1,81 @@
+% macros.tex -- final report, FIFA World Cup RAG course project.
+% LaTeX setup reused from the LNCS layout template (manuscript/paper71); content is new.
+
+% --- Force hyperref options before any package loads it ---
+\PassOptionsToPackage{colorlinks=true,citecolor=blue,linkcolor=black,urlcolor=blue}{hyperref}
+
+% --- Encoding & fonts ---
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+
+% --- Math ---
+\usepackage{amsmath,amssymb}
+
+% --- Graphics ---
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{wrapfig}
+
+% --- Tables ---
+\usepackage{booktabs}
+\usepackage{colortbl}
+
+% --- Colors (Okabe-Ito palette, colour-blind safe) ---
+\usepackage{xcolor}
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiOrange}{HTML}{E69F00}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiVermillion}{HTML}{D55E00}
+\definecolor{neutralGray}{HTML}{666666}
+\definecolor{rowhl}{HTML}{DCECF6}   % light blue highlight for a reference row
+
+% --- Plots (figures are drawn from CSV files in figures/) ---
+\usepackage{pgfplots,pgfplotstable}
+\pgfplotsset{compat=1.16}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{positioning,arrows.meta,fit}
+
+% --- Hyperlinks ---
+\usepackage{hyperref}
+\hypersetup{
+  pdftitle={Evaluating Retrieval-Augmented Generation for FIFA World Cup Question Answering},
+  pdfauthor={Nguyen Tien Anh, Nguyen Quoc Nam Khanh},
+  pdfkeywords={retrieval-augmented generation; question complexity; multi-hop question answering;
+               retrieval evaluation; citation evaluation}}
+
+% --- URL style ---
+\urlstyle{rm}
+
+% --- Shorthands ---
+\newcommand{\etal}{\textit{et~al.}}
+\newcommand{\eg}{\textit{e.g.},\ }
+\newcommand{\ie}{\textit{i.e.},\ }
+% Visible marker for a reference not yet verified (Task 6 replaces each with \cite).
+\newcommand{\citeneeded}[1]{\textcolor{oiVermillion}{[cite: #1]}}
+
+% --- Float spacing: standard LNCS range ---
+\setlength{\textfloatsep}{14pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{0pt}
+
+% --- Section spacing: moderately tighter than LNCS defaults ---
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-13\p@ \@plus -3\p@ \@minus -3\p@}%
+  {7\p@ \@plus 3\p@ \@minus 3\p@}%
+  {\normalfont\large\bfseries\boldmath\rightskip=\z@ \@plus 8em\pretolerance=10000}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-13\p@ \@plus -3\p@ \@minus -3\p@}%
+  {5\p@ \@plus 3\p@ \@minus 3\p@}%
+  {\normalfont\normalsize\bfseries\boldmath\rightskip=\z@ \@plus 8em\pretolerance=10000}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {-8\p@ \@plus -3\p@ \@minus -3\p@}%
+  {-0.5em \@plus -0.22em \@minus -0.1em}%
+  {\normalfont\normalsize\itshape}}
+\makeatother
+% Page numbers are kept (course report, not a camera-ready submission).
+
+% --- Cover page (sections/title.tex) ---
+\usepackage{tabularx}
+\usetikzlibrary{calc}

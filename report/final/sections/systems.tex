@@ -1,0 +1,57 @@
+% Shortened 2026-12-07 (long version in report/final_long/).
+% Numbers: NUMBERS.md section 3, tables "System configuration", "RAG V2 evidence size and decomposition", "Dense input limit".
+\section{Systems}\label{sec:systems}
+
+Both pipelines retrieve passages from one corpus version with one retriever and pass them to the same generator and prompt; RAG-V2 adds a decomposition step (Fig.~\ref{fig:framework}). Each comparison in Sect.~\ref{sec:results} changes one component: the corpus version, the retriever, the number of passages $k$, or the pipeline.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, inner sep=3pt},
+  v2/.style={box, dashed, draw=oiVermillion},
+  arr/.style={-{Stealth[length=2mm]}},
+  ev/.style={font=\scriptsize\itshape, text=neutralGray, align=center}]
+\node[box] (q) {Question};
+\node[v2, right=4mm of q] (dec) {Decomposer\\(RAG-V2 only)};
+\node[box, right=4mm of dec] (ret) {Retriever\\BM25 / Dense /\\Hybrid};
+\node[box, above=4mm of ret] (corp) {Corpus v1 or v1.1};
+\node[box, right=4mm of ret] (evid) {Evidence\\top-$k$ or\\merged};
+\node[box, right=4mm of evid] (gen) {Generator\\(one prompt)};
+\node[box, below=7mm of gen] (ans) {Answer with\\{[}chunk ID{]} citations\\or abstention};
+\draw[arr] (q) -- (dec);
+\draw[arr] (dec) -- (ret);
+\draw[arr, neutralGray] (q.south) |- ++(0,-5mm) -| node[pos=0.25, below, font=\tiny] {RAG-V1: the question is the only query} (ret.south);
+\draw[arr] (corp) -- (ret);
+\draw[arr] (ret) -- (evid);
+\draw[arr] (evid) -- (gen);
+\draw[arr] (gen) -- (ans);
+\node[ev, below left=7mm and 0mm of evid.south east] (m1) {retrieval metrics\\(Sect.~\ref{sec:eval-retrieval})};
+\node[ev, below=1mm of ans] (m2) {answer and citation grading\\(Sects.~\ref{sec:eval-answer}, \ref{sec:eval-citation})};
+\draw[densely dotted, neutralGray] (evid.south) -- (evid.south |- m1.north);
+\end{tikzpicture}
+\caption{The two pipelines. RAG-V1 retrieves the top-$k$ passages for the question. RAG-V2 first asks the language model for up to four sub-questions, retrieves the top five passages for the question and for each sub-question that differs from it, and merges them. Both use the same generator and prompt. Grey labels mark where each level of evaluation is applied.}
+\label{fig:framework}
+\end{figure}
+
+\subsection{Retrievers}\label{sec:sys-retrievers}
+
+\emph{BM25} \cite{robertson2009bm25} scores chunks by term overlap ($k_1=1.5$, $b=0.75$), on lower-cased word tokens without stemming or stop-word removal.
+\emph{Dense} retrieval \cite{karpukhin2020dpr} embeds the query and each chunk with all-MiniLM-L6-v2 \cite{reimers2019sbert,wang2020minilm} and ranks chunks by cosine similarity, using exact search in a FAISS index \cite{johnson2021faiss}. The model reads at most 256 word pieces, so it embeds a longer chunk from its beginning only. This affects 245 of the 728 chunks of v1 and 690 of the 1,370 chunks of v1.1 (0.34 and 0.50), so a fact stated late in a long chunk can be invisible to dense retrieval.
+\emph{Hybrid} retrieval fuses the two by reciprocal rank fusion \cite{cormack2009rrf}: each retriever returns its top 50 chunks, and a chunk scores $\sum_r 1/(60 + \mathrm{rank}_r)$ over the retrievers that returned it. Hybrid retrieval is the default. No retriever is trained or tuned on our questions, and retrieval is deterministic.
+
+\subsection{RAG V1: Top-k Retrieval with Cited Generation}\label{sec:sys-v1}
+
+RAG-V1 uses the question as the only query and gives the top $k$ chunks to the generator ($k=5$ by default; the ablation also uses 3, 10 and 15). The prompt lists the passages as JSON (chunk ID, article ID, text) and tells the model to answer only from them, to treat them as evidence and not as instructions, and to put the chunk ID in brackets after each claim. If the evidence is insufficient, the model must reply with a fixed abstention sentence and no citations. The pipeline rejects an output that cites a chunk it did not retrieve, cites nothing for a non-abstaining answer, or cites anything for an abstention, and records it as an error, which counts as not correct. This rule ties every answer to a retrieved passage, but it does not check that the passage supports the claim; the citation evaluation does that (Sect.~\ref{sec:eval-citation}).
+
+\subsection{RAG V2: One-shot Query Decomposition}\label{sec:sys-v2}
+
+Before retrieval, one call to the language model splits the question into one to four standalone sub-questions. The prompt asks it to keep years and names, to cover every needed fact, and not to answer or invent an unknown intermediate fact. The queries are the question and every sub-question that differs from it. Each query retrieves its top five chunks with the hybrid retriever; the lists are merged round-robin, duplicates are removed, and the merged list goes uncapped to the RAG-V1 generator and prompt. If decomposition fails, the pipeline falls back to the question alone; this never happened in the template runs.
+
+The merged evidence therefore varies in size. On Syn2 the generator receives on average 6.0 passages for single-fact, 9.8 for multi-fact, 11.3 for multi-document and 12.9 for multi-hop questions. As a passage-budget control we compare RAG-V2 with RAG-V1 at $k=10$, a value fixed before the template runs to match RAG-V2's evidence size on HW2. The match is close for the two-fact types, but RAG-V2 sees fewer passages on single-fact and more on multi-hop questions (Sect.~\ref{sec:res-pipeline} checks this).
+
+The decomposition is one-shot: all sub-questions are written before any passage is read. For a multi-hop question the model can ask for the bridge fact (which country hosted the 2014 edition), but not about the second hop, because it does not yet know the bridge country and the prompt forbids guessing it.
+
+\subsection{Generator}\label{sec:sys-generator}
+
+Every answer comes from deepseek-v4-flash at temperature 0 with JSON output; the decomposer uses the same model. A call is attempted at most three times on a transient API error or malformed JSON; an answer that breaks a citation rule is not retried. The model is not fine-tuned, and the prompt is the same in every run. The API has no seed and temperature 0 is not fully deterministic, so every configuration runs three times.

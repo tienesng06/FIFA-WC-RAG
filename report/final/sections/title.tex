@@ -1,0 +1,60 @@
+% Cover page and table of contents. Needs in the preamble: fix-cm, \usetikzlibrary{calc}.
+% The cover is drawn with TikZ relative to the physical page, so it is centred on the page,
+% not on the LNCS text block (4.1 cm top margin, 6.3 cm bottom margin).
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+    % Page border (needs two compilations: remember picture)
+    \draw[line width=3pt, rounded corners=15pt, blue]
+        ($(current page.north west)+(0.5cm,-0.5cm)$) rectangle ($(current page.south east)+(-0.5cm,0.5cm)$);
+    \draw[line width=0.2pt, rounded corners=15pt, blue]
+        ($(current page.north west)+(0.8cm,-0.8cm)$) rectangle ($(current page.south east)+(-0.8cm,0.8cm)$);
+
+    % Main block, centred on the page (raise or lower it with the second coordinate)
+    \node[anchor=center] at ($(current page.center)+(0,1cm)$) {%
+    \begin{minipage}{14cm}
+    \centering
+    {\fontsize{12pt}{14pt}\selectfont\bfseries
+    VIETNAM NATIONAL UNIVERSITY, HO CHI MINH CITY\\[3mm]
+    HO CHI MINH CITY UNIVERSITY OF TECHNOLOGY\\[3mm]
+    Faculty of Computer Science and Engineering\par}
+
+    \vspace{10mm}
+    \IfFileExists{HCMUT_logo.png}{\includegraphics[width=5cm]{HCMUT_logo.png}}{\fbox{\parbox[c][5cm][c]{5cm}{\centering HCMUT\_logo.png}}}
+    \vspace{12mm}
+
+    {\fontsize{14pt}{16pt}\selectfont\bfseries DATH -- CO3101\par}
+    \vspace{3mm}\hrule\vspace{4mm}
+    {\fontsize{14pt}{16pt}\selectfont\bfseries REPORT\par}
+    \vspace{4mm}
+    {\fontsize{16pt}{19pt}\selectfont\bfseries
+    Evaluating Retrieval-Augmented Generation for\\ FIFA World Cup Question Answering\par}
+    \vspace{4mm}\hrule
+
+    \vspace{10mm}
+    {\fontsize{12pt}{14pt}\selectfont\bfseries Advisor: PHAM AN VINH\par}
+
+    \vspace{10mm}
+    {\fontsize{12pt}{14pt}\selectfont
+    \begin{tabular}{@{}l@{\hspace{2.5cm}}l@{}}
+    \textbf{Student Name} & \textbf{Student ID} \\[2mm]
+    Nguyen Tien Anh & -- \\[2mm]
+    Nguyen Quoc Nam Khanh & -- \\
+    \end{tabular}\par}
+    \end{minipage}};
+
+    % Place and date, near the bottom border
+    \node[anchor=south] at ($(current page.south)+(0,2.5cm)$)
+        {\fontsize{11pt}{13pt}\selectfont\itshape Ho Chi Minh City, 12/2026};
+\end{tikzpicture}
+\end{titlepage}
+
+% Table of contents on its own page, without a page number
+\pagenumbering{gobble}
+\renewcommand{\contentsname}{\hfill\fontsize{16pt}{18pt}\selectfont\bfseries TABLE OF CONTENTS\hfill\null}
+\setcounter{tocdepth}{2}  % llncs default (0) lists only the title
+\tableofcontents
+\newpage
+
+% Content starts at page 1
+\pagenumbering{arabic}
+\setcounter{page}{1}

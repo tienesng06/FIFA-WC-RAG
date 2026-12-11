@@ -75,6 +75,12 @@ the project timeline.
 
 Note: `week7_v2/` and `week8_k_ablation/` score evidence against the earlier passage-level gold, while the report and `corpus_v1_1/` use fact-level gold: for the same HW2 runs on corpus v1, "questions with all required evidence" goes from 25% to 35% (k = 5 → 10) with passage-level gold and from 0.40 to 0.60 with fact-level gold; the answer counts are identical (29/60 → 34/60 correct).
 
+The final report is in `report/final/` (LaTeX sources, `paper.tex`). Its numbers, tables and figures are computed
+from the files above by `report/final/make_numbers.py` (writes the tables of `NUMBERS.md`, which maps each number to
+its source file) and `report/final/make_figures.py` (writes `tables/` and `figures/`); `METHODS.md` records where the
+code implements each method the report describes. The raw predictions of the 36 runs that the post-hoc analyses read
+are attached to the GitHub release `report-v1`; extract the archive at the repo root.
+
 ## Installation
 
 Python 3.10.

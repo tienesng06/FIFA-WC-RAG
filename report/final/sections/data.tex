@@ -1,0 +1,41 @@
+% Shortened 2026-12-07 (long version in report/final_long/). Sources: outputs/results/corpus_v1_1/README.md,
+% benchmark/*/README.md, benchmark/synthetic*/PREREGISTRATION.md, benchmark/synthetic/facts.json; NUMBERS.md section 2.
+\section{Corpus and Benchmarks}\label{sec:data}
+
+\begin{table}[t]
+\centering
+\caption{Question sets. ``Both'' counts the questions whose facts are stated explicitly in both corpus versions (template sets only).}
+\label{tab:benchmarks}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrp{0.42\linewidth}ll}
+\toprule
+Set & $n$ & Both & Composition & Corpora & Grading \\
+\midrule
+HW1  & 30  & --  & single fact; 6 categories of 5 & v1, v1.1 & manual \\
+HW2  & 20  & --  & multi-document, comparison, multi-hop, aggregation; 5 each & v1, v1.1 & manual \\
+Syn1 & 188 & 171 & 148 single; 20 multi-document; 20 multi-fact & v1, v1.1 & automatic \\
+Syn2 & 448 & 397 & 148 single (from Syn1); 100 each of multi-document, multi-fact and multi-hop & v1.1 & automatic \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Corpus v1 and v1.1}\label{sec:data-corpus}
+
+Corpus v1 is a public plain-text dump of the 23 articles distributed on Kaggle.\footnote{\url{https://www.kaggle.com/datasets/ds22f1001123/fifa-world-cup-wikipedia-dataset}} It keeps the prose but drops or flattens infoboxes, tables and match summaries. We split each section into 400-token windows with a 50-token overlap, which gives 728 chunks (141k tokens). A window can start mid-word and carries no article or section header.
+
+Corpus v1.1 contains the same articles, fetched in November 2026 through the MediaWiki API with their revisions recorded. Its conversion adds structured lines: one per infobox field (such as host, champions and goals scored), one per table row, and one for each of the 661 match boxes (stage, date, score, scorers, winner, venue). Chunks are packed from whole lines up to 400 tokens within a section and start with a header that names the article and section; consecutive chunks overlap by up to about 50 tokens. This gives 1,370 chunks (349k tokens, median 276). We checked every structured line automatically: for example, the scorers of the 609 matches with goals add up to the score, the 1,059 group-standing rows satisfy the points arithmetic, and the main facts of all 22 completed tournaments match the reference table. No check has an open issue. Because v1 and v1.1 differ in content and chunking at once, comparing them measures the combined effect.
+
+\subsection{Hand-written Benchmarks}\label{sec:data-handwritten}
+
+HW1 has 30 single-fact questions, five in each of six categories (champion or runner-up, host, final venue, final score, award, tournament statistic). HW2 has 20 compositional questions, five in each of four types: multi-document, comparison, multi-hop and aggregation. Every question has a canonical answer, aliases and annotated evidence. Both sets were written against corpus v1 before v1.1 existed, so the gain we measure on v1.1 is likely conservative.
+
+\subsection{Template Benchmarks}\label{sec:data-synthetic}
+
+The template sets are built by a script, without a language model, from a reference table compiled independently of both corpora. It holds 149 facts of nine types on the 22 tournaments from 1930 to 2022: champion, host, runner-up, final score, total goals, Golden Ball, Golden Boot (from 1982), top scorer (before 1982) and Golden Glove. One fact, the 2014 Golden Ball, appears in neither corpus. Of the other 148, 135 are stated explicitly in both corpora and 13 only in v1.1. A question counts as stated in both corpora only if all its facts are. Unless noted, we report results on facts stated in both corpora, so the two versions are compared on the same facts. Each fact type has two or three neutral templates without infobox labels such as ``Champions'', so a question cannot match a structured line by copying its wording.
+
+\emph{Syn1} has 188 questions: 148 single-fact questions and 40 composite ones that need two facts, 20 multi-document (one fact type for two tournaments) and 20 multi-fact (two fact types of one tournament). It runs on both corpora. \emph{Syn2} adds multi-hop questions and more composites: the same 148 single-fact questions and 100 each of multi-document, multi-fact and multi-hop (135, 84, 92 and 86 with facts in both corpora). A multi-hop question finds its target tournament through a bridge country, for example \emph{``Which player scored the most goals at the FIFA World Cup of the 1950s at which the country that hosted the 2014 edition finished second?''} (Brazil, hence 1950, hence Ademir). It needs three facts (bridge, role, asked fact) and is graded on the asked fact. The 100 questions come from 193 usable bridges and cover 19 target tournaments. Syn2 runs on corpus v1.1 only. Template questions are uniform and easier to parse than hand-written ones, and their composites are conjunctions, not comparisons, so we report the two kinds separately.
+
+\subsection{Fact-level Gold Evidence}\label{sec:data-gold}
+
+Gold evidence is annotated per needed fact as verbatim quotes, each tied to one article. A quote counts if one sentence or structured line, read with its own article as context, explicitly states the fact for the asked tournament; inference such as ``the defending champions'' does not count. A chunk satisfies a fact if it contains one of its quotes. Quotes do not depend on chunk boundaries, so the same annotation resolves in each corpus to one group of satisfying chunks per fact. HW1 needs 30 facts and HW2 54, all found in both corpora; the template facts have 789 accepted quotes. A language model drafted the annotations from candidate sentences, never from system outputs, and one author reviewed every item.
