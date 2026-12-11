@@ -1,0 +1,53 @@
+\newpage
+
+\section{Benchmark Construction Details}\label{sec:app-benchmarks}
+
+Each fact type has two or three neutral templates, for example ``Which team won the \{y\} FIFA World Cup?'', where \{y\} is the year; a question takes its template from a random generator seeded with its identifier. The Golden Glove includes the Lev Yashin Award, its earlier name, and a final score is the score after extra time. The 1950 runner-up question never mentions a final, because that tournament ended with a final group. The generating step refuses any question that contains an infobox label.
+
+A composite question is correct only if both facts are answered, and its two facts never share an answer string. Syn1 multi-fact questions use six pairs of fact types; Syn2 adds two more (host and runner-up, host and total goals) to reach 100 distinct questions. In a multi-hop question, a \emph{bridge fact} names a country (``the country that hosted'' an edition), a \emph{role fact} places that country as champion, runner-up or host of exactly one tournament in a given decade, and the question asks one fact of that target tournament. Germany and West Germany are never the bridge, because FIFA counts their records together.
+
+Facts stated only in v1.1 are mostly award winners that v1.1 gives only in a table or an infobox. They form 13 single-fact and 4 composite questions in Syn1, and 13 single-fact, 16 multi-document, 8 multi-fact and 14 multi-hop questions in Syn2 (Table~\ref{tab:app-v11}).
+
+\section{Grader Rules and Audits}\label{sec:app-grader}
+
+Each template question stores its answer as a list of parts, each part a list of accepted strings, plus a list of \emph{exclude} strings. The grader removes inline citations, folds case and accents, and unifies dashes and quotation marks. It labels an answer abstained if it is exactly the abstention sentence, and otherwise correct, partial or incorrect when all, some or none of the parts match. Exclude strings are masked first, so ``West Germany'' does not count as ``Germany''. Names match at word boundaries; a number must not be part of a longer number; a final score matches in either team order and ignores the penalty shoot-out. The grader reads only the answer text and was fixed before the first run.
+
+The Syn1 audit sample is 60 answers drawn with seed 2026 from the 3,384 answers of the six corpus-by-pipeline configurations (49 graded correct, 11 abstained), plus all 5 partial answers of those runs. The Syn2 sample is 60 multi-hop answers drawn with seed 2026 (10 correct, 50 abstained). The reviewer accepted some boundary cases as correct, such as a goalkeeping award named by its earlier title. Outside the samples, we read all 11 Syn1 answers graded partial or incorrect: 2 are grader false negatives and 3 name ``Germany'' as the 1974 host. The one incorrect Syn2 multi-hop answer names the wrong target tournament.
+
+\section{Additional Result Tables}\label{sec:app-tables}
+
+Table~\ref{tab:app-type} gives Syn1 accuracy by fact type, Table~\ref{tab:app-v11} the results on facts stated only in v1.1, and Table~\ref{tab:app-bottleneck} the evidence split for the configurations not in Table~\ref{tab:bottleneck}. On facts stated only in v1.1, every configuration on corpus v1 answers 0.23 of the single-fact questions, against 0.85 to 1.00 for the hybrid configurations on v1.1. Almost every answer that is not correct is an abstention: averaged over runs, partial answers reach at most 0.05 of any cell, and incorrect answers and errors at most 0.01. We do not print the full retrieval-only table for every set, corpus and retriever, because Table~\ref{tab:retrieval} already shows the main settings.
+
+\begin{table}[p]
+\centering
+\caption{Syn1 single-fact questions, facts in both corpora: majority accuracy by fact type ($n$ questions per type). Hybrid retrieval unless a retriever is named. Several types have few questions, so these values are descriptive.}
+\label{tab:app-type}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{\input{tables/app_type.tex}}
+\end{table}
+
+\begin{table}[p]
+\centering
+\caption{Facts stated only in corpus v1.1: majority accuracy [Wilson 95\% interval]. Upper block Syn1, lower block Syn2 (corpus v1.1 only).}
+\label{tab:app-v11}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{\input{tables/app_v11.tex}}
+\end{table}
+
+\begin{table}[p]
+\centering
+\caption{Syn2 (corpus v1.1, facts in both corpora): answers split by evidence completeness for the configurations not shown in Table~\ref{tab:bottleneck}. Counts $n$ are pooled over three runs; the multi-hop answers of RAG-V1 with BM25 never had all three facts. Within each group, the proportions can sum to less than one because partial, incorrect and error labels are omitted. The two groups have separate denominators (the $n$ columns).}
+\label{tab:app-bottleneck}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\input{tables/app_bottleneck.tex}
+\end{table}
+
+\section{Deviations from Pre-registration and Failed Runs}\label{sec:app-runs}
+
+Both template sets fixed the same rule: a run that stops early or has errors on more than 5\% of its questions is rerun once, and the failed run is kept. All failures came from the infrastructure: an exhausted API balance, too many concurrent requests, and network interruptions. Syn2 followed the rule. Syn1 has one deviation: three configurations needed a second rerun, because their first rerun also failed for infrastructure reasons, and the three configurations that had not started were run for the first time after that. The same run-exclusion rule was applied to every configuration. Retrieval is deterministic, but the generator and decomposer are not, so we did not quantify the effect of the additional reruns. In total, 14 Syn1 runs failed, spread over all 10 configurations, with 12 to 184 questions with an error per failed run; and 6 Syn2 runs failed, in 3 of the 5 configurations, with 26 to 448 questions with an error. In one of the Syn2 runs, 2 of the 26 errors were citation-rule errors; all other errors came from the API or the network. Every failed run was kept and excluded from all analyses.
+
+\paragraph{Implementation details.}
+BM25 uses the \texttt{rank\_bm25} implementation. Dense retrieval uses the \texttt{sentence-transformers} library with a FAISS flat inner-product index on the CPU. Token counts for chunking use the \texttt{cl100k\_base} tokeniser of \texttt{tiktoken}, and Fisher's exact test uses SciPy. Each run records the retrieved passages, prompt, raw response, file hashes, settings and code version. Software versions, hardware and running times were not recorded, so we do not report them.

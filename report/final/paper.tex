@@ -1,0 +1,40 @@
+% Final report -- FIFA World Cup RAG course project]
+% Compile: pdflatex paper && bibtex paper && pdflatex paper && pdflatex paper
+% No page limit (course report): write in full first; trim only after the whole report is complete.
+
+\RequirePackage{fix-cm}  % scalable CM fonts for the 14-16pt cover page
+\documentclass[runningheads,a4paper]{llncs}
+
+\input{macros}
+\graphicspath{{figures/}}
+
+\begin{document}
+\input{sections/title}  % cover page + table of contents
+
+% Title, authors and advisor are on the cover page (sections/title.tex); no \maketitle block.
+% Running heads that \maketitle would set: left = authors, right = short title.
+\markboth{N. T. Anh and N. Q. N. Khanh}{RAG for FIFA World Cup Question Answering}
+
+\input{sections/introduction.tex}
+\input{sections/data.tex}
+\input{sections/systems.tex}
+\input{sections/evaluation.tex}
+\input{sections/results.tex}
+\input{sections/errors.tex}
+\input{sections/conclusion.tex}
+
+\section*{Code and Data Availability}
+The code (corpus construction, retrieval, pipelines and evaluation), the configuration files, the four question sets with their fact-level gold evidence and annotations, and the per-question grades and metrics of every run are available at \url{https://github.com/tienesng06/FIFA-WC-RAG}. The corpus v1.1 conversion is included as code. The full corpus text is not part of the repository; the gold-evidence files contain verbatim quotes from Wikipedia (CC BY-SA 4.0). The scripts in \texttt{report/final} compute the report's numbers, tables and figures from these files; the breakdowns in Sect.~\ref{sec:res-pipeline}, \ref{sec:err-locus}, \ref{sec:err-causes} and Table~\ref{tab:hop} also read the raw predictions of 36 runs, attached to the release \texttt{report-v1}.
+
+The repository state described here is tagged \texttt{report-v1}.
+
+% Bibliography: unsorted style keeps citation order. references.bib holds only verified, confirmed entries (Task 6).
+\renewcommand{\doi}[1]{}
+\bibliographystyle{splncs04unsrt}
+\bibliography{references}
+
+\appendix
+\renewcommand{\theHsection}{app.\thesection}  % llncs reuses section.N anchors; keep appendix links distinct
+\input{sections/appendix.tex}
+
+\end{document}

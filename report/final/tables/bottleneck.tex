@@ -1,0 +1,17 @@
+\begin{tabular}{llrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{All facts in evidence} & \multicolumn{3}{c}{A fact missing} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+Configuration & Type & $n$ & Correct & $n$ & Abstained & Correct \\
+\midrule
+RAG-V1, $k=10$ & single & 390 & 1.00 & 15 & 0.80 & 0.20 \\
+ & multi-document & 141 & 1.00 & 111 & 0.68 & 0.30 \\
+ & multi-fact & 258 & 1.00 & 18 & 0.67 & 0.33 \\
+ & multi-hop & 63 & 1.00 & 195 & 0.89 & 0.11 \\
+\midrule
+RAG-V2 & single & 353 & 1.00 & 52 & 0.60 & 0.40 \\
+ & multi-document & 197 & 1.00 & 55 & 0.62 & 0.38 \\
+ & multi-fact & 267 & 1.00 & 9 & 0.00 & 1.00 \\
+ & multi-hop & 84 & 1.00 & 174 & 0.87 & 0.13 \\
+\bottomrule
+\end{tabular}

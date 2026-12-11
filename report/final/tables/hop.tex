@@ -1,0 +1,13 @@
+\begin{tabular}{lrcccc}
+\toprule
+ & & \multicolumn{3}{c}{Fact in evidence} & \\
+\cmidrule(lr){3-5}
+Configuration & Passages & Bridge & Role & Asked & Accuracy \\
+\midrule
+RAG-V1, BM25, $k=5$ & 5 & 0.31 & 0.13 & 0.14 & 0.01 \\
+RAG-V1, Dense, $k=5$ & 5 & 0.43 & 0.17 & 0.35 & 0.10 \\
+RAG-V1, $k=5$ & 5 & 0.60 & 0.26 & 0.33 & 0.13 \\
+RAG-V1, $k=10$ & 10 & 0.77 & 0.37 & 0.45 & 0.33 \\
+RAG-V2 & 12.9 & 0.95 & 0.54 & 0.41 & 0.38 \\
+\bottomrule
+\end{tabular}

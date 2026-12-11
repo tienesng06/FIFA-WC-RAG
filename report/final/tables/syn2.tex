@@ -1,0 +1,11 @@
+\begin{tabular}{lcccc}
+\toprule
+Configuration & \begin{tabular}{@{}c@{}}single\\($n=135$)\end{tabular} & \begin{tabular}{@{}c@{}}multi-fact\\($n=92$)\end{tabular} & \begin{tabular}{@{}c@{}}multi-document\\($n=84$)\end{tabular} & \begin{tabular}{@{}c@{}}multi-hop\\($n=86$)\end{tabular} \\
+\midrule
+RAG-V1, $k=5$ & 0.89 [0.82, 0.93] & 0.86 [0.77, 0.92] & 0.37 [0.27, 0.48] & 0.13 [0.07, 0.21] \\
+RAG-V1, $k=10$ & \textbf{0.97} [0.93, 0.99] & 0.96 [0.89, 0.98] & 0.69 [0.59, 0.78] & 0.33 [0.24, 0.43] \\
+RAG-V2 & 0.93 [0.87, 0.96] & \textbf{1.00} [0.96, 1.00] & \textbf{0.87} [0.78, 0.93] & \textbf{0.38} [0.29, 0.49] \\
+RAG-V1, BM25, $k=5$ & 0.45 [0.37, 0.54] & 0.32 [0.23, 0.42] & 0.20 [0.13, 0.30] & 0.01 [0.00, 0.06] \\
+RAG-V1, Dense, $k=5$ & 0.90 [0.83, 0.94] & 0.91 [0.84, 0.96] & 0.42 [0.32, 0.52] & 0.10 [0.06, 0.19] \\
+\bottomrule
+\end{tabular}

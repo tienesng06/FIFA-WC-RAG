@@ -1,0 +1,29 @@
+% Shortened 2026-12-07 (long version in report/final_long/). Numbers: NUMBERS.md section 1 (conventions, tests) and
+% section 2 (runs, audits). Grader matching rules moved to Appendix B.
+\section{Evaluation Protocol}\label{sec:eval}
+
+We evaluate three levels separately: whether the evidence contains the needed facts, whether the answer is correct, and whether its citations support its claims.
+
+\subsection{Retrieval Metrics}\label{sec:eval-retrieval}
+
+A retrieved chunk is relevant if it satisfies one of the facts the question needs (Sect.~\ref{sec:data-gold}). For a ranked list we compute \emph{Hit@$k$} (at least one needed fact in the top $k$; called Recall@$k$ in the repository outputs), \emph{All-support@$k$} (every needed fact in the top $k$) and \emph{MRR@20} (reciprocal rank of the first relevant chunk within the top 20, 0 if none is there), each averaged over questions. For single-fact questions Hit@$k$ and All-support@$k$ coincide; for composite questions All-support@$k$ says whether the evidence is sufficient, so it is our main retrieval measure.
+
+We measure retrieval in two ways. \emph{Retrieval only} runs each retriever on the original question, without the language model; retrieval is deterministic, so one pass gives exact values. \emph{Evidence coverage} uses the passages actually given to the generator in the end-to-end runs (for RAG-V2, the merged evidence) and marks each answer as having all needed facts in its evidence or missing at least one.
+
+\subsection{Answer Grading}\label{sec:eval-answer}
+
+Each answer gets one of five labels: \emph{correct} (states the gold answer in an accepted form; extra true details are allowed), \emph{partial} (gives part of the answer without contradicting it), \emph{incorrect}, \emph{abstained} (exactly the abstention sentence) or \emph{error} (the pipeline failed). Accuracy is the share of correct answers. We do not use exact match or token F1, because answers are full sentences with citations.
+
+The hand-written answers are labelled by hand against the gold answer and its aliases. A language model drafted these labels, and one of the authors reviewed every label. The template answers are graded by a rule-based grader that matches each part of the answer against a list of accepted strings (rules in Appendix~\ref{sec:app-grader}). The grader counts a hedged answer that names the correct entity together with a wrong one as correct, so we audited random samples: 60 Syn1 answers plus 5 partial ones, and 60 Syn2 multi-hop answers. The manual labels agreed with the grader on all 125.
+
+\subsection{Citation Evaluation}\label{sec:eval-citation}
+
+Following ALCE \cite{gao2023alce}, we evaluate citations per claim. An annotator splits each non-abstaining answer into atomic claims, attaches the chunk IDs cited inline in the claim's sentence, and labels each (claim, cited passage) pair 2 (the passage states or entails the whole claim), 1 (partial support or an unstated inference) or 0 (no support). \emph{Citation precision} is the share of pairs labelled 2; \emph{citation recall} is the share of claims with at least one citation labelled 2, counting uncited claims. Both are micro-averaged over a run. Abstentions have no claims and are reported as counts. Both authors labelled a small pilot sample to settle the rules.
+
+Claim labelling is slow, so we labelled one run per configuration, on the hand-written sets with corpus v1 only: HW1 with RAG-V1 ($k=5$) and each retriever, and HW2 with RAG-V1 ($k=5$ and $k=10$) and RAG-V2. We report these results descriptively, without tests, and make no claim about citation quality on corpus v1.1 or on the template sets.
+
+\subsection{Runs, Statistics and Pre-registration}\label{sec:eval-stats}\label{sec:eval-prereg}
+
+Every configuration runs three times: 30 runs for Syn1 (ten configurations) and 15 for Syn2 (five). Retrieval is deterministic, so the repeats measure variation in the generator and decomposer. For the template sets the unit is the question, which is counted as correct if it is correct in at least two of three runs (\emph{majority label}). We report majority accuracy with a Wilson 95\% interval \cite{wilson1927}. Configurations on the same questions are compared with the exact McNemar test on majority labels \cite{mcnemar1947}, written ``$+b/{-}a$'' (questions correct only under the second or only under the first configuration). Question types within one configuration are compared with Fisher's exact test \cite{fisher1922}. For the hand-written sets we report the mean number of correct answers with its range. For selected contrasts we also give the exact McNemar test on majority labels (correct in at least two of three runs), unadjusted and exploratory.
+
+Before the first run of each template set, we committed its frozen inputs, configurations, rerun rule, hypotheses and test families. Each set has one main hypothesis, tested at $\alpha=0.05$: that corpus v1.1 beats v1 for RAG-V1 with $k=5$ on single-fact questions (Syn1), and that RAG-V2 beats RAG-V1 with $k=10$ on multi-hop questions (Syn2). The other tests belong to fixed families (corpus, pipeline, $k$, retriever, and for Syn2 the complexity gradient) and are Holm-adjusted within each family \cite{holm1979}. The grader was not changed after the runs. Syn2 follows its plan exactly; Syn1 needed a second rerun for three configurations because of infrastructure failures (Appendix~\ref{sec:app-runs}).

@@ -1,0 +1,27 @@
+% Shortened 2026-12-07 (long version in report/final_long/). Every number: NUMBERS.md sections 2-3.
+\section{Introduction}\label{sec:intro}
+
+Retrieval-augmented generation (RAG) answers a question by retrieving passages and conditioning a language model on them \cite{lewis2020rag}, and it can cite the passages that support each statement \cite{gao2023alce}. A single accuracy figure hides two things this report is about: how RAG behaves as questions need more than one passage, and which stage fails when an answer is wrong. Multi-hop datasets mark supporting facts \cite{yang2018hotpotqa}, but in an open-domain corpus nobody can mark every passage that states a fact, so a missing fact in the evidence often goes unnoticed.
+
+We therefore use a narrow domain: 23 English Wikipedia articles on the FIFA World Cup, one for each tournament from 1930 to 2022 and one for 2026. The corpus is small enough to annotate by hand. For every question we mark, with verbatim quotes, each needed fact wherever the corpus states it. We can then tell whether the evidence given to the generator was complete, and so separate retrieval failures from generation failures. We ask four questions:
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item[\textbf{RQ1}] How accurately does standard RAG answer single-fact questions?
+\item[\textbf{RQ2}] How does accuracy change when a question needs facts from several passages or documents, or a chain of facts (multi-hop)?
+\item[\textbf{RQ3}] Which retriever (BM25, dense or hybrid) gives the best trade-off between retrieval quality and complexity here?
+\item[\textbf{RQ4}] How strongly is retrieval quality, measured as evidence completeness, related to answer correctness, and how often are correct answers fully supported by their citations?
+\end{itemize}
+We measure complexity by the number of components (one index for BM25 or dense retrieval; two indices and a fusion step for hybrid); running times were not recorded (Appendix~\ref{sec:app-runs}).
+
+We test a top-$k$ pipeline (RAG-V1) and a variant that first splits the question into sub-questions (RAG-V2), with three retrievers, one generator and two corpus versions: v1, the plain article text, and v1.1, which also turns infoboxes, tables and match summaries into text. We grade two small hand-written question sets (30 and 20 questions) by hand. Because they are too small for tests, we add two template sets of 188 and 448 questions that are graded automatically. We fixed their design and hypotheses in writing before the first run (pre-registration). The larger set has four levels: one fact, two facts of one tournament (multi-fact), the same fact for two tournaments (multi-document), and a fact of a tournament that must first be found through another fact (multi-hop). Every configuration runs three times.
+
+Main findings:
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item \emph{Accuracy falls as the facts span more tournaments.} With ten hybrid-retrieved passages, RAG-V1 answers 0.97 of single-fact and 0.96 of multi-fact questions, but 0.69 of multi-document and 0.33 of multi-hop questions.
+\item \emph{Complete evidence is close to sufficient.} With every needed fact in the evidence, 0.96 to 1.00 of the answers are correct; with a fact missing, the generator mostly abstains. Only four of the 6,720 answers in the larger template set were graded incorrect (33 partial, 1 error; the rest correct or abstained).
+\item \emph{The second hop is the open problem.} Decomposition improves multi-document questions (0.69 to 0.87), but our main hypothesis, that it improves multi-hop questions, is not supported (0.38 vs 0.33 of the 86 multi-hop questions with facts in both corpora, $+11/{-}6$, $p=0.332$). RAG-V2 finds the bridge fact for 0.95 of multi-hop answers, but the asked fact for only 0.41.
+\item \emph{More and better evidence helps.} Corpus v1.1 raises single-fact accuracy from 0.67 to 0.89, and more passages help with almost no losses. BM25 alone is far weaker than hybrid retrieval (0.44 vs 0.89), while dense retrieval alone cannot be distinguished from hybrid retrieval.
+\item \emph{A correct answer is not always correctly cited.} On the compositional hand-written questions, some correct answers cite a passage that supports a claim only in part.
+\end{itemize}
+The report contributes a corpus in two versions with an audited structured part, four question sets with fact-level gold evidence, a pre-registered comparison across levels of question complexity, and an error analysis that places the multi-hop bottleneck in the retrieval of the second hop.

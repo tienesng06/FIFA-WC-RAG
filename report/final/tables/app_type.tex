@@ -1,0 +1,16 @@
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+Configuration & Corpus & \begin{tabular}{@{}c@{}}Champ.\\($n=22$)\end{tabular} & \begin{tabular}{@{}c@{}}Final sc.\\($n=21$)\end{tabular} & \begin{tabular}{@{}c@{}}G.\ Ball\\($n=4$)\end{tabular} & \begin{tabular}{@{}c@{}}G.\ Boot\\($n=11$)\end{tabular} & \begin{tabular}{@{}c@{}}G.\ Glove\\($n=3$)\end{tabular} & \begin{tabular}{@{}c@{}}Host\\($n=22$)\end{tabular} & \begin{tabular}{@{}c@{}}Runner-up\\($n=20$)\end{tabular} & \begin{tabular}{@{}c@{}}Top sc.\\($n=10$)\end{tabular} & \begin{tabular}{@{}c@{}}Goals\\($n=22$)\end{tabular} \\
+\midrule
+RAG-V1, $k=5$ & v1 & 0.86 & 0.71 & 0.25 & 0.36 & 0.67 & 1.00 & 0.90 & 0.50 & 0.18 \\
+RAG-V1, $k=5$ & v1.1 & 0.95 & 0.90 & 1.00 & 0.91 & 0.67 & 1.00 & 0.95 & 0.70 & 0.73 \\
+RAG-V1, $k=10$ & v1 & 0.95 & 0.81 & 0.75 & 0.64 & 0.67 & 1.00 & 1.00 & 0.60 & 0.18 \\
+RAG-V1, $k=10$ & v1.1 & 0.95 & 1.00 & 1.00 & 1.00 & 0.67 & 1.00 & 0.95 & 1.00 & 0.95 \\
+RAG-V2 & v1 & 0.95 & 0.86 & 0.25 & 0.36 & 0.67 & 1.00 & 0.90 & 0.60 & 0.23 \\
+RAG-V2 & v1.1 & 0.95 & 0.95 & 1.00 & 0.91 & 0.67 & 1.00 & 0.95 & 0.70 & 0.77 \\
+RAG-V1, $k=3$ & v1.1 & 0.95 & 0.86 & 0.75 & 0.91 & 0.67 & 0.95 & 0.75 & 0.50 & 0.45 \\
+RAG-V1, $k=15$ & v1.1 & 0.95 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.95 & 1.00 & 1.00 \\
+RAG-V1, BM25, $k=5$ & v1.1 & 0.77 & 0.48 & 0.50 & 0.45 & 0.67 & 0.64 & 0.35 & 0.30 & 0.00 \\
+RAG-V1, Dense, $k=5$ & v1.1 & 0.77 & 0.90 & 1.00 & 1.00 & 1.00 & 0.86 & 0.80 & 1.00 & 1.00 \\
+\bottomrule
+\end{tabular}
